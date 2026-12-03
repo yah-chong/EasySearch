@@ -1,0 +1,2248 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>好找收藏庫｜影片與網頁網址管理工具</title>
+  <style>
+    /* ==========================================================================
+       設計系統與高對比變數（支援日間高對比 & 夜間高對比）
+       ========================================================================== */
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #e2e8f0;
+      --bg-header: #0f172a;
+      --text-header: #ffffff;
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+
+      --border-strong: #0f172a;
+      --border-subtle: #cbd5e1;
+
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-text: #ffffff;
+
+      /* 狀態與語意高對比色 */
+      --video-bg: #dc2626;
+      --video-text: #ffffff;
+      --web-bg: #0369a1;
+      --web-text: #ffffff;
+
+      --unread-bg: #15803d;
+      --unread-text: #ffffff;
+      --read-bg: #e2e8f0;
+      --read-text: #334155;
+
+      --star-active-bg: #f59e0b;
+      --star-active-text: #0f172a;
+
+      --note-bg: #fef08a;
+      --note-border: #ca8a04;
+      --note-text: #0f172a;
+
+      --danger-bg: #b91c1c;
+      --danger-text: #ffffff;
+
+      --shadow-card: 0 4px 0 rgba(15, 23, 42, 0.14);
+      --shadow-fab: 0 8px 20px rgba(15, 23, 42, 0.35);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+    }
+
+    /* 夜間高對比模式 */
+    body.dark-mode {
+      --bg-page: #090d16;
+      --bg-surface: #141c2f;
+      --bg-surface-alt: #1e293b;
+      --bg-header: #000000;
+      --text-header: #f8fafc;
+
+      --text-primary: #f8fafc;
+      --text-secondary: #e2e8f0;
+      --text-muted: #cbd5e1;
+
+      --border-strong: #94a3b8;
+      --border-subtle: #334155;
+
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-text: #090d16;
+
+      --video-bg: #ef4444;
+      --video-text: #ffffff;
+      --web-bg: #0ea5e9;
+      --web-text: #090d16;
+
+      --unread-bg: #22c55e;
+      --unread-text: #090d16;
+      --read-bg: #1e293b;
+      --read-text: #cbd5e1;
+
+      --star-active-bg: #fbbf24;
+      --star-active-text: #090d16;
+
+      --note-bg: #3b2f06;
+      --note-border: #facc15;
+      --note-text: #fef9c3;
+
+      --danger-bg: #ef4444;
+      --danger-text: #ffffff;
+
+      --shadow-card: 0 4px 0 rgba(0, 0, 0, 0.5);
+    }
+
+    /* ==========================================================================
+       全域重置與基礎放大字體
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      font-size: 19px; /* 基礎字體放大至 19px */
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      transition: transform 0.08s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    /* ==========================================================================
+       頂部固定導覽與搜尋區
+       ========================================================================== */
+    .app-header {
+      background-color: var(--bg-header);
+      color: var(--text-header);
+      padding: 14px 16px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 3px solid var(--border-strong);
+    }
+
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-header {
+      min-height: 48px;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: 17px;
+      font-weight: 800;
+      background-color: #1e293b;
+      color: #ffffff;
+      border: 2px solid #64748b;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn-header:hover {
+      background-color: #334155;
+    }
+
+    /* 大型搜尋框 */
+    .search-box-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      font-size: 22px;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 56px;
+      padding: 12px 56px 12px 50px;
+      border-radius: var(--radius-md);
+      border: 3px solid #94a3b8;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.45);
+    }
+
+    .btn-clear-search {
+      position: absolute;
+      right: 8px;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background-color: var(--bg-surface-alt);
+      color: var(--text-primary);
+      font-size: 22px;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-clear-search.visible {
+      display: flex;
+    }
+
+    /* ==========================================================================
+       主容器與篩選列
+       ========================================================================== */
+    .main-container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 14px 120px; /* 底部留空間給懸浮按鈕 */
+    }
+
+    .filter-section {
+      margin-bottom: 14px;
+    }
+
+    .filter-label {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* 橫向滑動篩選列 */
+    .scroll-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+    }
+
+    .scroll-row::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .scroll-row::-webkit-scrollbar-thumb {
+      background: var(--border-subtle);
+      border-radius: 4px;
+    }
+
+    .chip-btn {
+      min-height: 52px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 2.5px solid var(--border-subtle);
+      font-size: 18px;
+      font-weight: 800;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .chip-btn .count-badge {
+      background-color: var(--bg-surface-alt);
+      color: var(--text-primary);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .chip-btn.active {
+      background-color: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .chip-btn.active .count-badge {
+      background-color: rgba(255, 255, 255, 0.25);
+      color: inherit;
+    }
+
+    /* 結果統計列 */
+    .result-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 2px 14px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-reset-filters {
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      background-color: var(--bg-surface-alt);
+      color: var(--text-primary);
+      font-size: 16px;
+      font-weight: 800;
+      border: 2px solid var(--border-subtle);
+    }
+
+    /* ==========================================================================
+       單列大卡片清單設計
+       ========================================================================== */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .item-card {
+      background-color: var(--bg-surface);
+      border: 3px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      transition: opacity 0.2s ease;
+    }
+
+    .item-card.is-read {
+      border-color: var(--border-subtle);
+    }
+
+    /* 卡片頂部徽章列 */
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-video {
+      background-color: var(--video-bg);
+      color: var(--video-text);
+    }
+
+    .badge-web {
+      background-color: var(--web-bg);
+      color: var(--web-text);
+    }
+
+    .badge-unread {
+      background-color: var(--unread-bg);
+      color: var(--unread-text);
+    }
+
+    .badge-read {
+      background-color: var(--read-bg);
+      color: var(--read-text);
+    }
+
+    .badge-category {
+      background-color: var(--bg-surface-alt);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-subtle);
+    }
+
+    .badge-star {
+      background-color: var(--star-active-bg);
+      color: var(--star-active-text);
+    }
+
+    /* 兩行粗體大標題 */
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 23px;
+      font-weight: 900;
+      line-height: 1.38;
+      color: var(--text-primary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    /* 亮黃色高對比「一句話重點筆記」區塊 */
+    .card-note {
+      background-color: var(--note-bg);
+      border-left: 6px solid var(--note-border);
+      color: var(--note-text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+
+    .card-note-label {
+      font-size: 15px;
+      font-weight: 900;
+      opacity: 0.85;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* 標籤列 */
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tag-pill {
+      background-color: var(--bg-page);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    /* 網域來源與日期 */
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+
+    .card-domain {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* 卡片底部大操作按鈕區 */
+    .card-actions-primary {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 0.85fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card-actions-secondary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-card {
+      min-height: 54px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: 18px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .btn-open {
+      background-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .btn-open:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-toggle-read {
+      background-color: var(--bg-surface-alt);
+      color: var(--text-primary);
+      border: 2px solid var(--border-strong);
+    }
+
+    .btn-toggle-star {
+      background-color: var(--bg-surface-alt);
+      color: var(--text-primary);
+      border: 2px solid var(--border-strong);
+    }
+
+    .btn-toggle-star.starred {
+      background-color: var(--star-active-bg);
+      color: var(--star-active-text);
+      border-color: var(--star-active-text);
+    }
+
+    .btn-sub {
+      min-height: 48px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 800;
+      background-color: transparent;
+      color: var(--text-secondary);
+      border: 2px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-sub:hover {
+      background-color: var(--bg-surface-alt);
+    }
+
+    .btn-sub.btn-delete {
+      color: #dc2626;
+      border-color: rgba(220, 38, 38, 0.4);
+    }
+
+    body.dark-mode .btn-sub.btn-delete {
+      color: #f87171;
+    }
+
+    /* 空狀態提示 */
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background-color: var(--bg-surface);
+      border: 3px dashed var(--border-subtle);
+      border-radius: var(--radius-lg);
+    }
+
+    .empty-icon {
+      font-size: 56px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .empty-title {
+      font-size: 24px;
+      font-weight: 900;
+      margin: 0 0 8px;
+    }
+
+    .empty-desc {
+      font-size: 19px;
+      color: var(--text-muted);
+      margin: 0 0 20px;
+    }
+
+    /* ==========================================================================
+       右下角超大懸浮「＋ 新增收藏」按鈕
+       ========================================================================== */
+    .fab-add {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 45;
+      min-height: 68px;
+      padding: 0 26px;
+      border-radius: var(--radius-pill);
+      background-color: var(--primary);
+      color: var(--primary-text);
+      border: 3px solid #ffffff;
+      box-shadow: var(--shadow-fab);
+      font-size: 22px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fab-add:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       彈出視窗（新增／編輯收藏、備份／還原、確認對話框）
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(9, 13, 22, 0.78);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-panel {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      width: 100%;
+      max-width: 660px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 24px 24px 0 0;
+      border-top: 4px solid var(--border-strong);
+      padding: 22px 20px 30px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    @media (min-width: 640px) {
+      .modal-panel {
+        border-radius: 24px;
+        border: 4px solid var(--border-strong);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border-subtle);
+      margin-bottom: 18px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .btn-close-modal {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background-color: var(--bg-surface-alt);
+      color: var(--text-primary);
+      font-size: 24px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* 表單元件 */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 19px;
+      font-weight: 900;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .form-hint {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 6px;
+      display: block;
+    }
+
+    .url-input-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      min-height: 56px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 3px solid var(--border-subtle);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: var(--bg-surface);
+    }
+
+    .url-input-row .form-input {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .btn-paste {
+      min-height: 56px;
+      padding: 0 18px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface-alt);
+      color: var(--text-primary);
+      border: 3px solid var(--border-strong);
+      font-size: 18px;
+      font-weight: 900;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 類型切換（影片 vs 網頁） */
+    .type-toggle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-type-option {
+      min-height: 58px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      border: 3px solid var(--border-subtle);
+      font-size: 20px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-type-option.selected-video {
+      background-color: var(--video-bg);
+      color: var(--video-text);
+      border-color: var(--video-bg);
+    }
+
+    .btn-type-option.selected-web {
+      background-color: var(--web-bg);
+      color: var(--web-text);
+      border-color: var(--web-bg);
+    }
+
+    /* 主分類單選大按鈕網格 */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .btn-cat-option {
+      min-height: 54px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      border: 2.5px solid var(--border-subtle);
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .btn-cat-option.selected {
+      background-color: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .btn-cat-add {
+      border-style: dashed;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .new-cat-row {
+      display: none;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .new-cat-row.visible {
+      display: flex;
+    }
+
+    .btn-submit-main {
+      width: 100%;
+      min-height: 62px;
+      border-radius: var(--radius-md);
+      background-color: var(--primary);
+      color: var(--primary-text);
+      font-size: 22px;
+      font-weight: 900;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* 備份面板區塊 */
+    .backup-card {
+      background-color: var(--bg-page);
+      border: 2.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .backup-card h4 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .backup-card p {
+      margin: 0 0 12px;
+      font-size: 17px;
+      color: var(--text-secondary);
+    }
+
+    .btn-backup-action {
+      width: 100%;
+      min-height: 56px;
+      border-radius: 12px;
+      font-size: 19px;
+      font-weight: 900;
+      background-color: var(--primary);
+      color: var(--primary-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn-backup-action.secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 2.5px solid var(--border-strong);
+    }
+
+    .btn-backup-action:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 訊息提示 Toast（取代 alert） */
+    .toast-banner {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-140%);
+      z-index: 200;
+      background-color: #0f172a;
+      color: #ffffff;
+      border: 3px solid #38bdf8;
+      padding: 14px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 19px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast-banner.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 小螢幕按鈕自適應 */
+    @media (max-width: 430px) {
+      .card-actions-primary {
+        grid-template-columns: 1fr 1fr;
+      }
+      .card-actions-primary .btn-open {
+        grid-column: 1 / -1;
+      }
+      .fab-add {
+        right: 14px;
+        bottom: 16px;
+        padding: 0 22px;
+        min-height: 64px;
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部通知提示條 -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- 頂部固定導覽與大搜尋框 -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="top-bar">
+        <h1 class="app-title">📌 好找收藏庫</h1>
+        <div class="header-actions">
+          <button type="button" id="btnThemeToggle" class="btn-header" aria-label="切換日夜間高對比模式">
+            🌙 夜間模式
+          </button>
+          <button type="button" id="btnOpenBackup" class="btn-header" aria-label="開啟備份與還原面板">
+            💾 備份／還原
+          </button>
+        </div>
+      </div>
+
+      <div class="search-box-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="搜尋標題、筆記、標籤或網址..."
+          autocomplete="off"
+        />
+        <button type="button" id="btnClearSearch" class="btn-clear-search" aria-label="清除搜尋文字">
+          ✕
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="main-container">
+    <!-- 狀態快速切換列 -->
+    <section class="filter-section" aria-label="狀態篩選">
+      <div id="statusFilterRow" class="scroll-row"></div>
+    </section>
+
+    <!-- 主分類大膠囊篩選列 -->
+    <section class="filter-section" aria-label="主分類篩選">
+      <span class="filter-label">📂 依分類快速找：</span>
+      <div id="categoryFilterRow" class="scroll-row"></div>
+    </section>
+
+    <!-- 結果統計與重設列 -->
+    <div class="result-summary">
+      <span id="resultCountText">顯示 0 筆收藏</span>
+      <button type="button" id="btnResetFilters" class="btn-reset-filters" style="display: none;">
+        ↺ 顯示全部
+      </button>
+    </div>
+
+    <!-- 單列大卡片清單 -->
+    <section id="cardsList" class="cards-list" aria-live="polite"></section>
+  </main>
+
+  <!-- 右下角超大懸浮「＋ 新增收藏」按鈕 -->
+  <button type="button" id="btnFabAdd" class="fab-add" aria-label="新增影片或網頁收藏">
+    <span style="font-size: 26px; line-height: 1;">＋</span> 新增收藏
+  </button>
+
+  <!-- ========================================================================
+       彈窗 1：新增 / 編輯收藏面板
+       ======================================================================== -->
+  <div id="formModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="formModalTitle" class="modal-title">➕ 新增影片或網頁收藏</h2>
+        <button type="button" id="btnCloseFormModal" class="btn-close-modal" aria-label="關閉視窗">✕</button>
+      </div>
+
+      <form id="bookmarkForm" novalidate>
+        <input type="hidden" id="editItemId" value="" />
+
+        <!-- 1. 網址輸入 + 剪貼簿貼上 -->
+        <div class="form-group">
+          <label for="inputUrl" class="form-label">1. 網址連結（必填）</label>
+          <div class="url-input-row">
+            <input
+              type="url"
+              id="inputUrl"
+              class="form-input"
+              placeholder="貼上 https://... 網址"
+              required
+            />
+            <button type="button" id="btnPasteClipboard" class="btn-paste">
+              📋 貼上剪貼簿
+            </button>
+          </div>
+          <span id="urlDetectHint" class="form-hint">系統會自動辨識是「🎬 影片」或「🌐 網頁」</span>
+        </div>
+
+        <!-- 2. 類型自動偵測與手動切換 -->
+        <div class="form-group">
+          <span class="form-label">2. 內容類型（自動偵測，可手動切換）</span>
+          <div class="type-toggle-grid">
+            <button type="button" id="btnTypeVideo" class="btn-type-option" data-type="video">
+              🎬 影片
+            </button>
+            <button type="button" id="btnTypeWeb" class="btn-type-option" data-type="web">
+              🌐 網頁文章
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. 標題輸入框 -->
+        <div class="form-group">
+          <label for="inputTitle" class="form-label">3. 標題名稱</label>
+          <input
+            type="text"
+            id="inputTitle"
+            class="form-input"
+            placeholder="沒填寫會自動帶入網址名稱"
+          />
+        </div>
+
+        <!-- 4. 一句話重點筆記 -->
+        <div class="form-group">
+          <label for="inputNote" class="form-label">4. 一句話重點筆記（強烈建議填寫！）</label>
+          <textarea
+            id="inputNote"
+            class="form-textarea"
+            rows="2"
+            placeholder="例如：氣炸鍋 180度 15分鐘，或精彩片段在 03:45"
+          ></textarea>
+        </div>
+
+        <!-- 5. 主分類單選大按鈕網格 -->
+        <div class="form-group">
+          <span class="form-label">5. 選擇主分類</span>
+          <div id="modalCategoryGrid" class="category-grid"></div>
+          <div id="newCategoryRow" class="new-cat-row">
+            <input
+              type="text"
+              id="inputNewCategory"
+              class="form-input"
+              placeholder="輸入新分類名稱（例如：孫子照片）"
+              maxlength="12"
+            />
+            <button type="button" id="btnConfirmNewCat" class="btn-paste">確定新增</button>
+          </div>
+        </div>
+
+        <!-- 6. 選填標籤 -->
+        <div class="form-group">
+          <label for="inputTags" class="form-label">6. 關鍵字標籤（選填，用空格隔開）</label>
+          <input
+            type="text"
+            id="inputTags"
+            class="form-input"
+            placeholder="例如：氣炸鍋 新手 省錢"
+          />
+        </div>
+
+        <button type="submit" id="btnSaveBookmark" class="btn-submit-main">
+          ✅ 儲存這筆收藏
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       彈窗 2：匯出 / 匯入備份面板
+       ======================================================================== -->
+  <div id="backupModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="backupModalTitle" class="modal-title">💾 備份與還原收藏資料</h2>
+        <button type="button" id="btnCloseBackupModal" class="btn-close-modal" aria-label="關閉備份視窗">✕</button>
+      </div>
+
+      <!-- 匯出 JSON -->
+      <div class="backup-card">
+        <h4>1. 下載完整備份檔（JSON 格式）</h4>
+        <p>把目前所有收藏、筆記與分類打包成一個檔案，換手機或重灌電腦時可以完整還原。</p>
+        <button type="button" id="btnExportJson" class="btn-backup-action">
+          ⬇️ 下載 JSON 備份檔
+        </button>
+      </div>
+
+      <!-- 匯出可閱讀清單（方便傳 LINE 或列印） -->
+      <div class="backup-card">
+        <h4>2. 分享或匯出閱讀清單</h4>
+        <p>整理成一般人也看得懂的清單，方便直接貼到 LINE 傳給親友，或下載成網頁版目錄。</p>
+        <button type="button" id="btnCopyReadableText" class="btn-backup-action secondary">
+          📋 複製文字清單（可直接貼到 LINE）
+        </button>
+        <button type="button" id="btnExportHtml" class="btn-backup-action secondary">
+          📄 下載可點擊的 HTML 網頁清單
+        </button>
+      </div>
+
+      <!-- 從 JSON 匯入還原 -->
+      <div class="backup-card">
+        <h4>3. 從 JSON 備份檔匯入還原</h4>
+        <p>選擇之前下載的 <code>.json</code> 備份檔，可選擇「合併新增」或「完全覆蓋」。</p>
+        <input type="file" id="fileImportJson" accept=".json,application/json" style="display: none;" />
+        <button type="button" id="btnImportMerge" class="btn-backup-action secondary">
+          ➕ 匯入並「合併」到現有收藏（不重複覆蓋）
+        </button>
+        <button type="button" id="btnImportReplace" class="btn-backup-action secondary" style="border-color: #dc2626; color: #dc2626;">
+          🔄 匯入並「覆蓋」全部現有資料
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       彈窗 3：自訂大字體確認對話框（取代系統原生 confirm）
+       ======================================================================== -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-panel" style="max-width: 500px;">
+      <div class="modal-header">
+        <h2 id="confirmModalTitle" class="modal-title">請確認操作</h2>
+        <button type="button" id="btnCloseConfirmModal" class="btn-close-modal" aria-label="關閉">✕</button>
+      </div>
+      <p id="confirmModalMessage" style="font-size: 20px; font-weight: 700; margin: 0 0 22px; line-height: 1.6;"></p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <button type="button" id="btnConfirmCancel" class="btn-card btn-toggle-read">取消</button>
+        <button type="button" id="btnConfirmOk" class="btn-card" style="background-color: var(--danger-bg); color: var(--danger-text);">確定執行</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. 常數與預設資料定義
+         ====================================================================== */
+      const STORAGE_KEY_ITEMS = 'haozhao_bookmarks_v1';
+      const STORAGE_KEY_CATS = 'haozhao_categories_v1';
+      const STORAGE_KEY_THEME = 'haozhao_theme_v1';
+
+      const DEFAULT_CATEGORIES = [
+        '實用教學',
+        '美食料理',
+        '健康生活',
+        '旅遊景點',
+        '投資理財',
+        '影音娛樂',
+        '其他'
+      ];
+
+      // 初次開啟時預載 3 筆實用示範收藏
+      const SAMPLE_ITEMS = [
+        {
+          id: 'sample-1',
+          url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+          type: 'video',
+          title: '【零失敗家常菜】氣炸鍋烤地瓜與酥脆雞腿排，免顧火 20 分鐘上桌',
+          note: '重點在 04:20 的溫度設定：先 180 度 12 分鐘，翻面再 200 度 5 分鐘才會酥脆！',
+          category: '美食料理',
+          tags: ['氣炸鍋', '家常菜', '新手料理'],
+          isRead: false,
+          isStarred: true,
+          createdAt: Date.now() - 3600 * 1000 * 5
+        },
+        {
+          id: 'sample-2',
+          url: 'https://www.taiwan.net.tw/',
+          type: 'web',
+          title: '台灣觀光資訊網｜精選深度慢旅與無障礙友善步道推薦指南',
+          note: '週末帶家人出遊參考，裡面有整理坡度平緩、好停車的半日遊景點清單。',
+          category: '旅遊景點',
+          tags: ['週末出遊', '台灣旅遊', '散步步道'],
+          isRead: false,
+          isStarred: false,
+          createdAt: Date.now() - 3600 * 1000 * 28
+        },
+        {
+          id: 'sample-3',
+          url: 'https://youtu.be/9bZkp7q19f0',
+          type: 'video',
+          title: '手機字體太小看不清楚？3 步驟把 LINE 與系統字體調到最大最清晰',
+          note: '在影片 01:50 有教怎麼把螢幕顯示比例一起放大，操作起來不會誤觸。',
+          category: '實用教學',
+          tags: ['手機設定', '大字體', '實用技巧'],
+          isRead: true,
+          isStarred: true,
+          createdAt: Date.now() - 3600 * 1000 * 72
+        }
+      ];
+
+      /* ======================================================================
+         2. 應用程式狀態 (State)
+         ====================================================================== */
+      let items = [];
+      let categories = [];
+      let activeStatusFilter = 'all'; // 'all' | 'unread' | 'starred' | 'video' | 'web'
+      let activeCategoryFilter = 'ALL'; // 'ALL' 或分類名稱
+      let searchQuery = '';
+      let selectedFormType = 'web'; // 'video' | 'web'
+      let selectedFormCategory = '實用教學';
+      let importMode = 'merge'; // 'merge' | 'replace'
+      let confirmCallback = null;
+
+      /* ======================================================================
+         3. DOM 元素參照
+         ====================================================================== */
+      const elToast = document.getElementById('toastBanner');
+      const elBtnThemeToggle = document.getElementById('btnThemeToggle');
+      const elBtnOpenBackup = document.getElementById('btnOpenBackup');
+      const elSearchInput = document.getElementById('searchInput');
+      const elBtnClearSearch = document.getElementById('btnClearSearch');
+      const elStatusFilterRow = document.getElementById('statusFilterRow');
+      const elCategoryFilterRow = document.getElementById('categoryFilterRow');
+      const elResultCountText = document.getElementById('resultCountText');
+      const elBtnResetFilters = document.getElementById('btnResetFilters');
+      const elCardsList = document.getElementById('cardsList');
+      const elBtnFabAdd = document.getElementById('btnFabAdd');
+
+      // 新增/編輯表單元素
+      const elFormModal = document.getElementById('formModal');
+      const elFormModalTitle = document.getElementById('formModalTitle');
+      const elBtnCloseFormModal = document.getElementById('btnCloseFormModal');
+      const elBookmarkForm = document.getElementById('bookmarkForm');
+      const elEditItemId = document.getElementById('editItemId');
+      const elInputUrl = document.getElementById('inputUrl');
+      const elBtnPasteClipboard = document.getElementById('btnPasteClipboard');
+      const elUrlDetectHint = document.getElementById('urlDetectHint');
+      const elBtnTypeVideo = document.getElementById('btnTypeVideo');
+      const elBtnTypeWeb = document.getElementById('btnTypeWeb');
+      const elInputTitle = document.getElementById('inputTitle');
+      const elInputNote = document.getElementById('inputNote');
+      const elModalCategoryGrid = document.getElementById('modalCategoryGrid');
+      const elNewCategoryRow = document.getElementById('newCategoryRow');
+      const elInputNewCategory = document.getElementById('inputNewCategory');
+      const elBtnConfirmNewCat = document.getElementById('btnConfirmNewCat');
+      const elInputTags = document.getElementById('inputTags');
+      const elBtnSaveBookmark = document.getElementById('btnSaveBookmark');
+
+      // 備份面板元素
+      const elBackupModal = document.getElementById('backupModal');
+      const elBtnCloseBackupModal = document.getElementById('btnCloseBackupModal');
+      const elBtnExportJson = document.getElementById('btnExportJson');
+      const elBtnCopyReadableText = document.getElementById('btnCopyReadableText');
+      const elBtnExportHtml = document.getElementById('btnExportHtml');
+      const elFileImportJson = document.getElementById('fileImportJson');
+      const elBtnImportMerge = document.getElementById('btnImportMerge');
+      const elBtnImportReplace = document.getElementById('btnImportReplace');
+
+      // 確認對話框元素
+      const elConfirmModal = document.getElementById('confirmModal');
+      const elConfirmModalTitle = document.getElementById('confirmModalTitle');
+      const elConfirmModalMessage = document.getElementById('confirmModalMessage');
+      const elBtnCloseConfirmModal = document.getElementById('btnCloseConfirmModal');
+      const elBtnConfirmCancel = document.getElementById('btnConfirmCancel');
+      const elBtnConfirmOk = document.getElementById('btnConfirmOk');
+
+      /* ======================================================================
+         4. 工具函式
+         ====================================================================== */
+      let toastTimer = null;
+      function showToast(message) {
+        elToast.textContent = message;
+        elToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          elToast.classList.remove('show');
+        }, 2800);
+      }
+
+      function showConfirm(title, message, onConfirm) {
+        elConfirmModalTitle.textContent = title;
+        elConfirmModalMessage.textContent = message;
+        confirmCallback = onConfirm;
+        elConfirmModal.classList.add('open');
+      }
+
+      function closeConfirm() {
+        elConfirmModal.classList.remove('open');
+        confirmCallback = null;
+      }
+
+      // 自動判斷網址是否為影片網站
+      function detectContentType(urlStr) {
+        if (!urlStr) return 'web';
+        const lower = urlStr.toLowerCase();
+        const videoDomains = [
+          'youtube.com',
+          'youtu.be',
+          'm.youtube.com',
+          'tiktok.com',
+          'vm.tiktok.com',
+          'vimeo.com',
+          'bilibili.com',
+          'b23.tv',
+          'twitch.tv',
+          'dailymotion.com',
+          'instagram.com/reel',
+          'instagram.com/reels',
+          'facebook.com/watch',
+          'fb.watch'
+        ];
+        const isVideo = videoDomains.some((domain) => lower.includes(domain));
+        return isVideo ? 'video' : 'web';
+      }
+
+      // 補齊網址協定並驗證基本格式
+      function normalizeUrl(rawUrl) {
+        let trimmed = rawUrl.trim();
+        if (!trimmed) return '';
+        if (!/^https?:\/\//i.test(trimmed)) {
+          trimmed = 'https://' + trimmed;
+        }
+        return trimmed;
+      }
+
+      // 提取乾淨網域名稱
+      function extractDomain(urlStr) {
+        try {
+          const u = new URL(urlStr);
+          return u.hostname.replace(/^www\./i, '');
+        } catch (e) {
+          return urlStr;
+        }
+      }
+
+      // 格式化台灣日期
+      function formatDate(timestamp) {
+        const d = new Date(timestamp);
+        if (isNaN(d.getTime())) return '';
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}/${m}/${day}`;
+      }
+
+      // HTML 跳脫防 XSS
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* ======================================================================
+         5. LocalStorage 資料讀寫
+         ====================================================================== */
+      function loadData() {
+        try {
+          const savedCats = localStorage.getItem(STORAGE_KEY_CATS);
+          if (savedCats) {
+            const parsedCats = JSON.parse(savedCats);
+            categories = Array.isArray(parsedCats) && parsedCats.length > 0
+              ? parsedCats
+              : [...DEFAULT_CATEGORIES];
+          } else {
+            categories = [...DEFAULT_CATEGORIES];
+            localStorage.setItem(STORAGE_KEY_CATS, JSON.stringify(categories));
+          }
+
+          const savedItems = localStorage.getItem(STORAGE_KEY_ITEMS);
+          if (savedItems !== null) {
+            const parsedItems = JSON.parse(savedItems);
+            items = Array.isArray(parsedItems) ? parsedItems : [];
+          } else {
+            // 初次開啟載入 3 筆實用示範
+            items = [...SAMPLE_ITEMS];
+            saveItems();
+          }
+
+          const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+          if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            elBtnThemeToggle.innerHTML = '☀️ 日間模式';
+          }
+        } catch (err) {
+          console.error('讀取本地儲存資料失敗:', err);
+          categories = [...DEFAULT_CATEGORIES];
+          items = [...SAMPLE_ITEMS];
+        }
+      }
+
+      function saveItems() {
+        try {
+          localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(items));
+        } catch (err) {
+          showToast('⚠️ 儲存空間已滿，建議先匯出備份！');
+        }
+      }
+
+      function saveCategories() {
+        try {
+          localStorage.setItem(STORAGE_KEY_CATS, JSON.stringify(categories));
+        } catch (err) {
+          console.error('儲存分類失敗:', err);
+        }
+      }
+
+      /* ======================================================================
+         6. 篩選計算與畫面渲染
+         ====================================================================== */
+      function getFilteredItems() {
+        const q = searchQuery.trim().toLowerCase();
+
+        return items.filter((item) => {
+          // 1. 狀態篩選
+          if (activeStatusFilter === 'unread' && item.isRead) return false;
+          if (activeStatusFilter === 'starred' && !item.isStarred) return false;
+          if (activeStatusFilter === 'video' && item.type !== 'video') return false;
+          if (activeStatusFilter === 'web' && item.type !== 'web') return false;
+
+          // 2. 主分類篩選
+          if (activeCategoryFilter !== 'ALL' && item.category !== activeCategoryFilter) {
+            return false;
+          }
+
+          // 3. 關鍵字全文搜尋（比對標題、重點筆記、標籤、分類、網址）
+          if (q) {
+            const tagsText = Array.isArray(item.tags) ? item.tags.join(' ') : '';
+            const searchable = [
+              item.title || '',
+              item.note || '',
+              tagsText,
+              item.category || '',
+              item.url || ''
+            ]
+              .join(' ')
+              .toLowerCase();
+            if (!searchable.includes(q)) return false;
+          }
+
+          return true;
+        });
+      }
+
+      function renderStatusFilters() {
+        const counts = {
+          all: items.length,
+          unread: items.filter((i) => !i.isRead).length,
+          starred: items.filter((i) => i.isStarred).length,
+          video: items.filter((i) => i.type === 'video').length,
+          web: items.filter((i) => i.type === 'web').length
+        };
+
+        const defs = [
+          { key: 'all', label: '全部', count: counts.all },
+          { key: 'unread', label: '🟢 未看過', count: counts.unread },
+          { key: 'starred', label: '⭐ 精選', count: counts.starred },
+          { key: 'video', label: '🎬 僅看影片', count: counts.video },
+          { key: 'web', label: '🌐 僅看網頁', count: counts.web }
+        ];
+
+        elStatusFilterRow.innerHTML = defs
+          .map((d) => {
+            const activeClass = activeStatusFilter === d.key ? 'active' : '';
+            return `
+              <button type="button" class="chip-btn ${activeClass}" data-status="${d.key}">
+                <span>${d.label}</span>
+                <span class="count-badge">${d.count}</span>
+              </button>
+            `;
+          })
+          .join('');
+      }
+
+      function renderCategoryFilters() {
+        // 確保若有匯入的自訂分類不在清單中也能顯示
+        const allCatSet = new Set(categories);
+        items.forEach((item) => {
+          if (item.category) allCatSet.add(item.category);
+        });
+        const catList = Array.from(allCatSet);
+
+        let html = `
+          <button type="button" class="chip-btn ${activeCategoryFilter === 'ALL' ? 'active' : ''}" data-cat="ALL">
+            <span>全部分類</span>
+          </button>
+        `;
+
+        html += catList
+          .map((cat) => {
+            const count = items.filter((i) => i.category === cat).length;
+            const activeClass = activeCategoryFilter === cat ? 'active' : '';
+            return `
+              <button type="button" class="chip-btn ${activeClass}" data-cat="${escapeHtml(cat)}">
+                <span>${escapeHtml(cat)}</span>
+                <span class="count-badge">${count}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        elCategoryFilterRow.innerHTML = html;
+      }
+
+      function renderCards() {
+        const filtered = getFilteredItems();
+        const isFiltering =
+          activeStatusFilter !== 'all' ||
+          activeCategoryFilter !== 'ALL' ||
+          searchQuery.trim() !== '';
+
+        elResultCountText.textContent = isFiltering
+          ? `找到 ${filtered.length} 筆符合的收藏（共 ${items.length} 筆）`
+          : `目前共有 ${items.length} 筆收藏`;
+
+        elBtnResetFilters.style.display = isFiltering ? 'inline-flex' : 'none';
+
+        if (filtered.length === 0) {
+          elCardsList.innerHTML = `
+            <div class="empty-state">
+              <span class="empty-icon">📭</span>
+              <h3 class="empty-title">${items.length === 0 ? '目前還沒有任何收藏' : '找不到符合條件的收藏'}</h3>
+              <p class="empty-desc">
+                ${items.length === 0
+                  ? '點擊右下角的「＋ 新增收藏」，把想看的好影片或實用網頁存起來吧！'
+                  : '試試看切換其他分類，或清除搜尋關鍵字。'}
+              </p>
+              ${isFiltering
+                ? '<button type="button" id="btnEmptyReset" class="btn-card btn-open" style="margin: 0 auto; padding: 0 24px;">↺ 顯示全部收藏</button>'
+                : ''}
+            </div>
+          `;
+          const btnEmptyReset = document.getElementById('btnEmptyReset');
+          if (btnEmptyReset) {
+            btnEmptyReset.addEventListener('click', resetAllFilters);
+          }
+          return;
+        }
+
+        elCardsList.innerHTML = filtered
+          .map((item) => {
+            const isVideo = item.type === 'video';
+            const typeBadge = isVideo
+              ? '<span class="badge badge-video">🎬 影片</span>'
+              : '<span class="badge badge-web">🌐 網頁</span>';
+
+            const readBadge = item.isRead
+              ? '<span class="badge badge-read">✓ 已看過</span>'
+              : '<span class="badge badge-unread">● 未看過</span>';
+
+            const starBadge = item.isStarred
+              ? '<span class="badge badge-star">⭐ 精選</span>'
+              : '';
+
+            const noteBlock = item.note && item.note.trim()
+              ? `
+                <div class="card-note">
+                  <span class="card-note-label">💡 重點筆記：</span>
+                  ${escapeHtml(item.note)}
+                </div>
+              `
+              : '';
+
+            const tagsBlock = Array.isArray(item.tags) && item.tags.length > 0
+              ? `
+                <div class="card-tags">
+                  ${item.tags.map((t) => `<span class="tag-pill">#${escapeHtml(t)}</span>`).join('')}
+                </div>
+              `
+              : '';
+
+            const domain = extractDomain(item.url);
+            const dateStr = formatDate(item.createdAt);
+
+            return `
+              <article class="item-card ${item.isRead ? 'is-read' : ''}" data-id="${escapeHtml(item.id)}">
+                <div class="card-badges">
+                  ${typeBadge}
+                  ${readBadge}
+                  <span class="badge badge-category">📂 ${escapeHtml(item.category || '其他')}</span>
+                  ${starBadge}
+                </div>
+
+                <h2 class="card-title">${escapeHtml(item.title)}</h2>
+
+                ${noteBlock}
+                ${tagsBlock}
+
+                <div class="card-meta">
+                  <span class="card-domain" title="${escapeHtml(item.url)}">🔗 ${escapeHtml(domain)}</span>
+                  <span>收藏於 ${escapeHtml(dateStr)}</span>
+                </div>
+
+                <div class="card-actions-primary">
+                  <button type="button" class="btn-card btn-open" data-action="open" data-id="${escapeHtml(item.id)}">
+                    ${isVideo ? '▶️ 開啟觀看' : '📖 開啟閱讀'}
+                  </button>
+                  <button type="button" class="btn-card btn-toggle-read" data-action="toggle-read" data-id="${escapeHtml(item.id)}">
+                    ${item.isRead ? '↺ 改回未看' : '✓ 標記已看'}
+                  </button>
+                  <button type="button" class="btn-card btn-toggle-star ${item.isStarred ? 'starred' : ''}" data-action="toggle-star" data-id="${escapeHtml(item.id)}">
+                    ${item.isStarred ? '★ 已精選' : '☆ 精選'}
+                  </button>
+                </div>
+
+                <div class="card-actions-secondary">
+                  <button type="button" class="btn-sub" data-action="edit" data-id="${escapeHtml(item.id)}">
+                    ✏️ 編輯內容
+                  </button>
+                  <button type="button" class="btn-sub btn-delete" data-action="delete" data-id="${escapeHtml(item.id)}">
+                    🗑️ 刪除
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      function renderAll() {
+        renderStatusFilters();
+        renderCategoryFilters();
+        renderCards();
+      }
+
+      function resetAllFilters() {
+        activeStatusFilter = 'all';
+        activeCategoryFilter = 'ALL';
+        searchQuery = '';
+        elSearchInput.value = '';
+        elBtnClearSearch.classList.remove('visible');
+        renderAll();
+      }
+
+      /* ======================================================================
+         7. 新增 / 編輯表單邏輯
+         ====================================================================== */
+      function updateTypeButtonsUI() {
+        elBtnTypeVideo.className = 'btn-type-option' + (selectedFormType === 'video' ? ' selected-video' : '');
+        elBtnTypeWeb.className = 'btn-type-option' + (selectedFormType === 'web' ? ' selected-web' : '');
+      }
+
+      function renderModalCategories() {
+        let html = categories
+          .map((cat) => {
+            const selected = selectedFormCategory === cat ? 'selected' : '';
+            return `
+              <button type="button" class="btn-cat-option ${selected}" data-cat="${escapeHtml(cat)}">
+                ${escapeHtml(cat)}
+              </button>
+            `;
+          })
+          .join('');
+
+        html += `
+          <button type="button" id="btnShowNewCat" class="btn-cat-option btn-cat-add">
+            ＋ 自訂分類
+          </button>
+        `;
+
+        elModalCategoryGrid.innerHTML = html;
+      }
+
+      function openAddModal() {
+        elEditItemId.value = '';
+        elFormModalTitle.textContent = '➕ 新增影片或網頁收藏';
+        elBtnSaveBookmark.textContent = '✅ 儲存這筆收藏';
+        elInputUrl.value = '';
+        elInputTitle.value = '';
+        elInputNote.value = '';
+        elInputTags.value = '';
+        elUrlDetectHint.textContent = '系統會自動辨識是「🎬 影片」或「🌐 網頁」';
+
+        selectedFormType = 'web';
+        selectedFormCategory = categories[0] || '實用教學';
+        elNewCategoryRow.classList.remove('visible');
+        elInputNewCategory.value = '';
+
+        updateTypeButtonsUI();
+        renderModalCategories();
+        elFormModal.classList.add('open');
+        setTimeout(() => elInputUrl.focus(), 100);
+      }
+
+      function openEditModal(itemId) {
+        const target = items.find((i) => i.id === itemId);
+        if (!target) return;
+
+        elEditItemId.value = target.id;
+        elFormModalTitle.textContent = '✏️ 編輯收藏內容';
+        elBtnSaveBookmark.textContent = '💾 儲存修改';
+        elInputUrl.value = target.url;
+        elInputTitle.value = target.title;
+        elInputNote.value = target.note || '';
+        elInputTags.value = Array.isArray(target.tags) ? target.tags.join(' ') : '';
+        elUrlDetectHint.textContent = '可修改網址、筆記或更換分類';
+
+        selectedFormType = target.type || 'web';
+        if (target.category && !categories.includes(target.category)) {
+          categories.push(target.category);
+          saveCategories();
+        }
+        selectedFormCategory = target.category || categories[0] || '其他';
+        elNewCategoryRow.classList.remove('visible');
+
+        updateTypeButtonsUI();
+        renderModalCategories();
+        elFormModal.classList.add('open');
+      }
+
+      function closeFormModal() {
+        elFormModal.classList.remove('open');
+      }
+
+      function handleUrlChanged() {
+        const val = elInputUrl.value.trim();
+        if (!val) {
+          elUrlDetectHint.textContent = '系統會自動辨識是「🎬 影片」或「🌐 網頁」';
+          return;
+        }
+        const detected = detectContentType(val);
+        selectedFormType = detected;
+        updateTypeButtonsUI();
+        elUrlDetectHint.textContent =
+          detected === 'video'
+            ? '✨ 已自動偵測為「🎬 影片」連結！'
+            : '✨ 已自動偵測為「🌐 網頁文章」連結！';
+      }
+
+      /* ======================================================================
+         8. 卡片操作處理（開啟觀看、標記已看、精選、編輯、刪除）
+         ====================================================================== */
+      function handleCardAction(action, itemId) {
+        const index = items.findIndex((i) => i.id === itemId);
+        if (index === -1) return;
+        const item = items[index];
+
+        if (action === 'open') {
+          window.open(item.url, '_blank', 'noopener,noreferrer');
+          if (!item.isRead) {
+            item.isRead = true;
+            saveItems();
+            renderAll();
+            showToast('已開啟連結，並自動幫你標記為「已看過」✓');
+          }
+        } else if (action === 'toggle-read') {
+          item.isRead = !item.isRead;
+          saveItems();
+          renderAll();
+          showToast(item.isRead ? '✓ 已標記為「已看過」' : '🟢 已改回「未看過」');
+        } else if (action === 'toggle-star') {
+          item.isStarred = !item.isStarred;
+          saveItems();
+          renderAll();
+          showToast(item.isStarred ? '⭐ 已加入星號精選！' : '已取消星號精選');
+        } else if (action === 'edit') {
+          openEditModal(itemId);
+        } else if (action === 'delete') {
+          showConfirm(
+            '確定要刪除這筆收藏嗎？',
+            `即將刪除：「${item.title}」\n刪除後無法復原喔！`,
+            () => {
+              items.splice(index, 1);
+              saveItems();
+              renderAll();
+              showToast('🗑️ 已刪除該筆收藏');
+            }
+          );
+        }
+      }
+
+      /* ======================================================================
+         9. 匯出 / 匯入備份功能
+         ====================================================================== */
+      function downloadFile(content, filename, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function exportJsonBackup() {
+        const payload = {
+          app: '好找收藏庫',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          categories: categories,
+          items: items
+        };
+        const dateTag = formatDate(Date.now()).replace(/\//g, '-');
+        downloadFile(
+          JSON.stringify(payload, null, 2),
+          `好找收藏庫備份_${dateTag}.json`,
+          'application/json;charset=utf-8'
+        );
+        showToast('✅ 已下載 JSON 備份檔！');
+      }
+
+      function buildReadableText() {
+        if (items.length === 0) return '目前沒有任何收藏。';
+        const lines = [`📌 我的好找收藏清單（共 ${items.length} 筆）`, '===================='];
+        items.forEach((item, idx) => {
+          const typeLabel = item.type === 'video' ? '🎬 影片' : '🌐 網頁';
+          lines.push(`${idx + 1}. [${typeLabel}｜${item.category}] ${item.title}`);
+          if (item.note) lines.push(`   💡 重點：${item.note}`);
+          lines.push(`   🔗 網址：${item.url}`);
+          lines.push('');
+        });
+        return lines.join('\n');
+      }
+
+      function copyReadableList() {
+        const text = buildReadableText();
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('📋 已複製文字清單！可直接貼到 LINE 傳送');
+        } catch (err) {
+          showToast('⚠️ 複製失敗，請改用下載 HTML 網頁清單');
+        }
+        document.body.removeChild(textarea);
+      }
+
+      function exportReadableHtml() {
+        const dateTag = formatDate(Date.now()).replace(/\//g, '-');
+        const listHtml = items
+          .map((item) => {
+            const typeText = item.type === 'video' ? '🎬 影片' : '🌐 網頁';
+            const noteHtml = item.note
+              ? `<p style="background:#fef08a;padding:10px 14px;border-left:5px solid #ca8a04;border-radius:8px;font-weight:bold;">💡 重點筆記：${escapeHtml(item.note)}</p>`
+              : '';
+            return `
+              <div style="border:2px solid #0f172a;border-radius:14px;padding:18px;margin-bottom:16px;background:#fff;">
+                <div style="font-size:15px;font-weight:bold;color:#1d4ed8;margin-bottom:6px;">
+                  ${typeText} ｜ 分類：${escapeHtml(item.category)} ｜ ${item.isStarred ? '⭐ 精選' : ''}
+                </div>
+                <h2 style="margin:0 0 10px;font-size:21px;">
+                  <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" style="color:#0f172a;text-decoration:underline;">
+                    ${escapeHtml(item.title)}
+                  </a>
+                </h2>
+                ${noteHtml}
+                <div style="font-size:14px;color:#475569;word-break:break-all;">網址：${escapeHtml(item.url)}</div>
+              </div>
+            `;
+          })
+          .join('');
+
+        const fullHtml = `<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>好找收藏庫清單 (${dateTag})</title>
+</head>
+<body style="font-family:sans-serif;max-width:720px;margin:20px auto;padding:0 16px;background:#f1f5f9;color:#0f172a;font-size:18px;line-height:1.6;">
+  <h1 style="font-size:26px;">📌 好找收藏庫清單（共 ${items.length} 筆）</h1>
+  <p style="color:#475569;">匯出日期：${dateTag}（點擊標題即可直接開啟觀看）</p>
+  ${listHtml}
+</body>
+</html>`;
+
+        downloadFile(fullHtml, `好找收藏清單_${dateTag}.html`, 'text/html;charset=utf-8');
+        showToast('📄 已下載可點擊的 HTML 網頁清單！');
+      }
+
+      function handleImportFile(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            const importedItems = Array.isArray(parsed) ? parsed : parsed.items;
+            const importedCats = Array.isArray(parsed.categories) ? parsed.categories : [];
+
+            if (!Array.isArray(importedItems)) {
+              throw new Error('格式不符');
+            }
+
+            // 清理並驗證每筆匯入項目
+            const sanitized = importedItems
+              .filter((it) => it && typeof it.url === 'string' && it.url.trim() !== '')
+              .map((it) => ({
+                id: String(it.id || 'imp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7)),
+                url: normalizeUrl(it.url),
+                type: it.type === 'video' ? 'video' : detectContentType(it.url),
+                title: String(it.title || extractDomain(it.url)),
+                note: String(it.note || ''),
+                category: String(it.category || '其他'),
+                tags: Array.isArray(it.tags) ? it.tags.map(String) : [],
+                isRead: Boolean(it.isRead),
+                isStarred: Boolean(it.isStarred),
+                createdAt: Number(it.createdAt) || Date.now()
+              }));
+
+            if (importMode === 'replace') {
+              items = sanitized;
+              if (importedCats.length > 0) {
+                categories = Array.from(new Set([...DEFAULT_CATEGORIES, ...importedCats]));
+              }
+              saveCategories();
+              saveItems();
+              renderAll();
+              elBackupModal.classList.remove('open');
+              showToast(`🔄 已還原並覆蓋為 ${items.length} 筆收藏！`);
+            } else {
+              // 合併模式：依網址或 ID 避免重複
+              const existingUrls = new Set(items.map((i) => i.url));
+              let addedCount = 0;
+              sanitized.forEach((newItem) => {
+                if (!existingUrls.has(newItem.url)) {
+                  items.unshift(newItem);
+                  existingUrls.add(newItem.url);
+                  addedCount++;
+                }
+                if (newItem.category && !categories.includes(newItem.category)) {
+                  categories.push(newItem.category);
+                }
+              });
+              saveCategories();
+              saveItems();
+              renderAll();
+              elBackupModal.classList.remove('open');
+              showToast(`➕ 合併完成！新增了 ${addedCount} 筆收藏`);
+            }
+          } catch (err) {
+            showToast('❌ 檔案格式錯誤，請確認選擇的是正確的 JSON 備份檔');
+          } finally {
+            elFileImportJson.value = '';
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      /* ======================================================================
+         10. 事件監聽綁定
+         ====================================================================== */
+      // 日/夜間高對比模式切換
+      elBtnThemeToggle.addEventListener('click', () => {
+        const isDark = document.body.classList.toggle('dark-mode');
+        elBtnThemeToggle.innerHTML = isDark ? '☀️ 日間模式' : '🌙 夜間模式';
+        localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+      });
+
+      // 即時搜尋框
+      elSearchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        elBtnClearSearch.classList.toggle('visible', searchQuery.length > 0);
+        renderCards();
+      });
+
+      elBtnClearSearch.addEventListener('click', () => {
+        searchQuery = '';
+        elSearchInput.value = '';
+        elBtnClearSearch.classList.remove('visible');
+        renderCards();
+        elSearchInput.focus();
+      });
+
+      // 狀態篩選點擊
+      elStatusFilterRow.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-status]');
+        if (!btn) return;
+        activeStatusFilter = btn.getAttribute('data-status');
+        renderAll();
+      });
+
+      // 主分類膠囊點擊
+      elCategoryFilterRow.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        activeCategoryFilter = btn.getAttribute('data-cat');
+        renderAll();
+      });
+
+      elBtnResetFilters.addEventListener('click', resetAllFilters);
+
+      // 卡片列表事件委派
+      elCardsList.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-id');
+        handleCardAction(action, id);
+      });
+
+      // 右下角「＋ 新增收藏」按鈕
+      elBtnFabAdd.addEventListener('click', openAddModal);
+      elBtnCloseFormModal.addEventListener('click', closeFormModal);
+
+      // 點擊彈窗背景關閉
+      [elFormModal, elBackupModal, elConfirmModal].forEach((backdrop) => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) {
+            backdrop.classList.remove('open');
+          }
+        });
+      });
+
+      // 網址輸入自動偵測類型
+      elInputUrl.addEventListener('input', handleUrlChanged);
+      elInputUrl.addEventListener('paste', () => setTimeout(handleUrlChanged, 30));
+
+      // 貼上剪貼簿大按鈕
+      elBtnPasteClipboard.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            const text = await navigator.clipboard.readText();
+            if (text && text.trim()) {
+              elInputUrl.value = text.trim();
+              handleUrlChanged();
+              showToast('📋 已成功貼上剪貼簿內容！');
+              return;
+            }
+          }
+          elInputUrl.focus();
+          showToast('請長按網址輸入框並點選「貼上」');
+        } catch (err) {
+          elInputUrl.focus();
+          showToast('請長按網址輸入框並點選「貼上」');
+        }
+      });
+
+      // 類型切換（影片 / 網頁）
+      elBtnTypeVideo.addEventListener('click', () => {
+        selectedFormType = 'video';
+        updateTypeButtonsUI();
+      });
+
+      elBtnTypeWeb.addEventListener('click', () => {
+        selectedFormType = 'web';
+        updateTypeButtonsUI();
+      });
+
+      // 表單內主分類單選與自訂新增
+      elModalCategoryGrid.addEventListener('click', (e) => {
+        const catBtn = e.target.closest('[data-cat]');
+        if (catBtn) {
+          selectedFormCategory = catBtn.getAttribute('data-cat');
+          elNewCategoryRow.classList.remove('visible');
+          renderModalCategories();
+          return;
+        }
+        if (e.target.closest('#btnShowNewCat')) {
+          elNewCategoryRow.classList.toggle('visible');
+          if (elNewCategoryRow.classList.contains('visible')) {
+            elInputNewCategory.focus();
+          }
+        }
+      });
+
+      elBtnConfirmNewCat.addEventListener('click', () => {
+        const newCat = elInputNewCategory.value.trim();
+        if (!newCat) {
+          showToast('請輸入分類名稱');
+          return;
+        }
+        if (!categories.includes(newCat)) {
+          categories.push(newCat);
+          saveCategories();
+        }
+        selectedFormCategory = newCat;
+        elInputNewCategory.value = '';
+        elNewCategoryRow.classList.remove('visible');
+        renderModalCategories();
+        showToast(`✅ 已新增並選取分類「${newCat}」`);
+      });
+
+      // 表單送出儲存（新增或編輯）
+      elBookmarkForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const normalizedUrl = normalizeUrl(elInputUrl.value);
+        if (!normalizedUrl) {
+          showToast('⚠️ 請先輸入或貼上網址！');
+          elInputUrl.focus();
+          return;
+        }
+
+        try {
+          new URL(normalizedUrl);
+        } catch (err) {
+          showToast('⚠️ 網址格式似乎不正確，請再檢查一下');
+          elInputUrl.focus();
+          return;
+        }
+
+        const rawTitle = elInputTitle.value.trim();
+        const finalTitle =
+          rawTitle ||
+          (selectedFormType === 'video'
+            ? `影片收藏 (${extractDomain(normalizedUrl)})`
+            : `網頁收藏 (${extractDomain(normalizedUrl)})`);
+
+        const note = elInputNote.value.trim();
+        const rawTags = elInputTags.value.trim();
+        const tags = rawTags
+          ? Array.from(
+              new Set(
+                rawTags
+                  .split(/[\s,，#]+/)
+                  .map((t) => t.trim())
+                  .filter(Boolean)
+              )
+            )
+          : [];
+
+        const editId = elEditItemId.value;
+        if (editId) {
+          const idx = items.findIndex((i) => i.id === editId);
+          if (idx !== -1) {
+            items[idx] = {
+              ...items[idx],
+              url: normalizedUrl,
+              type: selectedFormType,
+              title: finalTitle,
+              note: note,
+              category: selectedFormCategory,
+              tags: tags
+            };
+            saveItems();
+            renderAll();
+            closeFormModal();
+            showToast('💾 已儲存修改！');
+          }
+        } else {
+          const newItem = {
+            id: 'item-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            url: normalizedUrl,
+            type: selectedFormType,
+            title: finalTitle,
+            note: note,
+            category: selectedFormCategory,
+            tags: tags,
+            isRead: false,
+            isStarred: false,
+            createdAt: Date.now()
+          };
+          items.unshift(newItem);
+          saveItems();
+          renderAll();
+          closeFormModal();
+          showToast('✅ 已成功收錄到收藏庫！');
+        }
+      });
+
+      // 備份與還原視窗事件
+      elBtnOpenBackup.addEventListener('click', () => elBackupModal.classList.add('open'));
+      elBtnCloseBackupModal.addEventListener('click', () => elBackupModal.classList.remove('open'));
+      elBtnExportJson.addEventListener('click', exportJsonBackup);
+      elBtnCopyReadableText.addEventListener('click', copyReadableList);
+      elBtnExportHtml.addEventListener('click', exportReadableHtml);
+
+      elBtnImportMerge.addEventListener('click', () => {
+        importMode = 'merge';
+        elFileImportJson.click();
+      });
+
+      elBtnImportReplace.addEventListener('click', () => {
+        showConfirm(
+          '確定要覆蓋現有收藏嗎？',
+          '選擇「覆蓋」將會清空目前清單，完全替換成備份檔裡的資料喔！',
+          () => {
+            importMode = 'replace';
+            elFileImportJson.click();
+          }
+        );
+      });
+
+      elFileImportJson.addEventListener('change', handleImportFile);
+
+      // 確認對話框按鈕
+      elBtnCloseConfirmModal.addEventListener('click', closeConfirm);
+      elBtnConfirmCancel.addEventListener('click', closeConfirm);
+      elBtnConfirmOk.addEventListener('click', () => {
+        const fn = confirmCallback;
+        closeConfirm();
+        if (typeof fn === 'function') fn();
+      });
+
+      /* ======================================================================
+         11. 初始化啟動
+         ====================================================================== */
+      loadData();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
