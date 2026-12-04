@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>個人知識雷達</title>
 
-  <!-- 手機桌面 App 全螢幕與狀態列設定 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="知識雷達" />
@@ -82,7 +81,7 @@
       padding-bottom: 140px;
     }
 
-    /* 頂部標題列：單行不換行，下方排列分類、夜間、備份按鈕 */
+    /* 頂部標題列 */
     .app-header {
       background: var(--bg-card);
       border-bottom: 2px solid var(--border-card);
@@ -145,7 +144,6 @@
       white-space: nowrap;
     }
 
-    /* 主容器 */
     .container {
       max-width: 860px;
       margin: 0 auto;
@@ -195,7 +193,7 @@
       display: block;
     }
 
-    /* 外部新知自動雷達面板 */
+    /* 外部新知自動雷達面板：直接呈現本週最值得看連結 */
     .radar-panel {
       background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
       color: #FFFFFF;
@@ -219,7 +217,6 @@
       font-size: 20px;
       font-weight: 900;
       color: #FDE047;
-      white-space: nowrap;
     }
 
     .radar-config-btn {
@@ -244,73 +241,83 @@
     .radar-topic-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .radar-topic-card {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 14px;
-      padding: 12px;
-    }
-
-    .radar-topic-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 8px;
+      padding: 12px 14px;
     }
 
     .radar-topic-name {
       font-size: 19px;
       font-weight: 900;
-      color: #FFFFFF;
+      color: #FDE047;
+      margin-bottom: 8px;
     }
 
-    .radar-topic-query {
-      font-size: 14px;
-      color: #BAE6FD;
-      margin-top: 2px;
-      word-break: break-word;
-    }
-
-    .radar-topic-actions {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .radar-link-items {
+      display: flex;
+      flex-direction: column;
       gap: 8px;
-      margin-top: 8px;
     }
 
-    .radar-go-btn {
-      min-height: 44px;
+    .radar-link-row {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 10px;
-      border: none;
-      font-size: 15px;
-      font-weight: 900;
-      cursor: pointer;
+      padding: 10px 12px;
+    }
+
+    .radar-link-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #FFFFFF;
+      text-decoration: underline;
+      display: block;
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+
+    .radar-link-summary {
+      font-size: 14px;
+      color: #E2E8F0;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .radar-link-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .radar-open-link {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 4px;
-      text-decoration: none;
-      padding: 0 6px;
-      white-space: nowrap;
-    }
-
-    .r-btn-web {
       background: #38BDF8;
       color: #0F172A;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 6px 12px;
+      border-radius: 8px;
+      text-decoration: none;
     }
 
-    .r-btn-yt {
-      background: #F87171;
-      color: #FFFFFF;
-    }
-
-    .r-btn-ai {
-      background: #FDE047;
-      color: #0F172A;
+    .radar-save-btn {
+      background: rgba(253, 224, 71, 0.2);
+      color: #FDE047;
+      border: 1px solid #FDE047;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
     }
 
     /* 熱門分類與熱門標籤分析條 */
@@ -356,7 +363,6 @@
       white-space: nowrap;
     }
 
-    /* 搜尋框 */
     .search-box-wrap {
       position: relative;
       margin-bottom: 10px;
@@ -406,7 +412,6 @@
       display: none;
     }
 
-    /* 最近瀏覽時間軸快速按鈕 */
     .history-bar {
       display: flex;
       gap: 8px;
@@ -437,7 +442,6 @@
       border-color: var(--text-main);
     }
 
-    /* 主分類與子分類列 */
     .category-bar {
       display: flex;
       gap: 8px;
@@ -509,7 +513,6 @@
       border-color: #0F172A;
     }
 
-    /* 控制工具列 */
     .toolbar-row {
       display: flex;
       flex-wrap: wrap;
@@ -560,7 +563,6 @@
       cursor: pointer;
     }
 
-    /* 知識資產卡片 */
     .card-list {
       display: flex;
       flex-direction: column;
@@ -1008,10 +1010,8 @@
       padding: 12px;
       background: var(--bg-subtle);
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
     .empty-state {
@@ -1045,7 +1045,6 @@
 </head>
 <body>
 
-  <!-- 頂部標題列：單行不換行，下方排列分類、夜間、備份按鈕 -->
   <header class="app-header">
     <div class="header-inner">
       <div class="brand-row">
@@ -1095,14 +1094,14 @@
       </div>
     </section>
 
-    <!-- 方向 B：外部新知自動雷達（彈性關注主題 + 一鍵搜尋與 AI 提示詞） -->
+    <!-- 外部新知自動雷達：直接列出本週最值得看連結 -->
     <section class="radar-panel" id="radarPanel">
       <div class="radar-header">
-        <div class="radar-title">📡 外部新知自動雷達</div>
+        <div class="radar-title">📡 外部新知自動雷達 · 本週最值得看</div>
         <button type="button" class="radar-config-btn" id="openRadarCfgBtn">⚙️ 調整關注主題</button>
       </div>
       <div class="radar-sub-desc">
-        依你設定的關注領域、旅遊景點或近期地方活動，一鍵開啟外部網頁／影片搜尋，或複製專屬 AI 搜尋提示詞。
+        彙整你關注主題的本週精選連結，可直接點開瀏覽，或按「＋ 存入知識庫」納入追蹤。
       </div>
       <div class="radar-topic-list" id="radarTopicList"></div>
     </section>
@@ -1183,33 +1182,34 @@
   <!-- 懸浮新增大按鈕 -->
   <button type="button" class="fab-add" id="openAddBtn">＋ 收錄知識</button>
 
-  <!-- 外部雷達關注主題設定彈窗 -->
+  <!-- 調整關注主題與本週精選連結彈窗 -->
   <div class="modal-backdrop" id="radarCfgModal">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h2 class="modal-title">📡 設定外部雷達關注主題</h2>
+        <h2 class="modal-title">📡 調整關注主題與本週連結</h2>
         <button type="button" class="close-modal-btn" id="closeRadarCfgBtn">✕</button>
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="newRadarName">主題名稱（例如：XS Script 策略、近期地方活動）</label>
-        <input type="text" id="newRadarName" class="form-control" placeholder="例如：近期地方活動" />
-      </div>
-
-      <div class="two-col-grid form-group">
-        <div>
-          <label class="form-label" for="newRadarKeywords">搜尋關鍵字</label>
-          <input type="text" id="newRadarKeywords" class="form-control" placeholder="例如：市集 活動 展覽 祭典" />
-        </div>
-        <div>
-          <label class="form-label" for="newRadarScope">地區或時間範圍（選填）</label>
-          <input type="text" id="newRadarScope" class="form-control" placeholder="例如：高雄 2026年12月" />
+        <label class="form-label" for="newRadarTopicName">新增關注主題</label>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="newRadarTopicName" class="form-control" placeholder="例如：XS Script 策略、高雄活動" />
+          <button type="button" id="addRadarTopicBtn" class="action-tool-btn" style="background:var(--primary);color:#fff;border:none;padding:0 16px;">新增</button>
         </div>
       </div>
 
-      <button type="button" class="submit-big-btn" id="addRadarTopicBtn" style="margin-bottom:16px;">＋ 新增雷達關注主題</button>
+      <hr style="border:none;border-top:2px solid var(--border-card);margin:14px 0;" />
 
-      <div id="radarCfgList" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <div class="form-group">
+        <label class="form-label">為指定主題新增一筆「本週最值得看」連結</label>
+        <select id="linkTargetTopicSelect" class="form-control" style="margin-bottom:8px;"></select>
+        <input type="text" id="newRadarLinkTitle" class="form-control" placeholder="文章或活動標題" style="margin-bottom:8px;" />
+        <input type="url" id="newRadarLinkUrl" class="form-control" placeholder="https://..." style="margin-bottom:8px;" />
+        <input type="text" id="newRadarLinkSummary" class="form-control" placeholder="一句話重點摘要（選填）" style="margin-bottom:8px;" />
+        <button type="button" id="addRadarLinkBtn" class="submit-big-btn" style="min-height:48px;font-size:18px;">＋ 加入該主題的本週連結</button>
+      </div>
+
+      <div id="radarCfgList" style="display:flex;flex-direction:column;gap:10px;margin-top:16px;"></div>
     </div>
   </div>
 
@@ -1325,7 +1325,7 @@
       <div class="backup-grid">
         <button type="button" class="backup-btn" id="exportJsonBtn">
           <span>📥 匯出完整量化知識庫 (.json)</span>
-          <span>含雷達主題</span>
+          <span>含雷達連結</span>
         </button>
 
         <button type="button" class="backup-btn" id="exportHtmlBtn">
@@ -1350,9 +1350,6 @@
   <div class="toast" id="toastBox"></div>
 
   <script>
-    /* =====================================================================
-       自動繪製 512x512 高彩度立體 App 桌面圖示
-       ===================================================================== */
     (function generateAppIcons() {
       try {
         const size = 512;
@@ -1411,15 +1408,12 @@
       } catch (e) {}
     })();
 
-    /* =====================================================================
-       儲存鍵值與預設結構
-       ===================================================================== */
     const STORAGE_ITEMS_KEY = 'pkr_knowledge_items_v3';
     const LEGACY_ITEMS_KEY = 'bookmark_vault_items_v1';
     const STORAGE_CATS_KEY = 'pkr_categories_v3';
     const STORAGE_SUBCATS_KEY = 'pkr_subcategories_v3';
     const STORAGE_HISTORY_KEY = 'pkr_history_v3';
-    const STORAGE_RADAR_TOPICS_KEY = 'pkr_radar_topics_v1';
+    const STORAGE_RADAR_TOPICS_KEY = 'pkr_radar_topics_v2';
     const THEME_KEY = 'bookmark_vault_theme_v1';
 
     const DEFAULT_CATEGORIES = [
@@ -1439,11 +1433,76 @@
     };
 
     const DEFAULT_RADAR_TOPICS = [
-      { id: 'rt-1', name: 'XS Script 策略', keywords: 'XS 腳本 策略 回測 指標', scope: '最新 2026', enabled: true },
-      { id: 'rt-2', name: 'AI 提示詞與應用', keywords: 'Gemini ChatGPT 提示詞 技巧', scope: '最新', enabled: true },
-      { id: 'rt-3', name: '台股籌碼與波段', keywords: '台股 外資 投信 籌碼 主力', scope: '近期', enabled: true },
-      { id: 'rt-4', name: '旅遊景點', keywords: '景點 步道 秘境 旅遊 攻略', scope: '推薦', enabled: true },
-      { id: 'rt-5', name: '近期地方活動', keywords: '地方活動 市集 展覽 祭典 週末活動', scope: '近期 台灣', enabled: true }
+      {
+        id: 'rt-ai',
+        name: 'AI 提示詞與應用',
+        enabled: true,
+        links: [
+          {
+            id: 'rl-1',
+            title: 'AI 指令怎麼下？2026 最新指令大全與三大 AI 官方寫法差異',
+            url: 'https://aiqkangber.com/blog/ai-commands',
+            summary: '角色情境＋具體要求＋輸出格式＋驗收標準四段結構，提升指令準確度。'
+          },
+          {
+            id: 'rl-2',
+            title: 'AI 提示詞技巧 2026：越下指令 AI 越笨的四個解法',
+            url: 'https://www.data-di.com/blog/ai-lab-prompt-1',
+            summary: '解析官方指南，先試 Zero-shot 再漸進加範例並先列思考假設。'
+          }
+        ]
+      },
+      {
+        id: 'rt-stock',
+        name: '台股籌碼與波段',
+        enabled: true,
+        links: [
+          {
+            id: 'rl-3',
+            title: '盤後籌碼與三大法人買賣超總覽（群益期貨）',
+            url: 'https://www.capitalfutures.com.tw/zh-tw/Financial/GlobalArticle?ContentId=C26120400680&Category=all',
+            summary: '檢視外資、投信、自營商現貨與期貨籌碼動向與多空比變化。'
+          },
+          {
+            id: 'rl-4',
+            title: '籌碼與法人觀察：外資調節與投信低接動向（CMoney）',
+            url: 'https://www.cmoney.tw/notes/note-detail.aspx?nid=1302857',
+            summary: '觀察土洋對作與主力籌碼流向，掌握短中期波段節奏。'
+          }
+        ]
+      },
+      {
+        id: 'rt-khh',
+        name: '高雄近期活動與景點',
+        enabled: true,
+        links: [
+          {
+            id: 'rl-5',
+            title: '高雄 12 月重點活動與港都冬季行程提案',
+            url: 'https://johohotel.com/tour/287.html',
+            summary: '整理 12 月高雄大型活動、衛武營展演與市區散步景點。'
+          },
+          {
+            id: 'rl-6',
+            title: '高雄旅遊網 2026 年度活動行事曆',
+            url: 'https://khh.travel/zh-tw/event/calendar/2026/',
+            summary: '查詢高雄各區最新藝文展演、市集與節慶活動檔期。'
+          }
+        ]
+      },
+      {
+        id: 'rt-xs',
+        name: 'XS Script 策略',
+        enabled: true,
+        links: [
+          {
+            id: 'rl-7',
+            title: 'XQ 全球贏家 XS 語法與量化策略資源',
+            url: 'https://xshelp.xq.com.tw/',
+            summary: '查詢 XS 腳本函數、指標撰寫與回測驗證參考文件。'
+          }
+        ]
+      }
     ];
 
     const STATUS_LIST = ['未閱讀', '已閱讀', '待複習', '待實作', '實作中', '已吸收', '永久收藏'];
@@ -1587,16 +1646,16 @@
             normalizeAsset({
               id: 'demo-pkr-1',
               title: 'XS Script 波段動能與主力籌碼雙濾網策略實戰',
-              url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-              type: 'video',
+              url: 'https://xshelp.xq.com.tw/',
+              type: 'web',
               category: 'XS策略',
               subCategory: '波段策略',
-              note: '第 4 分 10 秒講解大戶買賣超與均線斜率結合條件，本週回測驗證！',
-              summary: '1. 利用大戶籌碼集中度過濾假突破。\n2. 搭配自適應均線降低盤整期停損次數。',
+              note: '整理 XS 語法與回測驗證重點。',
+              summary: '1. 利用籌碼集中度過濾假突破。\n2. 搭配均線斜率降低盤整期停損次數。',
               tags: ['XS策略', '籌碼', '回測'],
               status: '待實作',
               starred: true,
-              openCount: 4,
+              openCount: 2,
               reviewCount: 1
             })
           ];
@@ -1625,85 +1684,166 @@
     }
 
     /* =====================================================================
-       方向 B：外部新知自動雷達渲染與一鍵搜尋 / AI 提示詞複製
+       外部新知自動雷達：直接顯示本週最值得看連結（無三顆搜尋/複製按鈕）
        ===================================================================== */
-    function buildSearchQuery(topic) {
-      return [topic.name, topic.keywords, topic.scope].map(s => (s || '').trim()).filter(Boolean).join(' ');
-    }
-
     function renderExternalRadar() {
       const listEl = document.getElementById('radarTopicList');
       const activeTopics = radarTopics.filter(t => t.enabled !== false);
 
       if (activeTopics.length === 0) {
-        listEl.innerHTML = `<div style="font-size:16px;color:#E2E8F0;">尚未啟用任何關注主題，請點右上角「⚙️ 調整關注主題」新增。</div>`;
+        listEl.innerHTML = `<div style="font-size:16px;color:#E2E8F0;">尚未啟用關注主題，請點右上角「⚙️ 調整關注主題」。</div>`;
         return;
       }
 
       listEl.innerHTML = activeTopics.map(topic => {
-        const q = buildSearchQuery(topic);
-        const encodedQ = encodeURIComponent(q);
-        const googleUrl = `https://www.google.com/search?q=${encodedQ}`;
-        const ytUrl = `https://www.youtube.com/results?search_query=${encodedQ}`;
-
+        const links = Array.isArray(topic.links) ? topic.links : [];
         return `
           <div class="radar-topic-card">
-            <div class="radar-topic-top">
-              <div>
-                <div class="radar-topic-name">🎯 ${escapeHtml(topic.name)}</div>
-                <div class="radar-topic-query">雷達條件：${escapeHtml(q)}</div>
-              </div>
-            </div>
-            <div class="radar-topic-actions">
-              <a href="${googleUrl}" target="_blank" rel="noopener noreferrer" class="radar-go-btn r-btn-web">
-                🔍 搜尋網頁
-              </a>
-              <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="radar-go-btn r-btn-yt">
-                🎬 搜尋影片
-              </a>
-              <button type="button" class="radar-go-btn r-btn-ai" onclick="copyRadarAiPrompt('${topic.id}')">
-                🤖 複製 AI 問法
-              </button>
-            </div>
+            <div class="radar-topic-name">🎯 ${escapeHtml(topic.name)}</div>
+            ${links.length === 0
+              ? `<div style="font-size:15px;color:#CBD5E1;">此主題尚無連結，可點「⚙️ 調整關注主題」新增。</div>`
+              : `<div class="radar-link-items">
+                  ${links.map(lnk => `
+                    <div class="radar-link-row">
+                      <a href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer" class="radar-link-title">
+                        🔗 ${escapeHtml(lnk.title)}
+                      </a>
+                      ${lnk.summary ? `<div class="radar-link-summary">${escapeHtml(lnk.summary)}</div>` : ''}
+                      <div class="radar-link-footer">
+                        <a href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer" class="radar-open-link">
+                          開啟連結 ↗
+                        </a>
+                        <button type="button" class="radar-save-btn" onclick="saveRadarLinkToVault('${topic.id}', '${lnk.id}')">
+                          ＋ 存入知識庫
+                        </button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>`
+            }
           </div>
         `;
       }).join('');
     }
 
-    window.copyRadarAiPrompt = async function(topicId) {
+    window.saveRadarLinkToVault = function(topicId, linkId) {
       const topic = radarTopics.find(t => t.id === topicId);
-      if (!topic) return;
-      const q = buildSearchQuery(topic);
-      const promptText = `請幫我搜尋並整理「${topic.name}」的最新重點與實用資訊（關鍵字與範圍：${q}）。請提供：\n1. 最值得關注的 3～5 個重點或趨勢\n2. 實際可參考的資源／方向或活動／景點資訊\n3. 一句話實作或前往建議。`;
+      const lnk = topic?.links?.find(l => l.id === linkId);
+      if (!lnk) return;
 
-      try {
-        await navigator.clipboard.writeText(promptText);
-        showToast(`🤖 已複製「${topic.name}」AI 雷達提示詞，可直接貼給 AI 查詢！`);
-      } catch (e) {
-        prompt('請手動複製以下 AI 雷達提示詞：', promptText);
+      const h = computeUrlHash(lnk.url);
+      if (items.some(i => i.urlHash === h)) {
+        showToast('⚠️ 這筆連結已經在你的知識庫裡了');
+        return;
       }
+
+      const matchedCat = categories.find(c =>
+        topic.name.includes(c.name) || c.name.includes(topic.name) ||
+        (topic.name.includes('台股') && c.name === '投資') ||
+        (topic.name.includes('高雄') && c.name === '旅遊與活動')
+      )?.name || (categories[0]?.name || '投資');
+
+      const created = normalizeAsset({
+        title: lnk.title,
+        url: lnk.url,
+        type: /youtube\.com|youtu\.be/i.test(lnk.url) ? 'video' : 'web',
+        category: matchedCat,
+        subCategory: topic.name,
+        summary: lnk.summary || '',
+        note: `來自外部新知雷達【${topic.name}】`,
+        tags: [topic.name, '本週精選'],
+        status: '未閱讀',
+        starred: false
+      });
+      items.unshift(created);
+      saveAllData();
+      renderAll();
+      showToast(`✅ 已存入知識庫【${matchedCat}】`);
     };
 
-    /* 雷達主題設定視窗 */
+    /* 調整關注主題與本週連結視窗 */
     function renderRadarConfigList() {
+      const sel = document.getElementById('linkTargetTopicSelect');
+      sel.innerHTML = radarTopics.map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)}</option>`).join('');
+
       const box = document.getElementById('radarCfgList');
-      box.innerHTML = radarTopics.map((t, idx) => `
-        <div class="radar-cfg-card">
-          <div style="flex:1;min-width:200px;">
-            <strong style="font-size:18px;">${escapeHtml(t.name)}</strong>
-            <div style="font-size:14px;color:var(--text-muted);">關鍵字：${escapeHtml(t.keywords || '—')}｜範圍：${escapeHtml(t.scope || '—')}</div>
+      box.innerHTML = radarTopics.map((t, idx) => {
+        const links = Array.isArray(t.links) ? t.links : [];
+        return `
+          <div class="radar-cfg-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:18px;">${escapeHtml(t.name)}（${links.length} 則連結）</strong>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="action-tool-btn" style="min-height:36px;font-size:14px;" onclick="toggleRadarTopic(${idx})">
+                  ${t.enabled !== false ? '✅ 啟用中' : '⏸️ 已停用'}
+                </button>
+                <button type="button" class="action-tool-btn" style="min-height:36px;font-size:14px;color:var(--danger);" onclick="deleteRadarTopic(${idx})">
+                  刪除主題
+                </button>
+              </div>
+            </div>
+            ${links.map(l => `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg-card);padding:8px 10px;border-radius:8px;font-size:15px;">
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">• ${escapeHtml(l.title)}</span>
+                <button type="button" style="background:none;border:none;color:var(--danger);font-weight:900;cursor:pointer;flex-shrink:0;" onclick="deleteRadarLink('${t.id}', '${l.id}')">移除</button>
+              </div>
+            `).join('')}
           </div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="action-tool-btn" style="min-height:38px;font-size:15px;" onclick="toggleRadarTopic(${idx})">
-              ${t.enabled !== false ? '✅ 已啟用' : '⏸️ 已停用'}
-            </button>
-            <button type="button" class="action-tool-btn" style="min-height:38px;font-size:15px;color:var(--danger);" onclick="deleteRadarTopic(${idx})">
-              刪除
-            </button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
+
+    document.getElementById('addRadarTopicBtn').addEventListener('click', () => {
+      const name = document.getElementById('newRadarTopicName').value.trim();
+      if (!name) {
+        showToast('⚠️ 請輸入關注主題名稱');
+        return;
+      }
+      radarTopics.unshift({
+        id: 'rt-' + Date.now(),
+        name,
+        enabled: true,
+        links: []
+      });
+      document.getElementById('newRadarTopicName').value = '';
+      saveAllData();
+      renderRadarConfigList();
+      renderExternalRadar();
+      showToast(`📡 已新增主題「${name}」`);
+    });
+
+    document.getElementById('addRadarLinkBtn').addEventListener('click', () => {
+      const topicId = document.getElementById('linkTargetTopicSelect').value;
+      const title = document.getElementById('newRadarLinkTitle').value.trim();
+      let url = document.getElementById('newRadarLinkUrl').value.trim();
+      const summary = document.getElementById('newRadarLinkSummary').value.trim();
+      if (!title || !url) {
+        showToast('⚠️ 請填寫標題與網址');
+        return;
+      }
+      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+      const topic = radarTopics.find(t => t.id === topicId);
+      if (!topic) return;
+      if (!Array.isArray(topic.links)) topic.links = [];
+      topic.links.unshift({ id: 'rl-' + Date.now(), title, url, summary });
+
+      document.getElementById('newRadarLinkTitle').value = '';
+      document.getElementById('newRadarLinkUrl').value = '';
+      document.getElementById('newRadarLinkSummary').value = '';
+      saveAllData();
+      renderRadarConfigList();
+      renderExternalRadar();
+      showToast('🔗 已加入本週連結');
+    });
+
+    window.deleteRadarLink = function(topicId, linkId) {
+      const topic = radarTopics.find(t => t.id === topicId);
+      if (!topic) return;
+      topic.links = (topic.links || []).filter(l => l.id !== linkId);
+      saveAllData();
+      renderRadarConfigList();
+      renderExternalRadar();
+    };
 
     window.toggleRadarTopic = function(idx) {
       if (!radarTopics[idx]) return;
@@ -1715,36 +1855,12 @@
 
     window.deleteRadarTopic = function(idx) {
       if (!radarTopics[idx]) return;
-      if (!confirm(`確定要刪除雷達主題「${radarTopics[idx].name}」嗎？`)) return;
+      if (!confirm(`確定要刪除關注主題「${radarTopics[idx].name}」嗎？`)) return;
       radarTopics.splice(idx, 1);
       saveAllData();
       renderRadarConfigList();
       renderExternalRadar();
     };
-
-    document.getElementById('addRadarTopicBtn').addEventListener('click', () => {
-      const name = document.getElementById('newRadarName').value.trim();
-      const keywords = document.getElementById('newRadarKeywords').value.trim();
-      const scope = document.getElementById('newRadarScope').value.trim();
-      if (!name) {
-        showToast('⚠️ 請先輸入雷達主題名稱');
-        return;
-      }
-      radarTopics.unshift({
-        id: 'rt-' + Date.now(),
-        name,
-        keywords,
-        scope,
-        enabled: true
-      });
-      document.getElementById('newRadarName').value = '';
-      document.getElementById('newRadarKeywords').value = '';
-      document.getElementById('newRadarScope').value = '';
-      saveAllData();
-      renderRadarConfigList();
-      renderExternalRadar();
-      showToast(`📡 已新增雷達主題「${name}」`);
-    });
 
     const radarCfgModal = document.getElementById('radarCfgModal');
     document.getElementById('openRadarCfgBtn').addEventListener('click', () => {
@@ -2023,7 +2139,7 @@
           <div class="empty-state">
             <div style="font-size:42px;margin-bottom:8px;">📡</div>
             <div style="font-size:21px;font-weight:900;margin-bottom:6px;">目前篩選條件下沒有已收錄資產</div>
-            <div style="font-size:17px;color:var(--text-muted);">可使用上方「外部新知自動雷達」搜尋新內容，或按右下角「＋ 收錄知識」加入。</div>
+            <div style="font-size:17px;color:var(--text-muted);">可點上方雷達連結瀏覽，或按右下角「＋ 收錄知識」加入。</div>
           </div>
         `;
         return;
@@ -2521,7 +2637,7 @@
 
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
       const dateStr = new Date().toISOString().slice(0, 10);
-      const payload = { version: 'PKR-V03-RADAR-B', categories, subCategories, radarTopics, items, history: historyLogs };
+      const payload = { version: 'PKR-V04-LINKS', categories, subCategories, radarTopics, items, history: historyLogs };
       downloadFile(JSON.stringify(payload, null, 2), `個人知識雷達備份_${dateStr}.json`, 'application/json');
       showToast('📥 已下載完整備份檔');
     });
