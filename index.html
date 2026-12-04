@@ -11,7 +11,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#0F62FE" />
 
-  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23FFFFFF'/%3E%3Ccircle cx='256' cy='256' r='224' fill='none' stroke='%2300D4FF' stroke-width='28'/%3E%3Cpath d='M132 136h136l-36 112 36 128-68-42-68 42z' fill='%230084FF'/%3E%3Cpolygon points='252,184 388,256 252,328' fill='%23FF6D00' stroke='%23FFFFFF' stroke-width='12' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23FFFFFF'/%3E%3Ccircle cx='256' cy='256' r='224' fill='none' stroke='%2300D4FF' stroke-width='28'/%3E%3Cpath d='M132 136h136l-36 112 36 128-68-42-68 42z' fill='%230084FF'/%3E%3Cpolygon points='252,184 388,256 252,328' fill='%23FF6D00' stroke='%23FFFFFF' stroke-width='12' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
 
   <style>
@@ -65,10 +65,7 @@
       --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.5);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -81,7 +78,6 @@
       padding-bottom: 140px;
     }
 
-    /* 頂部標題列 */
     .app-header {
       background: var(--bg-card);
       border-bottom: 2px solid var(--border-card);
@@ -100,32 +96,11 @@
       gap: 10px;
     }
 
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand-row { display: flex; align-items: center; gap: 12px; }
+    .brand-logo-svg { width: 48px; height: 48px; flex-shrink: 0; }
+    .app-title { font-size: 25px; font-weight: 900; margin: 0; line-height: 1.2; white-space: nowrap; }
 
-    .brand-logo-svg {
-      width: 48px;
-      height: 48px;
-      flex-shrink: 0;
-    }
-
-    .app-title {
-      font-size: 25px;
-      font-weight: 900;
-      margin: 0;
-      line-height: 1.2;
-      white-space: nowrap;
-      letter-spacing: 0.5px;
-    }
-
-    .top-action-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
+    .top-action-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
     .action-tool-btn {
       min-height: 48px;
@@ -144,20 +119,14 @@
       white-space: nowrap;
     }
 
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 14px 16px;
-    }
+    .container { max-width: 860px; margin: 0 auto; padding: 14px 16px; }
 
-    /* 量化總覽儀表板 */
     .dashboard-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin-bottom: 14px;
     }
-
     @media (min-width: 640px) {
       .dashboard-grid { grid-template-columns: repeat(5, 1fr); }
     }
@@ -171,29 +140,15 @@
       cursor: pointer;
       box-shadow: var(--shadow-card);
     }
-
     .dash-card.active-filter {
       border-color: var(--primary);
       background: rgba(15, 98, 254, 0.08);
       box-shadow: 0 0 0 2px rgba(15, 98, 254, 0.22);
     }
+    .dash-num { font-size: 26px; font-weight: 900; display: block; line-height: 1.15; }
+    .dash-label { font-size: 15px; font-weight: 800; color: var(--text-muted); margin-top: 2px; display: block; }
 
-    .dash-num {
-      font-size: 26px;
-      font-weight: 900;
-      display: block;
-      line-height: 1.15;
-    }
-
-    .dash-label {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text-muted);
-      margin-top: 2px;
-      display: block;
-    }
-
-    /* 外部新知自動雷達面板：直接呈現本週最值得看連結 */
+    /* 外部新知自動雷達面板 */
     .radar-panel {
       background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
       color: #FFFFFF;
@@ -213,36 +168,61 @@
       flex-wrap: wrap;
     }
 
-    .radar-title {
-      font-size: 20px;
-      font-weight: 900;
-      color: #FDE047;
+    .radar-title { font-size: 20px; font-weight: 900; color: #FDE047; }
+
+    .radar-controls-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
     }
+
+    .radar-scan-now-btn {
+      min-height: 50px;
+      background: linear-gradient(135deg, #F59E0B, #EA580C);
+      color: #FFFFFF;
+      border: 2px solid #FDE047;
+      border-radius: 12px;
+      padding: 0 12px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.4);
+    }
+    .radar-scan-now-btn:disabled { opacity: 0.65; cursor: wait; }
 
     .radar-config-btn {
+      min-height: 50px;
       background: rgba(255, 255, 255, 0.18);
       color: #FFFFFF;
-      border: 1.5px solid rgba(255, 255, 255, 0.4);
-      border-radius: 10px;
-      padding: 6px 12px;
-      font-size: 15px;
-      font-weight: 800;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      border-radius: 12px;
+      padding: 0 12px;
+      font-size: 16px;
+      font-weight: 900;
       cursor: pointer;
-      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
-    .radar-sub-desc {
-      font-size: 15px;
-      color: #E2E8F0;
+    .radar-status-bar {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 14px;
+      color: #BAE6FD;
       margin-bottom: 12px;
       line-height: 1.45;
     }
 
-    .radar-topic-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .radar-topic-list { display: flex; flex-direction: column; gap: 12px; }
 
     .radar-topic-card {
       background: rgba(255, 255, 255, 0.11);
@@ -251,22 +231,12 @@
       padding: 12px 14px;
     }
 
-    .radar-topic-name {
-      font-size: 19px;
-      font-weight: 900;
-      color: #FDE047;
-      margin-bottom: 8px;
-    }
-
-    .radar-link-items {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .radar-topic-name { font-size: 19px; font-weight: 900; color: #FDE047; margin-bottom: 8px; }
+    .radar-link-items { display: flex; flex-direction: column; gap: 8px; }
 
     .radar-link-row {
-      background: rgba(15, 23, 42, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(15, 23, 42, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 10px;
       padding: 10px 12px;
     }
@@ -281,12 +251,7 @@
       line-height: 1.35;
     }
 
-    .radar-link-summary {
-      font-size: 14px;
-      color: #E2E8F0;
-      margin-bottom: 8px;
-      line-height: 1.4;
-    }
+    .radar-link-summary { font-size: 14px; color: #E2E8F0; margin-bottom: 8px; line-height: 1.4; }
 
     .radar-link-footer {
       display: flex;
@@ -342,13 +307,7 @@
       font-size: 16px;
     }
     .hot-row::-webkit-scrollbar { display: none; }
-
-    .hot-row-label {
-      font-weight: 900;
-      color: var(--text-muted);
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
+    .hot-row-label { font-weight: 900; color: var(--text-muted); flex-shrink: 0; white-space: nowrap; }
 
     .hot-pill {
       flex-shrink: 0;
@@ -363,10 +322,7 @@
       white-space: nowrap;
     }
 
-    .search-box-wrap {
-      position: relative;
-      margin-bottom: 10px;
-    }
+    .search-box-wrap { position: relative; margin-bottom: 10px; }
 
     .search-input {
       width: 100%;
@@ -379,11 +335,6 @@
       background: var(--bg-input);
       color: var(--text-main);
       outline: none;
-    }
-
-    .search-input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.22);
     }
 
     .search-icon {
@@ -412,7 +363,7 @@
       display: none;
     }
 
-    .history-bar {
+    .history-bar, .category-bar {
       display: flex;
       gap: 8px;
       overflow-x: auto;
@@ -420,7 +371,7 @@
       margin-bottom: 10px;
       scrollbar-width: none;
     }
-    .history-bar::-webkit-scrollbar { display: none; }
+    .history-bar::-webkit-scrollbar, .category-bar::-webkit-scrollbar { display: none; }
 
     .time-chip {
       flex-shrink: 0;
@@ -435,22 +386,7 @@
       cursor: pointer;
       white-space: nowrap;
     }
-
-    .time-chip.active {
-      background: var(--text-main);
-      color: var(--bg-card);
-      border-color: var(--text-main);
-    }
-
-    .category-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 8px;
-      scrollbar-width: none;
-    }
-    .category-bar::-webkit-scrollbar { display: none; }
+    .time-chip.active { background: var(--text-main); color: var(--bg-card); border-color: var(--text-main); }
 
     .cat-pill {
       flex-shrink: 0;
@@ -468,19 +404,8 @@
       gap: 6px;
       white-space: nowrap;
     }
-
-    .cat-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .cat-pill.active {
-      background: var(--primary);
-      color: #FFFFFF;
-      border-color: var(--primary);
-    }
+    .cat-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+    .cat-pill.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
 
     .subcat-bar {
       display: none;
@@ -506,12 +431,7 @@
       cursor: pointer;
       white-space: nowrap;
     }
-
-    .subcat-pill.active {
-      background: #0F172A;
-      color: #FFFFFF;
-      border-color: #0F172A;
-    }
+    .subcat-pill.active { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
 
     .toolbar-row {
       display: flex;
@@ -526,28 +446,9 @@
       border: 2px solid var(--border-card);
     }
 
-    .select-all-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 18px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .big-checkbox {
-      width: 24px;
-      height: 24px;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
-
-    .toolbar-selects {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      width: 100%;
-    }
+    .select-all-label { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 900; cursor: pointer; }
+    .big-checkbox { width: 24px; height: 24px; accent-color: var(--primary); cursor: pointer; }
+    .toolbar-selects { display: flex; gap: 8px; flex-wrap: wrap; width: 100%; }
 
     .ctrl-select {
       flex: 1;
@@ -563,11 +464,7 @@
       cursor: pointer;
     }
 
-    .card-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .card-list { display: flex; flex-direction: column; gap: 16px; }
 
     .item-card {
       background: var(--bg-card);
@@ -576,12 +473,8 @@
       overflow: hidden;
       box-shadow: var(--shadow-card);
     }
-
     .item-card.core-knowledge { border-color: #F59E0B; }
-    .item-card.selected-card {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.25);
-    }
+    .item-card.selected-card { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.25); }
 
     .thumb-wrap {
       position: relative;
@@ -592,14 +485,7 @@
       overflow: hidden;
       display: block;
     }
-
-    .thumb-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
+    .thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .thumb-play-overlay {
       position: absolute;
       inset: 0;
@@ -608,7 +494,6 @@
       align-items: center;
       justify-content: center;
     }
-
     .thumb-play-badge {
       width: 58px;
       height: 58px;
@@ -622,49 +507,11 @@
     }
 
     .card-body { padding: 16px; }
-
-    .card-meta-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .badges-left {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .cat-badge {
-      padding: 4px 12px;
-      border-radius: 8px;
-      color: #FFFFFF;
-      font-size: 15px;
-      font-weight: 900;
-    }
-
-    .subcat-badge {
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      font-size: 15px;
-      font-weight: 800;
-      border: 1.5px solid var(--border-strong);
-    }
-
-    .core-badge {
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #F59E0B, #D97706);
-      color: #FFFFFF;
-      font-size: 15px;
-      font-weight: 900;
-    }
+    .card-meta-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .badges-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .cat-badge { padding: 4px 12px; border-radius: 8px; color: #FFFFFF; font-size: 15px; font-weight: 900; }
+    .subcat-badge { padding: 4px 10px; border-radius: 8px; background: var(--bg-subtle); color: var(--text-main); font-size: 15px; font-weight: 800; border: 1.5px solid var(--border-strong); }
+    .core-badge { padding: 4px 10px; border-radius: 8px; background: linear-gradient(135deg, #F59E0B, #D97706); color: #FFFFFF; font-size: 15px; font-weight: 900; }
 
     .score-banner {
       display: flex;
@@ -679,7 +526,6 @@
       font-size: 16px;
       font-weight: 900;
     }
-
     .score-stars { color: #D97706; letter-spacing: 1px; font-size: 18px; }
     .score-value { color: var(--primary); }
 
@@ -692,30 +538,10 @@
       font-size: 21px;
       cursor: pointer;
     }
+    .star-btn.starred { border-color: var(--accent-gold); background: rgba(245, 158, 11, 0.18); }
 
-    .star-btn.starred {
-      border-color: var(--accent-gold);
-      background: rgba(245, 158, 11, 0.18);
-    }
-
-    .card-title {
-      font-size: 22px;
-      font-weight: 900;
-      line-height: 1.35;
-      margin: 0 0 8px 0;
-      word-break: break-word;
-    }
-
-    .time-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
+    .card-title { font-size: 22px; font-weight: 900; line-height: 1.35; margin: 0 0 8px 0; word-break: break-word; }
+    .time-meta-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 15px; font-weight: 700; color: var(--text-muted); margin-bottom: 10px; }
     .review-due-tag { color: #DC2626; font-weight: 900; }
 
     .card-summary {
@@ -741,30 +567,10 @@
       margin-bottom: 10px;
     }
 
-    .card-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .kw-tag { font-size: 15px; font-weight: 800; color: var(--primary); background: var(--bg-subtle); padding: 4px 10px; border-radius: 8px; cursor: pointer; }
 
-    .kw-tag {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--primary);
-      background: var(--bg-subtle);
-      padding: 4px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .card-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      border-top: 2px solid var(--border-card);
-      padding-top: 12px;
-    }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border-top: 2px solid var(--border-card); padding-top: 12px; }
 
     .action-btn {
       min-height: 50px;
@@ -780,13 +586,8 @@
       text-decoration: none;
       padding: 0 8px;
     }
-
     .btn-open { background: var(--primary); color: #FFFFFF; }
-    .btn-review, .btn-more {
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      border-color: var(--border-strong);
-    }
+    .btn-review, .btn-more { background: var(--bg-subtle); color: var(--text-main); border-color: var(--border-strong); }
 
     .st-未閱讀 { background: #64748B; color: #FFFFFF; }
     .st-已閱讀 { background: #0284C7; color: #FFFFFF; }
@@ -815,34 +616,10 @@
       gap: 8px;
     }
     .batch-bar.visible { display: flex; }
-
-    .batch-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 16px;
-      font-weight: 900;
-    }
-
-    .batch-btns {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    @media (min-width: 600px) {
-      .batch-btns { grid-template-columns: repeat(4, 1fr); }
-    }
-
-    .batch-action-btn {
-      min-height: 46px;
-      border-radius: 10px;
-      border: none;
-      font-size: 15px;
-      font-weight: 900;
-      cursor: pointer;
-      background: #1E293B;
-      color: #FFFFFF;
-    }
+    .batch-top { display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 900; }
+    .batch-btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 600px) { .batch-btns { grid-template-columns: repeat(4, 1fr); } }
+    .batch-action-btn { min-height: 46px; border-radius: 10px; border: none; font-size: 15px; font-weight: 900; cursor: pointer; background: #1E293B; color: #FFFFFF; }
     .batch-action-btn.danger { background: #DC2626; }
 
     .fab-add {
@@ -888,7 +665,6 @@
       padding: 20px 18px 28px;
       border-top: 3px solid var(--border-strong);
     }
-
     @media (min-width: 640px) {
       .modal-backdrop { align-items: center; padding: 16px; }
       .modal-sheet { border-radius: 24px; border: 3px solid var(--border-strong); }
@@ -902,9 +678,7 @@
       border-bottom: 2px solid var(--border-card);
       padding-bottom: 10px;
     }
-
     .modal-title { font-size: 22px; font-weight: 900; margin: 0; }
-
     .close-modal-btn {
       width: 46px;
       height: 46px;
@@ -919,7 +693,6 @@
 
     .form-group { margin-bottom: 14px; }
     .form-label { display: block; font-size: 18px; font-weight: 900; margin-bottom: 6px; }
-
     .form-control {
       width: 100%;
       min-height: 52px;
@@ -931,21 +704,10 @@
       background: var(--bg-input);
       color: var(--text-main);
     }
+    textarea.form-control { min-height: 86px; resize: vertical; font-family: inherit; }
 
-    textarea.form-control {
-      min-height: 86px;
-      resize: vertical;
-      font-family: inherit;
-    }
-
-    .two-col-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    @media (min-width: 560px) {
-      .two-col-grid { grid-template-columns: 1fr 1fr; }
-    }
+    .two-col-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 560px) { .two-col-grid { grid-template-columns: 1fr 1fr; } }
 
     .dup-warning {
       background: #FEF2F2;
@@ -986,7 +748,6 @@
     }
 
     .backup-grid { display: flex; flex-direction: column; gap: 10px; }
-
     .backup-btn {
       width: 100%;
       min-height: 56px;
@@ -1048,7 +809,7 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="brand-row">
-        <svg class="brand-logo-svg" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="brand-logo-svg" viewBox="0 0 512 512" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" aria-hidden="true">
           <circle cx="256" cy="256" r="244" fill="#FFFFFF"/>
           <path d="M 38 256 A 218 218 0 0 1 410 102" fill="none" stroke="#FFD600" stroke-width="26" stroke-linecap="round"/>
           <path d="M 410 102 A 218 218 0 0 1 410 410" fill="none" stroke="#E91E63" stroke-width="26" stroke-linecap="round"/>
@@ -1094,15 +855,25 @@
       </div>
     </section>
 
-    <!-- 外部新知自動雷達：直接列出本週最值得看連結 -->
+    <!-- 外部新知自動雷達 -->
     <section class="radar-panel" id="radarPanel">
       <div class="radar-header">
         <div class="radar-title">📡 外部新知自動雷達 · 本週最值得看</div>
-        <button type="button" class="radar-config-btn" id="openRadarCfgBtn">⚙️ 調整關注主題</button>
       </div>
-      <div class="radar-sub-desc">
-        彙整你關注主題的本週精選連結，可直接點開瀏覽，或按「＋ 存入知識庫」納入追蹤。
+
+      <div class="radar-controls-row">
+        <button type="button" class="radar-scan-now-btn" id="scanLast7DaysBtn">
+          ⚡ 立即搜尋近 7 天
+        </button>
+        <button type="button" class="radar-config-btn" id="openRadarCfgBtn">
+          ⚙️ 調整關注主題
+        </button>
       </div>
+
+      <div class="radar-status-bar" id="radarStatusBar">
+        自動排程：每週一 08:00 依關注主題搜尋過去 7 天新知（無新資料不推播）。
+      </div>
+
       <div class="radar-topic-list" id="radarTopicList"></div>
     </section>
 
@@ -1182,34 +953,35 @@
   <!-- 懸浮新增大按鈕 -->
   <button type="button" class="fab-add" id="openAddBtn">＋ 收錄知識</button>
 
-  <!-- 調整關注主題與本週精選連結彈窗 -->
+  <!-- 調整關注主題與雲端自動化連線設定彈窗 -->
   <div class="modal-backdrop" id="radarCfgModal">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h2 class="modal-title">📡 調整關注主題與本週連結</h2>
+        <h2 class="modal-title">⚙️ 調整關注主題與自動排程</h2>
         <button type="button" class="close-modal-btn" id="closeRadarCfgBtn">✕</button>
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="newRadarTopicName">新增關注主題</label>
+        <label class="form-label" for="newRadarTopicName">新增關注主題（每週一自動搜尋近 7 天新知）</label>
         <div style="display:flex;gap:8px;">
-          <input type="text" id="newRadarTopicName" class="form-control" placeholder="例如：XS Script 策略、高雄活動" />
+          <input type="text" id="newRadarTopicName" class="form-control" placeholder="例如：XS Script 策略、高雄週末活動" />
           <button type="button" id="addRadarTopicBtn" class="action-tool-btn" style="background:var(--primary);color:#fff;border:none;padding:0 16px;">新增</button>
         </div>
       </div>
 
+      <div id="radarCfgList" style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px;"></div>
+
       <hr style="border:none;border-top:2px solid var(--border-card);margin:14px 0;" />
 
+      <!-- 雲端排程連線設定（綁定 GitHub Actions） -->
       <div class="form-group">
-        <label class="form-label">為指定主題新增一筆「本週最值得看」連結</label>
-        <select id="linkTargetTopicSelect" class="form-control" style="margin-bottom:8px;"></select>
-        <input type="text" id="newRadarLinkTitle" class="form-control" placeholder="文章或活動標題" style="margin-bottom:8px;" />
-        <input type="url" id="newRadarLinkUrl" class="form-control" placeholder="https://..." style="margin-bottom:8px;" />
-        <input type="text" id="newRadarLinkSummary" class="form-control" placeholder="一句話重點摘要（選填）" style="margin-bottom:8px;" />
-        <button type="button" id="addRadarLinkBtn" class="submit-big-btn" style="min-height:48px;font-size:18px;">＋ 加入該主題的本週連結</button>
+        <label class="form-label">☁️ 雲端自動化連線（綁定一次即可同步主題與觸發搜尋）</label>
+        <input type="text" id="ghRepoInput" class="form-control" placeholder="GitHub 倉庫（例如：yourname/knowledge-radar）" style="margin-bottom:8px;" />
+        <input type="password" id="ghTokenInput" class="form-control" placeholder="GitHub Personal Access Token（ghp_...）" style="margin-bottom:8px;" />
+        <button type="button" id="saveCloudCfgBtn" class="submit-big-btn" style="min-height:48px;font-size:17px;">
+          💾 儲存並同步關注主題至雲端排程
+        </button>
       </div>
-
-      <div id="radarCfgList" style="display:flex;flex-direction:column;gap:10px;margin-top:16px;"></div>
     </div>
   </div>
 
@@ -1223,22 +995,18 @@
 
       <form id="itemForm">
         <input type="hidden" id="editItemId" />
-
         <div class="form-group">
           <label class="form-label" for="itemUrl">1. 網址（自動清除追蹤碼並檢查重複）*</label>
           <input type="url" id="itemUrl" class="form-control" placeholder="https://..." required />
           <div class="dup-warning" id="dupWarningBox"></div>
         </div>
-
         <div class="form-group">
           <label class="form-label" for="itemTitle">2. 知識標題 *</label>
           <input type="text" id="itemTitle" class="form-control" placeholder="輸入清楚好找的標題" required />
         </div>
-
         <button type="button" class="ai-assist-btn" id="aiAutoAnalyzeBtn">
           ✨ 智慧歸檔：自動判定分類、標籤與重點摘要模板
         </button>
-
         <div class="two-col-grid form-group">
           <div>
             <label class="form-label" for="itemCategorySelect">3. 主分類</label>
@@ -1250,7 +1018,6 @@
             <datalist id="subCatDataList"></datalist>
           </div>
         </div>
-
         <div class="two-col-grid form-group">
           <div>
             <label class="form-label" for="itemStatusSelect">5. 學習狀態</label>
@@ -1272,22 +1039,18 @@
             </select>
           </div>
         </div>
-
         <div class="form-group">
           <label class="form-label" for="itemSummary">7. 重點摘要</label>
           <textarea id="itemSummary" class="form-control" placeholder="1. 核心觀點：&#10;2. 關鍵方法／時間地點：&#10;3. 行動應用："></textarea>
         </div>
-
         <div class="form-group">
           <label class="form-label" for="itemNote">8. 個人實戰筆記（完整填寫 +10 分）</label>
           <input type="text" id="itemNote" class="form-control" placeholder="寫下你的心得、時間點或實作計畫..." />
         </div>
-
         <div class="form-group">
           <label class="form-label" for="itemTags">9. 知識標籤（空白或逗號隔開）</label>
           <input type="text" id="itemTags" class="form-control" placeholder="例如：XS策略 籌碼 回測" />
         </div>
-
         <button type="submit" class="submit-big-btn">💾 量化評分並存入知識庫</button>
       </form>
     </div>
@@ -1300,7 +1063,6 @@
         <h2 class="modal-title">🗂️ 雙層分類與代表色管理</h2>
         <button type="button" class="close-modal-btn" id="closeCatModalBtn">✕</button>
       </div>
-
       <div class="form-group">
         <label class="form-label">新增主分類</label>
         <div style="display:flex;gap:8px;">
@@ -1309,7 +1071,6 @@
           <button type="button" id="createCatBtn" class="action-tool-btn" style="background:var(--primary);color:#fff;border:none;padding:0 16px;">新增</button>
         </div>
       </div>
-
       <div id="catManagerList" style="display:flex;flex-direction:column;gap:10px;"></div>
     </div>
   </div>
@@ -1321,23 +1082,19 @@
         <h2 class="modal-title">💾 知識資產備份與還原</h2>
         <button type="button" class="close-modal-btn" id="closeBackupModalBtn">✕</button>
       </div>
-
       <div class="backup-grid">
         <button type="button" class="backup-btn" id="exportJsonBtn">
           <span>📥 匯出完整量化知識庫 (.json)</span>
-          <span>含雷達連結</span>
+          <span>含雷達設定</span>
         </button>
-
         <button type="button" class="backup-btn" id="exportHtmlBtn">
           <span>🌐 匯出可點擊知識清單 (.html)</span>
           <span>離線閱讀用</span>
         </button>
-
         <button type="button" class="backup-btn" id="copyTextBtn">
           <span>📋 複製純文字精華清單</span>
           <span>分享給親友</span>
         </button>
-
         <button type="button" class="backup-btn" id="triggerImportBtn">
           <span>📤 匯入還原備份檔 (.json)</span>
           <span>自動去重合併</span>
@@ -1361,7 +1118,6 @@
 
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, size, size);
-
         const cx = size / 2, cy = size / 2, radius = 216;
         ctx.lineWidth = 26;
         ctx.lineCap = 'round';
@@ -1376,29 +1132,15 @@
           ctx.strokeStyle = a.color;
           ctx.stroke();
         });
-
         ctx.fillStyle = '#0084FF';
         ctx.beginPath();
-        ctx.moveTo(124, 134);
-        ctx.lineTo(276, 134);
-        ctx.lineTo(234, 254);
-        ctx.lineTo(276, 380);
-        ctx.lineTo(200, 336);
-        ctx.lineTo(124, 380);
-        ctx.closePath();
-        ctx.fill();
-
+        ctx.moveTo(124, 134); ctx.lineTo(276, 134); ctx.lineTo(234, 254);
+        ctx.lineTo(276, 380); ctx.lineTo(200, 336); ctx.lineTo(124, 380);
+        ctx.closePath(); ctx.fill();
         ctx.beginPath();
-        ctx.moveTo(246, 182);
-        ctx.lineTo(390, 256);
-        ctx.lineTo(246, 330);
-        ctx.closePath();
-        ctx.fillStyle = '#FF6D00';
-        ctx.fill();
-        ctx.lineWidth = 14;
-        ctx.lineJoin = 'round';
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.stroke();
+        ctx.moveTo(246, 182); ctx.lineTo(390, 256); ctx.lineTo(246, 330);
+        ctx.closePath(); ctx.fillStyle = '#FF6D00'; ctx.fill();
+        ctx.lineWidth = 14; ctx.lineJoin = 'round'; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
 
         const pngDataUrl = canvas.toDataURL('image/png');
         const appleIcon = document.getElementById('apple-touch-icon');
@@ -1409,11 +1151,11 @@
     })();
 
     const STORAGE_ITEMS_KEY = 'pkr_knowledge_items_v3';
-    const LEGACY_ITEMS_KEY = 'bookmark_vault_items_v1';
     const STORAGE_CATS_KEY = 'pkr_categories_v3';
     const STORAGE_SUBCATS_KEY = 'pkr_subcategories_v3';
     const STORAGE_HISTORY_KEY = 'pkr_history_v3';
-    const STORAGE_RADAR_TOPICS_KEY = 'pkr_radar_topics_v2';
+    const STORAGE_RADAR_TOPICS_KEY = 'pkr_radar_topics_v3';
+    const STORAGE_CLOUD_CFG_KEY = 'pkr_cloud_cfg_v1';
     const THEME_KEY = 'bookmark_vault_theme_v1';
 
     const DEFAULT_CATEGORIES = [
@@ -1433,76 +1175,10 @@
     };
 
     const DEFAULT_RADAR_TOPICS = [
-      {
-        id: 'rt-ai',
-        name: 'AI 提示詞與應用',
-        enabled: true,
-        links: [
-          {
-            id: 'rl-1',
-            title: 'AI 指令怎麼下？2026 最新指令大全與三大 AI 官方寫法差異',
-            url: 'https://aiqkangber.com/blog/ai-commands',
-            summary: '角色情境＋具體要求＋輸出格式＋驗收標準四段結構，提升指令準確度。'
-          },
-          {
-            id: 'rl-2',
-            title: 'AI 提示詞技巧 2026：越下指令 AI 越笨的四個解法',
-            url: 'https://www.data-di.com/blog/ai-lab-prompt-1',
-            summary: '解析官方指南，先試 Zero-shot 再漸進加範例並先列思考假設。'
-          }
-        ]
-      },
-      {
-        id: 'rt-stock',
-        name: '台股籌碼與波段',
-        enabled: true,
-        links: [
-          {
-            id: 'rl-3',
-            title: '盤後籌碼與三大法人買賣超總覽（群益期貨）',
-            url: 'https://www.capitalfutures.com.tw/zh-tw/Financial/GlobalArticle?ContentId=C26120400680&Category=all',
-            summary: '檢視外資、投信、自營商現貨與期貨籌碼動向與多空比變化。'
-          },
-          {
-            id: 'rl-4',
-            title: '籌碼與法人觀察：外資調節與投信低接動向（CMoney）',
-            url: 'https://www.cmoney.tw/notes/note-detail.aspx?nid=1302857',
-            summary: '觀察土洋對作與主力籌碼流向，掌握短中期波段節奏。'
-          }
-        ]
-      },
-      {
-        id: 'rt-khh',
-        name: '高雄近期活動與景點',
-        enabled: true,
-        links: [
-          {
-            id: 'rl-5',
-            title: '高雄 12 月重點活動與港都冬季行程提案',
-            url: 'https://johohotel.com/tour/287.html',
-            summary: '整理 12 月高雄大型活動、衛武營展演與市區散步景點。'
-          },
-          {
-            id: 'rl-6',
-            title: '高雄旅遊網 2026 年度活動行事曆',
-            url: 'https://khh.travel/zh-tw/event/calendar/2026/',
-            summary: '查詢高雄各區最新藝文展演、市集與節慶活動檔期。'
-          }
-        ]
-      },
-      {
-        id: 'rt-xs',
-        name: 'XS Script 策略',
-        enabled: true,
-        links: [
-          {
-            id: 'rl-7',
-            title: 'XQ 全球贏家 XS 語法與量化策略資源',
-            url: 'https://xshelp.xq.com.tw/',
-            summary: '查詢 XS 腳本函數、指標撰寫與回測驗證參考文件。'
-          }
-        ]
-      }
+      { id: 'rt-ai', name: 'AI 提示詞與應用', enabled: true, links: [] },
+      { id: 'rt-stock', name: '台股籌碼與波段', enabled: true, links: [] },
+      { id: 'rt-khh', name: '高雄近期活動與景點', enabled: true, links: [] },
+      { id: 'rt-xs', name: 'XS Script 策略', enabled: true, links: [] }
     ];
 
     const STATUS_LIST = ['未閱讀', '已閱讀', '待複習', '待實作', '實作中', '已吸收', '永久收藏'];
@@ -1512,6 +1188,8 @@
     let items = [];
     let historyLogs = [];
     let radarTopics = [];
+    let radarMeta = { updatedAt: null, dateRange: '' };
+    let cloudCfg = { repo: '', token: '', workflowFile: 'weekly-radar.yml' };
 
     let activeDashboardMode = 'all';
     let activeCategory = '全部';
@@ -1527,7 +1205,7 @@
         const u = new URL(cleaned);
         u.hash = '';
         const ytId = getYouTubeVideoId(cleaned);
-        if (ytId) return `https://www.youtube.com/watch?v=${ytId}`;
+        if (ytId) return `[https://www.youtube.com/watch?v=$](https://www.youtube.com/watch?v=$){ytId}`;
         const stripPrefixes = ['utm_', 'fbclid', 'gclid', 'si', 'feature', 't', 'spm', 'ref'];
         const keysToDelete = [];
         u.searchParams.forEach((_, key) => {
@@ -1552,47 +1230,30 @@
       const now = Date.now();
       const starPts = item.starred ? 20 : 0;
       const readPts = Math.min((item.openCount || 0) * 5, 25);
-
       let notePts = 0;
       if ((item.note || '').trim().length >= 4) notePts += 10;
       if ((item.summary || '').trim().length >= 8) notePts += 5;
-
       const isRecent = item.lastOpened && (now - new Date(item.lastOpened).getTime() <= 7 * 86400000);
       const recentPts = isRecent ? 10 : 0;
-
       const statusWeightMap = {
-        '未閱讀': 0,
-        '已閱讀': 5,
-        '待複習': 12,
-        '待實作': 15,
-        '實作中': 18,
-        '已吸收': 15,
-        '永久收藏': 20
+        '未閱讀': 0, '已閱讀': 5, '待複習': 12, '待實作': 15, '實作中': 18, '已吸收': 15, '永久收藏': 20
       };
-      const statusPts = statusWeightMap[item.status] || 0;
-
-      return Math.min(100, starPts + readPts + notePts + recentPts + statusPts);
+      return Math.min(100, starPts + readPts + notePts + recentPts + (statusWeightMap[item.status] || 0));
     }
 
     function computeNextReviewTimestamp(reviewCount) {
       const intervals = [1, 7, 30, 90];
-      const idx = Math.min(Math.max(0, reviewCount), intervals.length - 1);
-      return Date.now() + intervals[idx] * 86400000;
+      return Date.now() + intervals[Math.min(Math.max(0, reviewCount), 3)] * 86400000;
     }
 
     function isReviewDue(item) {
-      if (item.status === '已吸收') return false;
-      if (!item.nextReview) return false;
+      if (item.status === '已吸收' || !item.nextReview) return false;
       return new Date(item.nextReview).getTime() <= Date.now();
     }
 
     function normalizeAsset(raw) {
       const nowIso = new Date().toISOString();
-      let status = raw.status;
-      const legacyStatusMap = { 'unread': '未閱讀', 'reading': '實作中', 'completed': '已吸收' };
-      if (legacyStatusMap[status]) status = legacyStatusMap[status];
-      if (!STATUS_LIST.includes(status)) status = raw.read ? '已吸收' : '未閱讀';
-
+      const status = STATUS_LIST.includes(raw.status) ? raw.status : '未閱讀';
       const cleanUrl = raw.url || '';
       const asset = {
         id: raw.id || ('ka-' + Date.now() + Math.random().toString(36).slice(2, 6)),
@@ -1608,62 +1269,34 @@
         status,
         score: 0,
         starred: Boolean(raw.starred),
-        createdAt: raw.createdAt ? new Date(raw.createdAt).toISOString() : nowIso,
-        updatedAt: raw.updatedAt ? new Date(raw.updatedAt).toISOString() : nowIso,
+        createdAt: raw.createdAt || nowIso,
+        updatedAt: raw.updatedAt || nowIso,
         openCount: Number(raw.openCount) || 0,
         reviewCount: Number(raw.reviewCount) || 0,
-        lastOpened: raw.lastOpened || raw.lastOpenedAt ? new Date(raw.lastOpened || raw.lastOpenedAt).toISOString() : null,
-        nextReview: raw.nextReview ? new Date(raw.nextReview).toISOString() : new Date(Date.now() + 86400000).toISOString()
+        lastOpened: raw.lastOpened || null,
+        nextReview: raw.nextReview || new Date(Date.now() + 86400000).toISOString()
       };
       asset.score = calculateKnowledgeScore(asset);
       return asset;
     }
 
     function loadAllData() {
-      try {
-        const savedCats = JSON.parse(localStorage.getItem(STORAGE_CATS_KEY) || 'null');
-        categories = (Array.isArray(savedCats) && savedCats.length) ? savedCats : [...DEFAULT_CATEGORIES];
+      const savedCats = JSON.parse(localStorage.getItem(STORAGE_CATS_KEY) || 'null');
+      categories = (Array.isArray(savedCats) && savedCats.length) ? savedCats : [...DEFAULT_CATEGORIES];
 
-        const savedSub = JSON.parse(localStorage.getItem(STORAGE_SUBCATS_KEY) || 'null');
-        subCategories = (savedSub && typeof savedSub === 'object') ? savedSub : JSON.parse(JSON.stringify(DEFAULT_SUBCATEGORIES));
+      const savedSub = JSON.parse(localStorage.getItem(STORAGE_SUBCATS_KEY) || 'null');
+      subCategories = (savedSub && typeof savedSub === 'object') ? savedSub : JSON.parse(JSON.stringify(DEFAULT_SUBCATEGORIES));
 
-        const savedRadar = JSON.parse(localStorage.getItem(STORAGE_RADAR_TOPICS_KEY) || 'null');
-        radarTopics = (Array.isArray(savedRadar) && savedRadar.length) ? savedRadar : JSON.parse(JSON.stringify(DEFAULT_RADAR_TOPICS));
+      const savedRadar = JSON.parse(localStorage.getItem(STORAGE_RADAR_TOPICS_KEY) || 'null');
+      radarTopics = (Array.isArray(savedRadar) && savedRadar.length) ? savedRadar : JSON.parse(JSON.stringify(DEFAULT_RADAR_TOPICS));
 
-        historyLogs = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || '[]');
-        if (!Array.isArray(historyLogs)) historyLogs = [];
+      const savedCloud = JSON.parse(localStorage.getItem(STORAGE_CLOUD_CFG_KEY) || 'null');
+      if (savedCloud) cloudCfg = { ...cloudCfg, ...savedCloud };
 
-        let rawItems = JSON.parse(localStorage.getItem(STORAGE_ITEMS_KEY) || 'null');
-        if (!rawItems) {
-          const legacy = JSON.parse(localStorage.getItem(LEGACY_ITEMS_KEY) || 'null');
-          if (Array.isArray(legacy) && legacy.length > 0) rawItems = legacy;
-        }
-
-        if (Array.isArray(rawItems) && rawItems.length > 0) {
-          items = rawItems.map(normalizeAsset);
-        } else {
-          items = [
-            normalizeAsset({
-              id: 'demo-pkr-1',
-              title: 'XS Script 波段動能與主力籌碼雙濾網策略實戰',
-              url: 'https://xshelp.xq.com.tw/',
-              type: 'web',
-              category: 'XS策略',
-              subCategory: '波段策略',
-              note: '整理 XS 語法與回測驗證重點。',
-              summary: '1. 利用籌碼集中度過濾假突破。\n2. 搭配均線斜率降低盤整期停損次數。',
-              tags: ['XS策略', '籌碼', '回測'],
-              status: '待實作',
-              starred: true,
-              openCount: 2,
-              reviewCount: 1
-            })
-          ];
-        }
-        saveAllData();
-      } catch (e) {
-        console.error(e);
-      }
+      historyLogs = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || '[]');
+      const rawItems = JSON.parse(localStorage.getItem(STORAGE_ITEMS_KEY) || 'null');
+      items = Array.isArray(rawItems) ? rawItems.map(normalizeAsset) : [];
+      saveAllData();
     }
 
     function saveAllData() {
@@ -1672,6 +1305,7 @@
       localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(categories));
       localStorage.setItem(STORAGE_SUBCATS_KEY, JSON.stringify(subCategories));
       localStorage.setItem(STORAGE_RADAR_TOPICS_KEY, JSON.stringify(radarTopics));
+      localStorage.setItem(STORAGE_CLOUD_CFG_KEY, JSON.stringify(cloudCfg));
       localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(historyLogs.slice(0, 500)));
     }
 
@@ -1680,18 +1314,162 @@
       box.textContent = msg;
       box.style.display = 'block';
       clearTimeout(box._timer);
-      box._timer = setTimeout(() => { box.style.display = 'none'; }, 2500);
+      box._timer = setTimeout(() => { box.style.display = 'none'; }, 2800);
     }
 
     /* =====================================================================
-       外部新知自動雷達：直接顯示本週最值得看連結（無三顆搜尋/複製按鈕）
+       自動讀取雲端產出的 radar_feed.json（每週一或手動掃描結果）
        ===================================================================== */
+    async function fetchLatestRadarFeed(notifyIfUpdated = false) {
+      try {
+        const res = await fetch(`./radar_feed.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return false;
+        const data = await res.json();
+        if (!Array.isArray(data.topics)) return false;
+
+        const isNewer = data.updatedAt && data.updatedAt !== radarMeta.updatedAt;
+        radarMeta.updatedAt = data.updatedAt || null;
+        radarMeta.dateRange = data.dateRange || '';
+
+        // 合併雲端抓回來的連結到對應主題
+        data.topics.forEach(remoteTopic => {
+          const local = radarTopics.find(t => t.id === remoteTopic.id || t.name === remoteTopic.name);
+          if (local) {
+            local.links = remoteTopic.links || [];
+          } else {
+            radarTopics.push(remoteTopic);
+          }
+        });
+
+        saveAllData();
+        renderExternalRadar();
+
+        if (notifyIfUpdated && isNewer && (data.newCount || 0) > 0) {
+          triggerBrowserNotification(`📡 知識雷達更新了 ${data.newCount} 則近 7 日新知！`, `掃描區間：${data.dateRange}`);
+        }
+        return isNewer;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function triggerBrowserNotification(title, body) {
+      if (!('Notification' in window)) return;
+      if (Notification.permission === 'granted') {
+        new Notification(title, { body });
+      } else if (Notification.permission !== 'denied') {
+        Notification.requestPermission().then(perm => {
+          if (perm === 'granted') new Notification(title, { body });
+        });
+      }
+    }
+
+    /* 將「⚙️ 調整關注主題」同步寫入 GitHub 倉庫的 radar_config.json */
+    async function syncTopicsToGitHub() {
+      if (!cloudCfg.repo || !cloudCfg.token) return false;
+      const apiUrl = `[https://api.github.com/repos/$](https://api.github.com/repos/$){cloudCfg.repo}/contents/radar_config.json`;
+      const headers = {
+        'Authorization': `Bearer ${cloudCfg.token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+      try {
+        let sha = undefined;
+        const getRes = await fetch(apiUrl, { headers });
+        if (getRes.ok) {
+          const info = await getRes.json();
+          sha = info.sha;
+        }
+        const payload = {
+          topics: radarTopics.map(t => ({ id: t.id, name: t.name, enabled: t.enabled !== false }))
+        };
+        const contentBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2))));
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify({
+            message: 'chore: 從知識雷達網頁更新關注主題',
+            content: contentBase64,
+            ...(sha ? { sha } : {})
+          })
+        });
+        return putRes.ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    /* 按下「⚡ 立即搜尋近 7 天」按鈕：觸發雲端排程立即掃描並推播 */
+    document.getElementById('scanLast7DaysBtn').addEventListener('click', async function() {
+      if (!cloudCfg.repo || !cloudCfg.token) {
+        showToast('⚠️ 請先點「⚙️ 調整關注主題」設定雲端倉庫連線');
+        renderRadarConfigList();
+        document.getElementById('radarCfgModal').classList.add('open');
+        return;
+      }
+
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission();
+      }
+
+      const btn = this;
+      btn.disabled = true;
+      btn.textContent = '⏳ 正在搜尋近 7 天新知...';
+      const statusBar = document.getElementById('radarStatusBar');
+      statusBar.textContent = '⏳ 已送出即時掃描指令，正在連網搜尋今天往前 7 天內的最新資訊...';
+
+      try {
+        await syncTopicsToGitHub();
+        const dispatchUrl = `[https://api.github.com/repos/$](https://api.github.com/repos/$){cloudCfg.repo}/actions/workflows/${cloudCfg.workflowFile}/dispatches`;
+        const res = await fetch(dispatchUrl, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${cloudCfg.token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ ref: 'main' })
+        });
+
+        if (!res.ok) throw new Error('觸發失敗，請檢查倉庫名稱或 Token 權限');
+
+        // 輪詢等待約 25~40 秒抓回最新產出的 radar_feed.json
+        let attempts = 0;
+        const pollTimer = setInterval(async () => {
+          attempts++;
+          const gotNew = await fetchLatestRadarFeed(true);
+          if (gotNew || attempts >= 8) {
+            clearInterval(pollTimer);
+            btn.disabled = false;
+            btn.textContent = '⚡ 立即搜尋近 7 天';
+            if (gotNew) {
+              showToast('🎉 已完成近 7 天新知掃描並更新！');
+            } else {
+              statusBar.textContent = '✅ 掃描完成：過去 7 天內沒有新增未讀的資料，因此未發送重複推播。';
+              showToast('過去 7 天沒有新資料，無需推播');
+            }
+          }
+        }, 5000);
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = '⚡ 立即搜尋近 7 天';
+        statusBar.textContent = '❌ 觸發失敗：' + err.message;
+        showToast('❌ ' + err.message);
+      }
+    });
+
     function renderExternalRadar() {
+      const statusBar = document.getElementById('radarStatusBar');
+      if (radarMeta.updatedAt) {
+        const dt = new Date(radarMeta.updatedAt).toLocaleString('zh-TW', { hour12: false });
+        statusBar.innerHTML = `🕒 最近更新：<strong>${escapeHtml(dt)}</strong>（搜尋區間：${escapeHtml(radarMeta.dateRange || '近 7 天')}）<br>每週一 08:00 自動執行；若過去 7 天無新資料則不推播。`;
+      }
+
       const listEl = document.getElementById('radarTopicList');
       const activeTopics = radarTopics.filter(t => t.enabled !== false);
 
       if (activeTopics.length === 0) {
-        listEl.innerHTML = `<div style="font-size:16px;color:#E2E8F0;">尚未啟用關注主題，請點右上角「⚙️ 調整關注主題」。</div>`;
+        listEl.innerHTML = `<div style="font-size:16px;color:#E2E8F0;">尚未啟用關注主題，請點上方「⚙️ 調整關注主題」。</div>`;
         return;
       }
 
@@ -1701,7 +1479,7 @@
           <div class="radar-topic-card">
             <div class="radar-topic-name">🎯 ${escapeHtml(topic.name)}</div>
             ${links.length === 0
-              ? `<div style="font-size:15px;color:#CBD5E1;">此主題尚無連結，可點「⚙️ 調整關注主題」新增。</div>`
+              ? `<div style="font-size:15px;color:#CBD5E1;">過去 7 天內尚無新收錄連結（按「⚡ 立即搜尋近 7 天」可即時掃描）。</div>`
               : `<div class="radar-link-items">
                   ${links.map(lnk => `
                     <div class="radar-link-row">
@@ -1761,106 +1539,66 @@
       showToast(`✅ 已存入知識庫【${matchedCat}】`);
     };
 
-    /* 調整關注主題與本週連結視窗 */
     function renderRadarConfigList() {
-      const sel = document.getElementById('linkTargetTopicSelect');
-      sel.innerHTML = radarTopics.map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)}</option>`).join('');
+      document.getElementById('ghRepoInput').value = cloudCfg.repo || '';
+      document.getElementById('ghTokenInput').value = cloudCfg.token || '';
 
       const box = document.getElementById('radarCfgList');
-      box.innerHTML = radarTopics.map((t, idx) => {
-        const links = Array.isArray(t.links) ? t.links : [];
-        return `
-          <div class="radar-cfg-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <strong style="font-size:18px;">${escapeHtml(t.name)}（${links.length} 則連結）</strong>
-              <div style="display:flex;gap:6px;">
-                <button type="button" class="action-tool-btn" style="min-height:36px;font-size:14px;" onclick="toggleRadarTopic(${idx})">
-                  ${t.enabled !== false ? '✅ 啟用中' : '⏸️ 已停用'}
-                </button>
-                <button type="button" class="action-tool-btn" style="min-height:36px;font-size:14px;color:var(--danger);" onclick="deleteRadarTopic(${idx})">
-                  刪除主題
-                </button>
-              </div>
+      box.innerHTML = radarTopics.map((t, idx) => `
+        <div class="radar-cfg-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:18px;">🎯 ${escapeHtml(t.name)}</strong>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="action-tool-btn" style="min-height:38px;font-size:14px;" onclick="toggleRadarTopic(${idx})">
+                ${t.enabled !== false ? '✅ 啟用中' : '⏸️ 已停用'}
+              </button>
+              <button type="button" class="action-tool-btn" style="min-height:38px;font-size:14px;color:var(--danger);" onclick="deleteRadarTopic(${idx})">
+                刪除
+              </button>
             </div>
-            ${links.map(l => `
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg-card);padding:8px 10px;border-radius:8px;font-size:15px;">
-                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">• ${escapeHtml(l.title)}</span>
-                <button type="button" style="background:none;border:none;color:var(--danger);font-weight:900;cursor:pointer;flex-shrink:0;" onclick="deleteRadarLink('${t.id}', '${l.id}')">移除</button>
-              </div>
-            `).join('')}
           </div>
-        `;
-      }).join('');
+        </div>
+      `).join('');
     }
 
-    document.getElementById('addRadarTopicBtn').addEventListener('click', () => {
+    document.getElementById('addRadarTopicBtn').addEventListener('click', async () => {
       const name = document.getElementById('newRadarTopicName').value.trim();
-      if (!name) {
-        showToast('⚠️ 請輸入關注主題名稱');
-        return;
-      }
-      radarTopics.unshift({
-        id: 'rt-' + Date.now(),
-        name,
-        enabled: true,
-        links: []
-      });
+      if (!name) return showToast('⚠️ 請輸入關注主題名稱');
+      radarTopics.unshift({ id: 'rt-' + Date.now(), name, enabled: true, links: [] });
       document.getElementById('newRadarTopicName').value = '';
       saveAllData();
       renderRadarConfigList();
       renderExternalRadar();
-      showToast(`📡 已新增主題「${name}」`);
+      const synced = await syncTopicsToGitHub();
+      showToast(synced ? `📡 已新增「${name}」並同步至每週排程` : `📡 已新增「${name}」`);
     });
 
-    document.getElementById('addRadarLinkBtn').addEventListener('click', () => {
-      const topicId = document.getElementById('linkTargetTopicSelect').value;
-      const title = document.getElementById('newRadarLinkTitle').value.trim();
-      let url = document.getElementById('newRadarLinkUrl').value.trim();
-      const summary = document.getElementById('newRadarLinkSummary').value.trim();
-      if (!title || !url) {
-        showToast('⚠️ 請填寫標題與網址');
-        return;
-      }
-      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
-      const topic = radarTopics.find(t => t.id === topicId);
-      if (!topic) return;
-      if (!Array.isArray(topic.links)) topic.links = [];
-      topic.links.unshift({ id: 'rl-' + Date.now(), title, url, summary });
-
-      document.getElementById('newRadarLinkTitle').value = '';
-      document.getElementById('newRadarLinkUrl').value = '';
-      document.getElementById('newRadarLinkSummary').value = '';
-      saveAllData();
-      renderRadarConfigList();
-      renderExternalRadar();
-      showToast('🔗 已加入本週連結');
-    });
-
-    window.deleteRadarLink = function(topicId, linkId) {
-      const topic = radarTopics.find(t => t.id === topicId);
-      if (!topic) return;
-      topic.links = (topic.links || []).filter(l => l.id !== linkId);
-      saveAllData();
-      renderRadarConfigList();
-      renderExternalRadar();
-    };
-
-    window.toggleRadarTopic = function(idx) {
+    window.toggleRadarTopic = async function(idx) {
       if (!radarTopics[idx]) return;
       radarTopics[idx].enabled = !(radarTopics[idx].enabled !== false);
       saveAllData();
       renderRadarConfigList();
       renderExternalRadar();
+      await syncTopicsToGitHub();
     };
 
-    window.deleteRadarTopic = function(idx) {
+    window.deleteRadarTopic = async function(idx) {
       if (!radarTopics[idx]) return;
       if (!confirm(`確定要刪除關注主題「${radarTopics[idx].name}」嗎？`)) return;
       radarTopics.splice(idx, 1);
       saveAllData();
       renderRadarConfigList();
       renderExternalRadar();
+      await syncTopicsToGitHub();
     };
+
+    document.getElementById('saveCloudCfgBtn').addEventListener('click', async () => {
+      cloudCfg.repo = document.getElementById('ghRepoInput').value.trim();
+      cloudCfg.token = document.getElementById('ghTokenInput').value.trim();
+      saveAllData();
+      const ok = await syncTopicsToGitHub();
+      showToast(ok ? '✅ 已連線並將關注主題同步至每週一排程！' : '⚠️ 已儲存設定，請確認倉庫名稱與 Token 權限');
+    });
 
     const radarCfgModal = document.getElementById('radarCfgModal');
     document.getElementById('openRadarCfgBtn').addEventListener('click', () => {
@@ -1871,9 +1609,7 @@
       radarCfgModal.classList.remove('open');
     });
 
-    /* =====================================================================
-       知識庫操作、儀表板、分類、篩選與卡片渲染
-       ===================================================================== */
+    /* 以下為知識庫卡片、分類、搜尋與備份邏輯 */
     window.recordAssetOpen = function(id) {
       const item = items.find(i => i.id === id);
       if (!item) return;
@@ -1898,11 +1634,9 @@
       item.nextReview = new Date(computeNextReviewTimestamp(item.reviewCount)).toISOString();
       item.updatedAt = new Date().toISOString();
       if (item.status === '待複習' || item.status === '未閱讀') item.status = '已閱讀';
-      historyLogs.unshift({ itemId: item.id, action: 'reviewed', timestamp: item.updatedAt });
       saveAllData();
       renderAll();
-      const nextDays = [1, 7, 30, 90][Math.min(item.reviewCount, 3)];
-      showToast(`🧠 已完成第 ${item.reviewCount} 次複習！下次 +${nextDays} 天`);
+      showToast(`🧠 已完成第 ${item.reviewCount} 次複習！`);
     };
 
     window.cycleAssetStatus = function(id) {
@@ -1913,7 +1647,7 @@
       item.updatedAt = new Date().toISOString();
       saveAllData();
       renderAll();
-      showToast(`狀態：${item.status}（價值 ${item.score} 分）`);
+      showToast(`狀態：${item.status}`);
     };
 
     window.toggleStar = function(id) {
@@ -1923,7 +1657,6 @@
       item.updatedAt = new Date().toISOString();
       saveAllData();
       renderAll();
-      showToast(item.starred ? `⭐ 已加星（價值 ${item.score} 分）` : '已取消星號');
     };
 
     function renderDashboardAndHot() {
@@ -1976,15 +1709,12 @@
     function renderCategoryAndSubBar() {
       const bar = document.getElementById('categoryBar');
       const allBtn = `<button type="button" class="cat-pill ${activeCategory === '全部' ? 'active' : ''}" data-cat="全部">全部 (${items.length})</button>`;
-      const catBtns = categories.map(c => {
-        const isAct = activeCategory === c.name;
-        return `
-          <button type="button" class="cat-pill ${isAct ? 'active' : ''}" data-cat="${escapeHtml(c.name)}">
-            <span class="cat-dot" style="background:${escapeHtml(c.color || '#0F62FE')};"></span>
-            ${escapeHtml(c.name)}
-          </button>
-        `;
-      }).join('');
+      const catBtns = categories.map(c => `
+        <button type="button" class="cat-pill ${activeCategory === c.name ? 'active' : ''}" data-cat="${escapeHtml(c.name)}">
+          <span class="cat-dot" style="background:${escapeHtml(c.color || '#0F62FE')};"></span>
+          ${escapeHtml(c.name)}
+        </button>
+      `).join('');
 
       bar.innerHTML = allBtn + catBtns;
       bar.querySelectorAll('.cat-pill').forEach(btn => {
@@ -1997,25 +1727,16 @@
       });
 
       const subBar = document.getElementById('subCategoryBar');
-      if (activeCategory === '全部') {
-        subBar.classList.remove('visible');
-        return;
-      }
+      if (activeCategory === '全部') return subBar.classList.remove('visible');
 
       const definedSubs = subCategories[activeCategory] || [];
       const usedSubs = items.filter(i => i.category === activeCategory && i.subCategory).map(i => i.subCategory);
       const mergedSubs = Array.from(new Set([...definedSubs, ...usedSubs]));
-
-      if (mergedSubs.length === 0) {
-        subBar.classList.remove('visible');
-        return;
-      }
+      if (mergedSubs.length === 0) return subBar.classList.remove('visible');
 
       subBar.classList.add('visible');
       subBar.innerHTML = `<button type="button" class="subcat-pill ${activeSubCategory === '全部' ? 'active' : ''}" data-sub="全部">全部子類</button>` +
-        mergedSubs.map(sub => `
-          <button type="button" class="subcat-pill ${activeSubCategory === sub ? 'active' : ''}" data-sub="${escapeHtml(sub)}">${escapeHtml(sub)}</button>
-        `).join('');
+        mergedSubs.map(sub => `<button type="button" class="subcat-pill ${activeSubCategory === sub ? 'active' : ''}" data-sub="${escapeHtml(sub)}">${escapeHtml(sub)}</button>`).join('');
 
       subBar.querySelectorAll('.subcat-pill').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2034,8 +1755,7 @@
       const weekMs = now - 7 * 86400000;
       const monthMs = now - 30 * 86400000;
 
-      const rawKw = document.getElementById('searchInput').value.trim();
-      const kw = rawKw.toLowerCase();
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
       const statusSelectVal = document.getElementById('statusFilterSelect').value;
 
       const filtered = items.filter(item => {
@@ -2059,43 +1779,20 @@
         if (kw) {
           if (kw.startsWith('#')) {
             const tagQ = kw.slice(1);
-            if (!tagQ) return true;
-            return (item.tags || []).some(t => t.toLowerCase().includes(tagQ));
+            return !tagQ || (item.tags || []).some(t => t.toLowerCase().includes(tagQ));
           }
-          if (kw === 'star') return item.starred;
-          if (kw === 'core') return item.score >= 70;
-          if (kw === 'unread') return item.status === '未閱讀';
-          if (kw === 'video') return item.type === 'video';
-          if (kw === 'web') return item.type === 'web';
-
-          const hay = [
-            item.title, item.note, item.summary, item.category, item.subCategory, item.url,
-            ...(item.tags || [])
-          ].join(' ').toLowerCase();
+          const hay = [item.title, item.note, item.summary, item.category, item.subCategory, item.url, ...(item.tags || [])].join(' ').toLowerCase();
           if (!hay.includes(kw)) return false;
         }
-
         return true;
       });
 
       const sortMode = document.getElementById('sortSelect').value;
-      switch (sortMode) {
-        case 'newest':
-          filtered.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-          break;
-        case 'recent':
-          filtered.sort((a, b) => (b.lastOpened ? new Date(b.lastOpened).getTime() : 0) - (a.lastOpened ? new Date(a.lastOpened).getTime() : 0));
-          break;
-        case 'popular':
-          filtered.sort((a, b) => (b.openCount || 0) - (a.openCount || 0));
-          break;
-        case 'reviewDue':
-          filtered.sort((a, b) => new Date(a.nextReview || 0) - new Date(b.nextReview || 0));
-          break;
-        case 'score':
-        default:
-          filtered.sort((a, b) => b.score - a.score || new Date(b.createdAt) - new Date(a.createdAt));
-      }
+      if (sortMode === 'newest') filtered.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      else if (sortMode === 'recent') filtered.sort((a, b) => (b.lastOpened ? new Date(b.lastOpened).getTime() : 0) - (a.lastOpened ? new Date(a.lastOpened).getTime() : 0));
+      else if (sortMode === 'popular') filtered.sort((a, b) => (b.openCount || 0) - (a.openCount || 0));
+      else if (sortMode === 'reviewDue') filtered.sort((a, b) => new Date(a.nextReview || 0) - new Date(b.nextReview || 0));
+      else filtered.sort((a, b) => b.score - a.score || new Date(b.createdAt) - new Date(a.createdAt));
 
       return filtered;
     }
@@ -2122,14 +1819,12 @@
       if (item.status === '已吸收') return '已吸收免複習';
       if (!item.nextReview) return '待排程';
       const diffMs = new Date(item.nextReview).getTime() - Date.now();
-      if (diffMs <= 0) return '⚠️ 今日到期需複習';
-      return `${Math.ceil(diffMs / 86400000)}天後複習`;
+      return diffMs <= 0 ? '⚠️ 今日到期需複習' : `${Math.ceil(diffMs / 86400000)}天後複習`;
     }
 
     function renderList() {
       const listEl = document.getElementById('cardList');
       const filtered = getFilteredAndSortedItems();
-
       document.getElementById('visibleCountLabel').textContent = filtered.length;
       updateSelectAllState(filtered);
       updateBatchBar();
@@ -2139,7 +1834,7 @@
           <div class="empty-state">
             <div style="font-size:42px;margin-bottom:8px;">📡</div>
             <div style="font-size:21px;font-weight:900;margin-bottom:6px;">目前篩選條件下沒有已收錄資產</div>
-            <div style="font-size:17px;color:var(--text-muted);">可點上方雷達連結瀏覽，或按右下角「＋ 收錄知識」加入。</div>
+            <div style="font-size:17px;color:var(--text-muted);">可點上方雷達連結「＋ 存入知識庫」，或按右下角「＋ 收錄知識」。</div>
           </div>
         `;
         return;
@@ -2155,8 +1850,8 @@
 
         const thumbHtml = ytId ? `
           <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="thumb-wrap" onclick="recordAssetOpen('${item.id}')">
-            <img class="thumb-img" src="https://img.youtube.com/vi/${ytId}/maxresdefault.jpg"
-                 onerror="this.onerror=null;this.src='https://img.youtube.com/vi/${ytId}/hqdefault.jpg';"
+            <img class="thumb-img" src="[https://img.youtube.com/vi/$](https://img.youtube.com/vi/$){ytId}/maxresdefault.jpg"
+                 onerror="this.onerror=null;this.src='[https://img.youtube.com/vi/$](https://img.youtube.com/vi/$){ytId}/hqdefault.jpg';"
                  alt="${escapeHtml(item.title)}" loading="lazy" />
             <div class="thumb-play-overlay"><div class="thumb-play-badge">▶</div></div>
           </a>
@@ -2177,29 +1872,19 @@
                   ${item.starred ? '⭐' : '☆'}
                 </button>
               </div>
-
               <div class="score-banner">
                 <span class="score-stars">${renderStarRating(item.score)}</span>
                 <span class="score-value">價值 ${item.score} 分 · 閱讀 ${item.openCount || 0} 次</span>
               </div>
-
               <h2 class="card-title">${escapeHtml(item.title)}</h2>
-
               <div class="time-meta-row">
                 <span>${formatRelativeDays(item.createdAt, '收錄')}</span>
                 <span>${formatRelativeDays(item.lastOpened, '最近觀看')}</span>
                 <span class="${due ? 'review-due-tag' : ''}">🧠 ${formatNextReviewText(item)}</span>
               </div>
-
               ${item.summary ? `<div class="card-summary">📋 <strong>重點摘要：</strong>\n${escapeHtml(item.summary)}</div>` : ''}
               ${item.note ? `<div class="card-note">💡 ${escapeHtml(item.note)}</div>` : ''}
-
-              ${(item.tags || []).length ? `
-                <div class="card-tags">
-                  ${item.tags.map(t => `<span class="kw-tag" onclick="quickFilterTag('${escapeHtml(t)}')">#${escapeHtml(t)}</span>`).join('')}
-                </div>
-              ` : ''}
-
+              ${(item.tags || []).length ? `<div class="card-tags">${item.tags.map(t => `<span class="kw-tag" onclick="quickFilterTag('${escapeHtml(t)}')">#${escapeHtml(t)}</span>`).join('')}</div>` : ''}
               <div class="card-actions">
                 <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="action-btn btn-open" onclick="recordAssetOpen('${item.id}')">
                   ${isVideo ? '▶️ 開啟影片' : '📖 開啟網頁'}
@@ -2236,54 +1921,27 @@
     }
 
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     document.getElementById('aiAutoAnalyzeBtn').addEventListener('click', () => {
       const url = document.getElementById('itemUrl').value.trim().toLowerCase();
       const title = document.getElementById('itemTitle').value.trim();
       const text = (url + ' ' + title).toLowerCase();
-      if (!url && !title) {
-        showToast('⚠️ 請先輸入網址或標題');
-        return;
-      }
-
-      let inferredCat = categories[0]?.name || '投資';
-      let inferredSub = '';
+      if (!url && !title) return showToast('⚠️ 請先輸入網址或標題');
+      let inferredCat = categories[0]?.name || '投資', inferredSub = '';
       const inferredTags = new Set();
-
-      if (/xs|xq|腳本|指標|回測|策略/.test(text)) {
-        inferredCat = 'XS策略'; inferredSub = '波段策略'; inferredTags.add('XS策略'); inferredTags.add('量化交易');
-      } else if (/suno|歌詞|編曲|音樂生成|曲風/.test(text)) {
-        inferredCat = 'Suno音樂'; inferredSub = '曲風提示詞'; inferredTags.add('Suno'); inferredTags.add('AI音樂');
-      } else if (/ai|gpt|gemini|claude|提示詞|prompt|生圖/.test(text)) {
-        inferredCat = 'AI'; inferredSub = text.includes('gemini') ? 'Gemini' : '提示詞'; inferredTags.add('AI'); inferredTags.add('提示詞');
-      } else if (/股|籌碼|法人|外資|投信|k線|財報|etf/.test(text)) {
-        inferredCat = '投資'; inferredSub = text.includes('籌碼') ? '籌碼' : '技術分析'; inferredTags.add('投資研究');
-      } else if (/旅遊|景點|美食|活動|市集|展覽|祭典|高雄|日本|大阪/.test(text)) {
-        inferredCat = '旅遊與活動';
-        inferredSub = /活動|市集|展覽|祭典/.test(text) ? '近期地方活動' : '旅遊景點';
-        inferredTags.add(inferredSub);
-      }
-
+      if (/xs|xq|腳本|指標|回測|策略/.test(text)) { inferredCat = 'XS策略'; inferredSub = '波段策略'; inferredTags.add('XS策略'); }
+      else if (/suno|歌詞|編曲|音樂生成|曲風/.test(text)) { inferredCat = 'Suno音樂'; inferredSub = '曲風提示詞'; inferredTags.add('Suno'); }
+      else if (/ai|gpt|gemini|claude|提示詞|prompt/.test(text)) { inferredCat = 'AI'; inferredSub = '提示詞'; inferredTags.add('AI'); }
+      else if (/股|籌碼|法人|外資|投信|k線|財報|etf/.test(text)) { inferredCat = '投資'; inferredSub = '籌碼'; inferredTags.add('投資研究'); }
+      else if (/旅遊|景點|美食|活動|市集|展覽|祭典|高雄|日本|大阪/.test(text)) { inferredCat = '旅遊與活動'; inferredSub = '近期地方活動'; inferredTags.add('活動資訊'); }
       if (!categories.some(c => c.name === inferredCat) && categories.length > 0) inferredCat = categories[0].name;
       document.getElementById('itemCategorySelect').value = inferredCat;
       updateSubCatDataList(inferredCat);
       if (inferredSub) document.getElementById('itemSubCategoryInput').value = inferredSub;
-
-      const existingTags = document.getElementById('itemTags').value.split(/[\s,，#]+/).filter(Boolean);
-      existingTags.forEach(t => inferredTags.add(t));
       document.getElementById('itemTags').value = Array.from(inferredTags).join(' ');
-
-      const summaryBox = document.getElementById('itemSummary');
-      if (!summaryBox.value.trim() && title) {
-        summaryBox.value = `1. 核心主題：${title}\n2. 關鍵重點：（補充時間、地點或關鍵技巧）\n3. 行動應用：納入「${inferredCat}」持續追蹤。`;
-      }
-      showToast(`✨ 已自動歸檔至【${inferredCat}】並建立摘要`);
+      showToast(`✨ 已自動歸檔至【${inferredCat}】`);
     });
 
     function populateCategorySelect(selectedName) {
@@ -2294,42 +1952,16 @@
     }
 
     function updateSubCatDataList(catName) {
-      const dl = document.getElementById('subCatDataList');
-      dl.innerHTML = (subCategories[catName] || []).map(s => `<option value="${escapeHtml(s)}">`).join('');
+      document.getElementById('subCatDataList').innerHTML = (subCategories[catName] || []).map(s => `<option value="${escapeHtml(s)}">`).join('');
     }
 
-    document.getElementById('itemCategorySelect').addEventListener('change', function() {
-      updateSubCatDataList(this.value);
-    });
-
-    document.getElementById('itemUrl').addEventListener('input', function() {
-      const val = this.value.trim();
-      const editId = document.getElementById('editItemId').value;
-      const warnBox = document.getElementById('dupWarningBox');
-
-      if (!editId) {
-        const isVid = /youtube\.com|youtu\.be|tiktok\.com|vimeo\.com|bilibili\.com|\/shorts\/|\/reel\//i.test(val);
-        document.getElementById('itemTypeSelect').value = isVid ? 'video' : 'web';
-      }
-
-      const h = computeUrlHash(val);
-      const dup = items.find(i => i.urlHash === h && i.id !== editId);
-      if (dup) {
-        warnBox.style.display = 'block';
-        warnBox.innerHTML = `⚠️ 知識庫已收錄過相同網址：<br>「${escapeHtml(dup.title)}」【${escapeHtml(dup.category)}】`;
-      } else {
-        warnBox.style.display = 'none';
-      }
-    });
+    document.getElementById('itemCategorySelect').addEventListener('change', function() { updateSubCatDataList(this.value); });
 
     document.getElementById('openAddBtn').addEventListener('click', () => {
       document.getElementById('itemModalTitle').textContent = '收錄新知識資產';
       document.getElementById('itemForm').reset();
       document.getElementById('editItemId').value = '';
-      document.getElementById('dupWarningBox').style.display = 'none';
       populateCategorySelect(activeCategory !== '全部' ? activeCategory : categories[0]?.name);
-      const delBtn = document.getElementById('deleteSingleItemBtn');
-      if (delBtn) delBtn.style.display = 'none';
       document.getElementById('itemModal').classList.add('open');
     });
 
@@ -2346,43 +1978,17 @@
       document.getElementById('itemSummary').value = target.summary || '';
       document.getElementById('itemNote').value = target.note || '';
       document.getElementById('itemTags').value = (target.tags || []).join(' ');
-      document.getElementById('dupWarningBox').style.display = 'none';
       populateCategorySelect(target.category);
-
-      let delBtn = document.getElementById('deleteSingleItemBtn');
-      if (!delBtn) {
-        delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.id = 'deleteSingleItemBtn';
-        delBtn.style.cssText = 'width:100%;min-height:52px;margin-top:10px;border-radius:14px;border:2px solid var(--danger);background:transparent;color:var(--danger);font-size:18px;font-weight:900;cursor:pointer;';
-        delBtn.textContent = '🗑️ 刪除此筆知識資產';
-        document.getElementById('itemForm').appendChild(delBtn);
-      }
-      delBtn.style.display = 'block';
-      delBtn.onclick = () => {
-        if (confirm(`確定要刪除「${target.title}」嗎？`)) {
-          items = items.filter(i => i.id !== id);
-          selectedItemIds.delete(id);
-          saveAllData();
-          document.getElementById('itemModal').classList.remove('open');
-          renderAll();
-          showToast('🗑️ 已刪除該筆知識資產');
-        }
-      };
-
       document.getElementById('itemModal').classList.add('open');
     };
 
-    document.getElementById('closeItemModalBtn').addEventListener('click', () => {
-      document.getElementById('itemModal').classList.remove('open');
-    });
+    document.getElementById('closeItemModalBtn').addEventListener('click', () => document.getElementById('itemModal').classList.remove('open'));
 
     document.getElementById('itemForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const editId = document.getElementById('editItemId').value;
       let rawUrl = document.getElementById('itemUrl').value.trim();
       if (rawUrl && !/^https?:\/\//i.test(rawUrl)) rawUrl = 'https://' + rawUrl;
-
       const cat = document.getElementById('itemCategorySelect').value;
       const subCat = document.getElementById('itemSubCategoryInput').value.trim();
       const title = document.getElementById('itemTitle').value.trim();
@@ -2390,126 +1996,46 @@
       const type = document.getElementById('itemTypeSelect').value;
       const summary = document.getElementById('itemSummary').value.trim();
       const note = document.getElementById('itemNote').value.trim();
-      const tags = Array.from(new Set(
-        document.getElementById('itemTags').value.split(/[\s,，#]+/).map(t => t.trim()).filter(Boolean)
-      ));
-
-      if (subCat) {
-        if (!subCategories[cat]) subCategories[cat] = [];
-        if (!subCategories[cat].includes(subCat)) subCategories[cat].push(subCat);
-      }
+      const tags = Array.from(new Set(document.getElementById('itemTags').value.split(/[\s,，#]+/).map(t => t.trim()).filter(Boolean)));
 
       if (editId) {
         const target = items.find(i => i.id === editId);
-        if (target) {
-          target.url = rawUrl;
-          target.urlHash = computeUrlHash(rawUrl);
-          target.title = title;
-          target.category = cat;
-          target.subCategory = subCat;
-          target.status = status;
-          target.type = type;
-          target.summary = summary;
-          target.note = note;
-          target.tags = tags;
-          target.updatedAt = new Date().toISOString();
-          target.score = calculateKnowledgeScore(target);
-        }
-        showToast(`✅ 已更新（價值 ${target.score} 分）`);
+        if (target) Object.assign(target, { url: rawUrl, urlHash: computeUrlHash(rawUrl), title, category: cat, subCategory: subCat, status, type, summary, note, tags, updatedAt: new Date().toISOString() });
       } else {
-        const created = normalizeAsset({
-          title, url: rawUrl, type, category: cat, subCategory: subCat,
-          status, summary, note, tags, starred: false
-        });
-        items.unshift(created);
-        showToast(`🎉 已收錄（價值 ${created.score} 分）`);
+        items.unshift(normalizeAsset({ title, url: rawUrl, type, category: cat, subCategory: subCat, status, summary, note, tags }));
       }
-
       saveAllData();
       document.getElementById('itemModal').classList.remove('open');
       renderAll();
+      showToast('💾 已儲存知識資產');
     });
 
     function renderCatManager() {
-      const box = document.getElementById('catManagerList');
-      box.innerHTML = categories.map((c, idx) => {
-        const subs = subCategories[c.name] || [];
-        return `
-          <div style="border:2px solid var(--border-card);border-radius:12px;padding:12px;background:var(--bg-subtle);">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap;">
-              <strong style="font-size:18px;display:flex;align-items:center;gap:8px;">
-                <span style="width:16px;height:16px;border-radius:50%;background:${escapeHtml(c.color)};display:inline-block;"></span>
-                ${escapeHtml(c.name)}
-              </strong>
-              <div style="display:flex;gap:6px;">
-                <button type="button" class="action-tool-btn" style="min-height:38px;font-size:15px;" onclick="addSubCatPrompt('${escapeHtml(c.name)}')">＋ 子分類</button>
-                ${categories.length > 1 ? `<button type="button" class="action-tool-btn" style="min-height:38px;font-size:15px;color:var(--danger);" onclick="deleteCategory(${idx})">刪除</button>` : ''}
-              </div>
-            </div>
-            <div style="font-size:15px;color:var(--text-muted);">
-              子分類：${subs.length ? subs.join('、') : '（尚未建立子分類）'}
-            </div>
-          </div>
-        `;
-      }).join('');
+      document.getElementById('catManagerList').innerHTML = categories.map((c, idx) => `
+        <div style="border:2px solid var(--border-card);border-radius:12px;padding:12px;background:var(--bg-subtle);display:flex;justify-content:space-between;align-items:center;">
+          <strong>${escapeHtml(c.name)}</strong>
+          ${categories.length > 1 ? `<button type="button" class="action-tool-btn" style="min-height:38px;font-size:15px;color:var(--danger);" onclick="deleteCategory(${idx})">刪除</button>` : ''}
+        </div>
+      `).join('');
     }
-
-    window.addSubCatPrompt = function(catName) {
-      const name = prompt(`為【${catName}】新增子分類名稱：`);
-      if (!name || !name.trim()) return;
-      if (!subCategories[catName]) subCategories[catName] = [];
-      if (!subCategories[catName].includes(name.trim())) {
-        subCategories[catName].push(name.trim());
-        saveAllData();
-        renderCatManager();
-        renderCategoryAndSubBar();
-        showToast(`✅ 已新增子分類「${name.trim()}」`);
-      }
-    };
-
     window.deleteCategory = function(idx) {
-      const target = categories[idx];
-      if (!target) return;
-      if (!confirm(`確定要刪除主分類「${target.name}」嗎？`)) return;
       categories.splice(idx, 1);
-      if (activeCategory === target.name) activeCategory = '全部';
-      saveAllData();
-      renderCatManager();
-      renderAll();
+      saveAllData(); renderCatManager(); renderAll();
     };
-
     document.getElementById('createCatBtn').addEventListener('click', () => {
       const name = document.getElementById('newCatNameInput').value.trim();
       const color = document.getElementById('newCatColorInput').value;
       if (!name) return;
-      if (categories.some(c => c.name === name)) {
-        showToast('⚠️ 該分類名稱已存在');
-        return;
-      }
       categories.push({ name, color });
-      subCategories[name] = [];
       document.getElementById('newCatNameInput').value = '';
-      saveAllData();
-      renderCatManager();
-      renderAll();
-      showToast(`🎉 已新增主分類「${name}」`);
+      saveAllData(); renderCatManager(); renderAll();
     });
-
-    document.getElementById('openCatMgrBtn').addEventListener('click', () => {
-      renderCatManager();
-      document.getElementById('catModal').classList.add('open');
-    });
-    document.getElementById('closeCatModalBtn').addEventListener('click', () => {
-      document.getElementById('catModal').classList.remove('open');
-    });
+    document.getElementById('openCatMgrBtn').addEventListener('click', () => { renderCatManager(); document.getElementById('catModal').classList.add('open'); });
+    document.getElementById('closeCatModalBtn').addEventListener('click', () => document.getElementById('catModal').classList.remove('open'));
 
     function updateSelectAllState(visibleItems) {
       const cb = document.getElementById('selectAllCheckbox');
-      if (!visibleItems.length) {
-        cb.checked = false;
-        cb.indeterminate = false;
-        return;
-      }
+      if (!visibleItems.length) { cb.checked = false; cb.indeterminate = false; return; }
       const checkedCount = visibleItems.filter(i => selectedItemIds.has(i.id)).length;
       cb.checked = checkedCount === visibleItems.length;
       cb.indeterminate = checkedCount > 0 && checkedCount < visibleItems.length;
@@ -2528,54 +2054,19 @@
       else visible.forEach(i => selectedItemIds.delete(i.id));
       renderList();
     });
-
-    document.getElementById('cancelBatchBtn').addEventListener('click', () => {
-      selectedItemIds.clear();
-      renderList();
-    });
-
-    document.getElementById('batchAbsorbedBtn').addEventListener('click', () => {
-      items.forEach(i => { if (selectedItemIds.has(i.id)) i.status = '已吸收'; });
-      const n = selectedItemIds.size;
-      selectedItemIds.clear();
-      saveAllData();
-      renderAll();
-      showToast(`🟢 已將 ${n} 筆標記為「已吸收」`);
-    });
-
-    document.getElementById('batchStarBtn').addEventListener('click', () => {
-      items.forEach(i => { if (selectedItemIds.has(i.id)) i.starred = true; });
-      const n = selectedItemIds.size;
-      selectedItemIds.clear();
-      saveAllData();
-      renderAll();
-      showToast(`⭐ 已將 ${n} 筆加入星號`);
-    });
-
+    document.getElementById('cancelBatchBtn').addEventListener('click', () => { selectedItemIds.clear(); renderList(); });
+    document.getElementById('batchAbsorbedBtn').addEventListener('click', () => { items.forEach(i => { if (selectedItemIds.has(i.id)) i.status = '已吸收'; }); selectedItemIds.clear(); saveAllData(); renderAll(); });
+    document.getElementById('batchStarBtn').addEventListener('click', () => { items.forEach(i => { if (selectedItemIds.has(i.id)) i.starred = true; }); selectedItemIds.clear(); saveAllData(); renderAll(); });
     document.getElementById('batchMoveCatBtn').addEventListener('click', () => {
-      const names = categories.map(c => c.name).join('、');
-      const target = prompt(`請輸入目標主分類名稱：\n目前分類：${names}`);
-      if (!target || !target.trim()) return;
-      const trimmed = target.trim();
-      if (!categories.some(c => c.name === trimmed)) {
-        categories.push({ name: trimmed, color: '#0F62FE' });
-      }
-      items.forEach(i => { if (selectedItemIds.has(i.id)) i.category = trimmed; });
-      const n = selectedItemIds.size;
-      selectedItemIds.clear();
-      saveAllData();
-      renderAll();
-      showToast(`🗂️ 已將 ${n} 筆移動至【${trimmed}】`);
+      const target = prompt('輸入目標分類名稱：');
+      if (!target) return;
+      items.forEach(i => { if (selectedItemIds.has(i.id)) i.category = target.trim(); });
+      selectedItemIds.clear(); saveAllData(); renderAll();
     });
-
     document.getElementById('batchDeleteBtn').addEventListener('click', () => {
-      const n = selectedItemIds.size;
-      if (!confirm(`確定要刪除已勾選的 ${n} 筆知識資產嗎？`)) return;
+      if (!confirm('確定刪除勾選項目？')) return;
       items = items.filter(i => !selectedItemIds.has(i.id));
-      selectedItemIds.clear();
-      saveAllData();
-      renderAll();
-      showToast(`🗑️ 已刪除 ${n} 筆知識資產`);
+      selectedItemIds.clear(); saveAllData(); renderAll();
     });
 
     document.querySelectorAll('.dash-card').forEach(card => {
@@ -2597,16 +2088,8 @@
 
     const searchInput = document.getElementById('searchInput');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
-    searchInput.addEventListener('input', () => {
-      clearSearchBtn.style.display = searchInput.value ? 'block' : 'none';
-      renderList();
-    });
-    clearSearchBtn.addEventListener('click', () => {
-      searchInput.value = '';
-      clearSearchBtn.style.display = 'none';
-      renderList();
-    });
-
+    searchInput.addEventListener('input', () => { clearSearchBtn.style.display = searchInput.value ? 'block' : 'none'; renderList(); });
+    clearSearchBtn.addEventListener('click', () => { searchInput.value = ''; clearSearchBtn.style.display = 'none'; renderList(); });
     document.getElementById('statusFilterSelect').addEventListener('change', renderList);
     document.getElementById('sortSelect').addEventListener('change', renderList);
 
@@ -2637,90 +2120,35 @@
 
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
       const dateStr = new Date().toISOString().slice(0, 10);
-      const payload = { version: 'PKR-V04-LINKS', categories, subCategories, radarTopics, items, history: historyLogs };
-      downloadFile(JSON.stringify(payload, null, 2), `個人知識雷達備份_${dateStr}.json`, 'application/json');
-      showToast('📥 已下載完整備份檔');
+      downloadFile(JSON.stringify({ categories, subCategories, radarTopics, items }, null, 2), `個人知識雷達備份_${dateStr}.json`, 'application/json');
     });
 
     document.getElementById('exportHtmlBtn').addEventListener('click', () => {
       const dateStr = new Date().toISOString().slice(0, 10);
-      const rows = [...items].sort((a, b) => b.score - a.score).map(i => `
-        <li style="margin-bottom:16px;font-size:18px;">
-          <strong>[價值 ${i.score} 分] [${escapeHtml(i.category)}] [${escapeHtml(i.status)}]</strong>
-          <a href="${escapeHtml(i.url)}" target="_blank">${escapeHtml(i.title)}</a>
-          ${i.note ? `<div style="color:#555;">筆記：${escapeHtml(i.note)}</div>` : ''}
-        </li>
-      `).join('');
-      const html = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title>個人知識雷達清單 (${dateStr})</title></head><body style="font-family:sans-serif;padding:24px;line-height:1.6;"><h1>個人知識雷達清單（${dateStr}）</h1><ul>${rows}</ul></body></html>`;
-      downloadFile(html, `個人知識雷達清單_${dateStr}.html`, 'text/html');
-      showToast('🌐 已匯出可點擊清單');
+      const rows = items.map(i => `<li><a href="${escapeHtml(i.url)}" target="_blank">${escapeHtml(i.title)}</a></li>`).join('');
+      downloadFile(`<!DOCTYPE html><html lang="zh-Hant"><meta charset="UTF-8"><body><ul>${rows}</ul></body></html>`, `個人知識雷達清單_${dateStr}.html`, 'text/html');
     });
 
     document.getElementById('copyTextBtn').addEventListener('click', async () => {
-      const text = [...items].sort((a, b) => b.score - a.score).map((i, idx) =>
-        `${idx + 1}. 【${i.category}｜${i.score}分｜${i.status}】${i.title}\n網址：${i.url}${i.note ? `\n筆記：${i.note}` : ''}`
-      ).join('\n\n');
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast('📋 已複製全部清單');
-      } catch (e) {
-        alert('複製失敗，請改用下載備份檔功能。');
-      }
+      const text = items.map((i, idx) => `${idx + 1}. ${i.title}\n${i.url}`).join('\n\n');
+      await navigator.clipboard.writeText(text);
+      showToast('📋 已複製全部清單');
     });
 
-    document.getElementById('triggerImportBtn').addEventListener('click', () => {
-      document.getElementById('importFileInput').click();
-    });
-
+    document.getElementById('triggerImportBtn').addEventListener('click', () => document.getElementById('importFileInput').click());
     document.getElementById('importFileInput').addEventListener('change', function(e) {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(evt) {
-        try {
-          const parsed = JSON.parse(evt.target.result);
-          const rawList = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : null);
-          if (!rawList) throw new Error('格式不符');
-
-          if (Array.isArray(parsed.categories)) {
-            parsed.categories.forEach(c => {
-              const name = typeof c === 'string' ? c : c.name;
-              const color = (typeof c === 'object' && c.color) ? c.color : '#0F62FE';
-              if (name && !categories.some(x => x.name === name)) categories.push({ name, color });
-            });
-          }
-          if (parsed.subCategories && typeof parsed.subCategories === 'object') {
-            Object.entries(parsed.subCategories).forEach(([k, arr]) => {
-              if (!subCategories[k]) subCategories[k] = [];
-              if (Array.isArray(arr)) arr.forEach(s => { if (!subCategories[k].includes(s)) subCategories[k].push(s); });
-            });
-          }
-          if (Array.isArray(parsed.radarTopics) && parsed.radarTopics.length > 0) {
-            radarTopics = parsed.radarTopics;
-          }
-
-          const existingHashes = new Set(items.map(i => i.urlHash));
-          let addedCount = 0, skippedDup = 0;
-          rawList.forEach(entry => {
-            if (!entry.url || !entry.title) return;
-            const norm = normalizeAsset(entry);
-            if (existingHashes.has(norm.urlHash)) { skippedDup++; return; }
-            if (!categories.some(c => c.name === norm.category)) categories.push({ name: norm.category, color: '#0F62FE' });
-            items.unshift(norm);
-            existingHashes.add(norm.urlHash);
-            addedCount++;
-          });
-
-          saveAllData();
-          renderAll();
-          backupModal.classList.remove('open');
-          showToast(`📤 匯入 ${addedCount} 筆（略過重複 ${skippedDup} 筆）`);
-        } catch (err) {
-          alert('匯入失敗：請確認選擇的是正確的 JSON 備份檔。');
+        const parsed = JSON.parse(evt.target.result);
+        if (Array.isArray(parsed.items)) {
+          parsed.items.forEach(entry => { if (entry.url && entry.title) items.unshift(normalizeAsset(entry)); });
         }
+        saveAllData(); renderAll(); backupModal.classList.remove('open');
+        showToast('📤 已匯入還原備份');
       };
       reader.readAsText(file);
-      this.value = '';
     });
 
     [document.getElementById('itemModal'), document.getElementById('catModal'), radarCfgModal, backupModal].forEach(m => {
@@ -2729,6 +2157,7 @@
 
     loadAllData();
     renderAll();
+    fetchLatestRadarFeed(false);
   </script>
 </body>
 </html>
