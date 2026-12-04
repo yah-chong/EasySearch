@@ -1,0 +1,8 @@
+{
+  "topics": [
+    { "id": "rt-ai", "name": "AI 提示詞與應用", "enabled": true },
+    { "id": "rt-stock", "name": "台股籌碼與波段", "enabled": true },
+    { "id": "rt-khh", "name": "高雄近期活動與景點", "enabled": true },
+    { "id": "rt-xs", "name": "XS Script 策略", "enabled": true }
+  ]
+}
