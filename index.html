@@ -82,7 +82,7 @@
       padding-bottom: 140px;
     }
 
-    /* 頂部標題列：單行不重疊設計 */
+    /* 頂部標題列：單行不換行，下方排列分類、夜間、備份按鈕 */
     .app-header {
       background: var(--bg-card);
       border-bottom: 2px solid var(--border-card);
@@ -122,7 +122,6 @@
       letter-spacing: 0.5px;
     }
 
-    /* 分類、夜間、備份 三顆按鈕排在標題下方，寬大好按 */
     .top-action-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -146,10 +145,6 @@
       white-space: nowrap;
     }
 
-    .action-tool-btn:active {
-      transform: scale(0.98);
-    }
-
     /* 主容器 */
     .container {
       max-width: 860px;
@@ -166,9 +161,7 @@
     }
 
     @media (min-width: 640px) {
-      .dashboard-grid {
-        grid-template-columns: repeat(5, 1fr);
-      }
+      .dashboard-grid { grid-template-columns: repeat(5, 1fr); }
     }
 
     .dash-card {
@@ -179,7 +172,6 @@
       text-align: center;
       cursor: pointer;
       box-shadow: var(--shadow-card);
-      transition: transform 0.1s ease, border-color 0.15s ease;
     }
 
     .dash-card.active-filter {
@@ -203,7 +195,7 @@
       display: block;
     }
 
-    /* 知識雷達（本週最值得看） */
+    /* 外部新知自動雷達面板 */
     .radar-panel {
       background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
       color: #FFFFFF;
@@ -219,91 +211,106 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
 
     .radar-title {
       font-size: 20px;
       font-weight: 900;
-      display: flex;
-      align-items: center;
-      gap: 6px;
       color: #FDE047;
       white-space: nowrap;
     }
 
-    .radar-formula-tip {
-      font-size: 13px;
+    .radar-config-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 15px;
       font-weight: 800;
-      background: rgba(255,255,255,0.16);
-      padding: 4px 10px;
-      border-radius: 999px;
-      color: #F8FAFC;
+      cursor: pointer;
       white-space: nowrap;
     }
 
-    .radar-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .radar-sub-desc {
+      font-size: 15px;
+      color: #E2E8F0;
+      margin-bottom: 12px;
+      line-height: 1.45;
     }
 
-    .radar-item {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 12px;
-      padding: 11px 12px;
+    .radar-topic-list {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 10px;
-      text-decoration: none;
+    }
+
+    .radar-topic-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .radar-topic-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .radar-topic-name {
+      font-size: 19px;
+      font-weight: 900;
       color: #FFFFFF;
     }
 
-    .radar-rank {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: #F59E0B;
-      color: #0F172A;
+    .radar-topic-query {
+      font-size: 14px;
+      color: #BAE6FD;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .radar-topic-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .radar-go-btn {
+      min-height: 44px;
+      border-radius: 10px;
+      border: none;
+      font-size: 15px;
       font-weight: 900;
-      font-size: 16px;
-      display: flex;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .radar-item-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .radar-item-title {
-      font-size: 18px;
-      font-weight: 800;
+      gap: 4px;
+      text-decoration: none;
+      padding: 0 6px;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .radar-item-meta {
-      font-size: 14px;
-      color: #E2E8F0;
-      margin-top: 2px;
+    .r-btn-web {
+      background: #38BDF8;
+      color: #0F172A;
     }
 
-    .radar-score-pill {
+    .r-btn-yt {
+      background: #F87171;
+      color: #FFFFFF;
+    }
+
+    .r-btn-ai {
       background: #FDE047;
       color: #0F172A;
-      font-size: 14px;
-      font-weight: 900;
-      padding: 4px 10px;
-      border-radius: 999px;
-      flex-shrink: 0;
-      white-space: nowrap;
     }
 
     /* 熱門分類與熱門標籤分析條 */
@@ -568,10 +575,7 @@
       box-shadow: var(--shadow-card);
     }
 
-    .item-card.core-knowledge {
-      border-color: #F59E0B;
-    }
-
+    .item-card.core-knowledge { border-color: #F59E0B; }
     .item-card.selected-card {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.25);
@@ -615,9 +619,7 @@
       justify-content: center;
     }
 
-    .card-body {
-      padding: 16px;
-    }
+    .card-body { padding: 16px; }
 
     .card-meta-top {
       display: flex;
@@ -676,15 +678,8 @@
       font-weight: 900;
     }
 
-    .score-stars {
-      color: #D97706;
-      letter-spacing: 1px;
-      font-size: 18px;
-    }
-
-    .score-value {
-      color: var(--primary);
-    }
+    .score-stars { color: #D97706; letter-spacing: 1px; font-size: 18px; }
+    .score-value { color: var(--primary); }
 
     .star-btn {
       min-width: 46px;
@@ -719,10 +714,7 @@
       margin-bottom: 10px;
     }
 
-    .review-due-tag {
-      color: #DC2626;
-      font-weight: 900;
-    }
+    .review-due-tag { color: #DC2626; font-weight: 900; }
 
     .card-summary {
       background: var(--summary-bg);
@@ -787,18 +779,13 @@
       padding: 0 8px;
     }
 
-    .btn-open {
-      background: var(--primary);
-      color: #FFFFFF;
-    }
-
+    .btn-open { background: var(--primary); color: #FFFFFF; }
     .btn-review, .btn-more {
       background: var(--bg-subtle);
       color: var(--text-main);
       border-color: var(--border-strong);
     }
 
-    /* 七段知識狀態色標 */
     .st-未閱讀 { background: #64748B; color: #FFFFFF; }
     .st-已閱讀 { background: #0284C7; color: #FFFFFF; }
     .st-待複習 { background: #EAB308; color: #0F172A; }
@@ -807,7 +794,6 @@
     .st-已吸收 { background: #16A34A; color: #FFFFFF; }
     .st-永久收藏 { background: linear-gradient(135deg, #F59E0B, #B45309); color: #FFFFFF; }
 
-    /* 批次操作列 */
     .batch-bar {
       position: fixed;
       left: 50%;
@@ -841,7 +827,6 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
     }
-
     @media (min-width: 600px) {
       .batch-btns { grid-template-columns: repeat(4, 1fr); }
     }
@@ -858,7 +843,6 @@
     }
     .batch-action-btn.danger { background: #DC2626; }
 
-    /* 懸浮新增大按鈕 */
     .fab-add {
       position: fixed;
       right: 16px;
@@ -880,7 +864,6 @@
       white-space: nowrap;
     }
 
-    /* 彈窗 Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -958,7 +941,6 @@
       grid-template-columns: 1fr;
       gap: 10px;
     }
-
     @media (min-width: 560px) {
       .two-col-grid { grid-template-columns: 1fr 1fr; }
     }
@@ -1018,6 +1000,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+    }
+
+    .radar-cfg-card {
+      border: 2px solid var(--border-card);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--bg-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .empty-state {
@@ -1101,13 +1095,16 @@
       </div>
     </section>
 
-    <!-- 知識雷達（本週最值得看） -->
+    <!-- 方向 B：外部新知自動雷達（彈性關注主題 + 一鍵搜尋與 AI 提示詞） -->
     <section class="radar-panel" id="radarPanel">
       <div class="radar-header">
-        <div class="radar-title">📡 知識雷達 · 本週最值得看</div>
-        <span class="radar-formula-tip">價值 × 熱度 × 未完成度</span>
+        <div class="radar-title">📡 外部新知自動雷達</div>
+        <button type="button" class="radar-config-btn" id="openRadarCfgBtn">⚙️ 調整關注主題</button>
       </div>
-      <div class="radar-list" id="radarList"></div>
+      <div class="radar-sub-desc">
+        依你設定的關注領域、旅遊景點或近期地方活動，一鍵開啟外部網頁／影片搜尋，或複製專屬 AI 搜尋提示詞。
+      </div>
+      <div class="radar-topic-list" id="radarTopicList"></div>
     </section>
 
     <!-- 熱門分類與熱門標籤統計 -->
@@ -1119,7 +1116,7 @@
     <!-- 搜尋框 -->
     <div class="search-box-wrap">
       <span class="search-icon">🔍</span>
-      <input type="search" id="searchInput" class="search-input" placeholder="搜尋標題、摘要、筆記、#標籤、star..." />
+      <input type="search" id="searchInput" class="search-input" placeholder="搜尋已收錄標題、摘要、筆記、#標籤..." />
       <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="清除搜尋">✕</button>
     </div>
 
@@ -1157,7 +1154,6 @@
 
         <select id="sortSelect" class="ctrl-select" aria-label="排序方式">
           <option value="score">排序：價值分數高</option>
-          <option value="radar">排序：雷達推薦度</option>
           <option value="newest">排序：最新收藏</option>
           <option value="recent">排序：最近開啟</option>
           <option value="popular">排序：閱讀次數多</option>
@@ -1187,6 +1183,36 @@
   <!-- 懸浮新增大按鈕 -->
   <button type="button" class="fab-add" id="openAddBtn">＋ 收錄知識</button>
 
+  <!-- 外部雷達關注主題設定彈窗 -->
+  <div class="modal-backdrop" id="radarCfgModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 class="modal-title">📡 設定外部雷達關注主題</h2>
+        <button type="button" class="close-modal-btn" id="closeRadarCfgBtn">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="newRadarName">主題名稱（例如：XS Script 策略、近期地方活動）</label>
+        <input type="text" id="newRadarName" class="form-control" placeholder="例如：近期地方活動" />
+      </div>
+
+      <div class="two-col-grid form-group">
+        <div>
+          <label class="form-label" for="newRadarKeywords">搜尋關鍵字</label>
+          <input type="text" id="newRadarKeywords" class="form-control" placeholder="例如：市集 活動 展覽 祭典" />
+        </div>
+        <div>
+          <label class="form-label" for="newRadarScope">地區或時間範圍（選填）</label>
+          <input type="text" id="newRadarScope" class="form-control" placeholder="例如：高雄 2026年12月" />
+        </div>
+      </div>
+
+      <button type="button" class="submit-big-btn" id="addRadarTopicBtn" style="margin-bottom:16px;">＋ 新增雷達關注主題</button>
+
+      <div id="radarCfgList" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+  </div>
+
   <!-- 新增 / 編輯知識資產彈窗 -->
   <div class="modal-backdrop" id="itemModal">
     <div class="modal-sheet">
@@ -1206,11 +1232,11 @@
 
         <div class="form-group">
           <label class="form-label" for="itemTitle">2. 知識標題 *</label>
-          <input type="text" id="itemTitle" class="form-control" placeholder="例如：XS波段動能策略參數優化" required />
+          <input type="text" id="itemTitle" class="form-control" placeholder="輸入清楚好找的標題" required />
         </div>
 
         <button type="button" class="ai-assist-btn" id="aiAutoAnalyzeBtn">
-          ✨ AI 輔助分析：自動判定分類、標籤與重點摘要模板
+          ✨ 智慧歸檔：自動判定分類、標籤與重點摘要模板
         </button>
 
         <div class="two-col-grid form-group">
@@ -1248,8 +1274,8 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="itemSummary">7. 三句話核心摘要（加分項）</label>
-          <textarea id="itemSummary" class="form-control" placeholder="1. 核心觀點：&#10;2. 關鍵方法／參數：&#10;3. 適用情境："></textarea>
+          <label class="form-label" for="itemSummary">7. 重點摘要</label>
+          <textarea id="itemSummary" class="form-control" placeholder="1. 核心觀點：&#10;2. 關鍵方法／時間地點：&#10;3. 行動應用："></textarea>
         </div>
 
         <div class="form-group">
@@ -1278,7 +1304,7 @@
       <div class="form-group">
         <label class="form-label">新增主分類</label>
         <div style="display:flex;gap:8px;">
-          <input type="text" id="newCatNameInput" class="form-control" placeholder="分類名稱（如：Suno創作）" />
+          <input type="text" id="newCatNameInput" class="form-control" placeholder="分類名稱（如：地方活動）" />
           <input type="color" id="newCatColorInput" value="#0F62FE" style="width:64px;height:52px;border:none;border-radius:10px;cursor:pointer;" />
           <button type="button" id="createCatBtn" class="action-tool-btn" style="background:var(--primary);color:#fff;border:none;padding:0 16px;">新增</button>
         </div>
@@ -1299,7 +1325,7 @@
       <div class="backup-grid">
         <button type="button" class="backup-btn" id="exportJsonBtn">
           <span>📥 匯出完整量化知識庫 (.json)</span>
-          <span>含分數與歷史</span>
+          <span>含雷達主題</span>
         </button>
 
         <button type="button" class="backup-btn" id="exportHtmlBtn">
@@ -1386,13 +1412,14 @@
     })();
 
     /* =====================================================================
-       儲存鍵值與預設雙層分類架構
+       儲存鍵值與預設結構
        ===================================================================== */
     const STORAGE_ITEMS_KEY = 'pkr_knowledge_items_v3';
     const LEGACY_ITEMS_KEY = 'bookmark_vault_items_v1';
     const STORAGE_CATS_KEY = 'pkr_categories_v3';
     const STORAGE_SUBCATS_KEY = 'pkr_subcategories_v3';
     const STORAGE_HISTORY_KEY = 'pkr_history_v3';
+    const STORAGE_RADAR_TOPICS_KEY = 'pkr_radar_topics_v1';
     const THEME_KEY = 'bookmark_vault_theme_v1';
 
     const DEFAULT_CATEGORIES = [
@@ -1400,7 +1427,7 @@
       { name: 'AI', color: '#0284C7' },
       { name: 'XS策略', color: '#7C3AED' },
       { name: 'Suno音樂', color: '#DB2777' },
-      { name: '生活旅遊', color: '#16A34A' }
+      { name: '旅遊與活動', color: '#16A34A' }
     ];
 
     const DEFAULT_SUBCATEGORIES = {
@@ -1408,8 +1435,16 @@
       'AI': ['ChatGPT', 'Gemini', '提示詞', '圖片生成'],
       'XS策略': ['波段策略', '當沖指標', '選股腳本', '風控模組'],
       'Suno音樂': ['曲風提示詞', '歌詞結構', '編曲靈感'],
-      '生活旅遊': ['美食料理', '景點攻略', '居家實用']
+      '旅遊與活動': ['旅遊景點', '近期地方活動', '美食料理']
     };
+
+    const DEFAULT_RADAR_TOPICS = [
+      { id: 'rt-1', name: 'XS Script 策略', keywords: 'XS 腳本 策略 回測 指標', scope: '最新 2026', enabled: true },
+      { id: 'rt-2', name: 'AI 提示詞與應用', keywords: 'Gemini ChatGPT 提示詞 技巧', scope: '最新', enabled: true },
+      { id: 'rt-3', name: '台股籌碼與波段', keywords: '台股 外資 投信 籌碼 主力', scope: '近期', enabled: true },
+      { id: 'rt-4', name: '旅遊景點', keywords: '景點 步道 秘境 旅遊 攻略', scope: '推薦', enabled: true },
+      { id: 'rt-5', name: '近期地方活動', keywords: '地方活動 市集 展覽 祭典 週末活動', scope: '近期 台灣', enabled: true }
+    ];
 
     const STATUS_LIST = ['未閱讀', '已閱讀', '待複習', '待實作', '實作中', '已吸收', '永久收藏'];
 
@@ -1417,6 +1452,7 @@
     let subCategories = {};
     let items = [];
     let historyLogs = [];
+    let radarTopics = [];
 
     let activeDashboardMode = 'all';
     let activeCategory = '全部';
@@ -1479,35 +1515,6 @@
       return Math.min(100, starPts + readPts + notePts + recentPts + statusPts);
     }
 
-    function calculateRadarPriority(item) {
-      const baseScore = calculateKnowledgeScore(item);
-      const now = Date.now();
-
-      let recencyFactor = 1.0;
-      if (item.lastOpened) {
-        const daysSinceOpen = (now - new Date(item.lastOpened).getTime()) / 86400000;
-        if (daysSinceOpen <= 1) recencyFactor = 1.5;
-        else if (daysSinceOpen <= 7) recencyFactor = 1.3;
-        else if (daysSinceOpen <= 30) recencyFactor = 1.15;
-      } else {
-        const daysSinceCreate = (now - new Date(item.createdAt).getTime()) / 86400000;
-        if (daysSinceCreate <= 3) recencyFactor = 1.25;
-      }
-
-      const incompleteMap = {
-        '實作中': 1.45,
-        '待實作': 1.35,
-        '待複習': 1.30,
-        '未閱讀': 1.15,
-        '已閱讀': 0.95,
-        '永久收藏': 0.90,
-        '已吸收': 0.65
-      };
-      const incompleteFactor = incompleteMap[item.status] || 1.0;
-
-      return Math.round(baseScore * recencyFactor * incompleteFactor);
-    }
-
     function computeNextReviewTimestamp(reviewCount) {
       const intervals = [1, 7, 30, 90];
       const idx = Math.min(Math.max(0, reviewCount), intervals.length - 1);
@@ -1525,9 +1532,7 @@
       let status = raw.status;
       const legacyStatusMap = { 'unread': '未閱讀', 'reading': '實作中', 'completed': '已吸收' };
       if (legacyStatusMap[status]) status = legacyStatusMap[status];
-      if (!STATUS_LIST.includes(status)) {
-        status = raw.read ? '已吸收' : '未閱讀';
-      }
+      if (!STATUS_LIST.includes(status)) status = raw.read ? '已吸收' : '未閱讀';
 
       const cleanUrl = raw.url || '';
       const asset = {
@@ -1563,6 +1568,9 @@
         const savedSub = JSON.parse(localStorage.getItem(STORAGE_SUBCATS_KEY) || 'null');
         subCategories = (savedSub && typeof savedSub === 'object') ? savedSub : JSON.parse(JSON.stringify(DEFAULT_SUBCATEGORIES));
 
+        const savedRadar = JSON.parse(localStorage.getItem(STORAGE_RADAR_TOPICS_KEY) || 'null');
+        radarTopics = (Array.isArray(savedRadar) && savedRadar.length) ? savedRadar : JSON.parse(JSON.stringify(DEFAULT_RADAR_TOPICS));
+
         historyLogs = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || '[]');
         if (!Array.isArray(historyLogs)) historyLogs = [];
 
@@ -1589,28 +1597,7 @@
               status: '待實作',
               starred: true,
               openCount: 4,
-              reviewCount: 1,
-              createdAt: new Date(Date.now() - 86400000 * 3).toISOString(),
-              lastOpened: new Date(Date.now() - 3600000 * 5).toISOString(),
-              nextReview: new Date(Date.now() - 3600000).toISOString()
-            }),
-            normalizeAsset({
-              id: 'demo-pkr-2',
-              title: 'Suno AI 華語抒情與編曲結構提示詞完整指南',
-              url: 'https://suno.com/',
-              type: 'web',
-              category: 'Suno音樂',
-              subCategory: '曲風提示詞',
-              note: '善用段落標籤與樂器設定，人聲與編曲層次更自然。',
-              summary: '1. 明確指定段落結構與情緒起伏。\n2. 搭配 BPM 與主奏樂器避免混亂。',
-              tags: ['Suno', 'AI', '提示詞'],
-              status: '實作中',
-              starred: true,
-              openCount: 3,
-              reviewCount: 1,
-              createdAt: new Date(Date.now() - 86400000 * 6).toISOString(),
-              lastOpened: new Date(Date.now() - 86400000 * 1).toISOString(),
-              nextReview: new Date(Date.now() + 86400000 * 5).toISOString()
+              reviewCount: 1
             })
           ];
         }
@@ -1625,6 +1612,7 @@
       localStorage.setItem(STORAGE_ITEMS_KEY, JSON.stringify(items));
       localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(categories));
       localStorage.setItem(STORAGE_SUBCATS_KEY, JSON.stringify(subCategories));
+      localStorage.setItem(STORAGE_RADAR_TOPICS_KEY, JSON.stringify(radarTopics));
       localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(historyLogs.slice(0, 500)));
     }
 
@@ -1633,9 +1621,143 @@
       box.textContent = msg;
       box.style.display = 'block';
       clearTimeout(box._timer);
-      box._timer = setTimeout(() => { box.style.display = 'none'; }, 2400);
+      box._timer = setTimeout(() => { box.style.display = 'none'; }, 2500);
     }
 
+    /* =====================================================================
+       方向 B：外部新知自動雷達渲染與一鍵搜尋 / AI 提示詞複製
+       ===================================================================== */
+    function buildSearchQuery(topic) {
+      return [topic.name, topic.keywords, topic.scope].map(s => (s || '').trim()).filter(Boolean).join(' ');
+    }
+
+    function renderExternalRadar() {
+      const listEl = document.getElementById('radarTopicList');
+      const activeTopics = radarTopics.filter(t => t.enabled !== false);
+
+      if (activeTopics.length === 0) {
+        listEl.innerHTML = `<div style="font-size:16px;color:#E2E8F0;">尚未啟用任何關注主題，請點右上角「⚙️ 調整關注主題」新增。</div>`;
+        return;
+      }
+
+      listEl.innerHTML = activeTopics.map(topic => {
+        const q = buildSearchQuery(topic);
+        const encodedQ = encodeURIComponent(q);
+        const googleUrl = `https://www.google.com/search?q=${encodedQ}`;
+        const ytUrl = `https://www.youtube.com/results?search_query=${encodedQ}`;
+
+        return `
+          <div class="radar-topic-card">
+            <div class="radar-topic-top">
+              <div>
+                <div class="radar-topic-name">🎯 ${escapeHtml(topic.name)}</div>
+                <div class="radar-topic-query">雷達條件：${escapeHtml(q)}</div>
+              </div>
+            </div>
+            <div class="radar-topic-actions">
+              <a href="${googleUrl}" target="_blank" rel="noopener noreferrer" class="radar-go-btn r-btn-web">
+                🔍 搜尋網頁
+              </a>
+              <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="radar-go-btn r-btn-yt">
+                🎬 搜尋影片
+              </a>
+              <button type="button" class="radar-go-btn r-btn-ai" onclick="copyRadarAiPrompt('${topic.id}')">
+                🤖 複製 AI 問法
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.copyRadarAiPrompt = async function(topicId) {
+      const topic = radarTopics.find(t => t.id === topicId);
+      if (!topic) return;
+      const q = buildSearchQuery(topic);
+      const promptText = `請幫我搜尋並整理「${topic.name}」的最新重點與實用資訊（關鍵字與範圍：${q}）。請提供：\n1. 最值得關注的 3～5 個重點或趨勢\n2. 實際可參考的資源／方向或活動／景點資訊\n3. 一句話實作或前往建議。`;
+
+      try {
+        await navigator.clipboard.writeText(promptText);
+        showToast(`🤖 已複製「${topic.name}」AI 雷達提示詞，可直接貼給 AI 查詢！`);
+      } catch (e) {
+        prompt('請手動複製以下 AI 雷達提示詞：', promptText);
+      }
+    };
+
+    /* 雷達主題設定視窗 */
+    function renderRadarConfigList() {
+      const box = document.getElementById('radarCfgList');
+      box.innerHTML = radarTopics.map((t, idx) => `
+        <div class="radar-cfg-card">
+          <div style="flex:1;min-width:200px;">
+            <strong style="font-size:18px;">${escapeHtml(t.name)}</strong>
+            <div style="font-size:14px;color:var(--text-muted);">關鍵字：${escapeHtml(t.keywords || '—')}｜範圍：${escapeHtml(t.scope || '—')}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="action-tool-btn" style="min-height:38px;font-size:15px;" onclick="toggleRadarTopic(${idx})">
+              ${t.enabled !== false ? '✅ 已啟用' : '⏸️ 已停用'}
+            </button>
+            <button type="button" class="action-tool-btn" style="min-height:38px;font-size:15px;color:var(--danger);" onclick="deleteRadarTopic(${idx})">
+              刪除
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.toggleRadarTopic = function(idx) {
+      if (!radarTopics[idx]) return;
+      radarTopics[idx].enabled = !(radarTopics[idx].enabled !== false);
+      saveAllData();
+      renderRadarConfigList();
+      renderExternalRadar();
+    };
+
+    window.deleteRadarTopic = function(idx) {
+      if (!radarTopics[idx]) return;
+      if (!confirm(`確定要刪除雷達主題「${radarTopics[idx].name}」嗎？`)) return;
+      radarTopics.splice(idx, 1);
+      saveAllData();
+      renderRadarConfigList();
+      renderExternalRadar();
+    };
+
+    document.getElementById('addRadarTopicBtn').addEventListener('click', () => {
+      const name = document.getElementById('newRadarName').value.trim();
+      const keywords = document.getElementById('newRadarKeywords').value.trim();
+      const scope = document.getElementById('newRadarScope').value.trim();
+      if (!name) {
+        showToast('⚠️ 請先輸入雷達主題名稱');
+        return;
+      }
+      radarTopics.unshift({
+        id: 'rt-' + Date.now(),
+        name,
+        keywords,
+        scope,
+        enabled: true
+      });
+      document.getElementById('newRadarName').value = '';
+      document.getElementById('newRadarKeywords').value = '';
+      document.getElementById('newRadarScope').value = '';
+      saveAllData();
+      renderRadarConfigList();
+      renderExternalRadar();
+      showToast(`📡 已新增雷達主題「${name}」`);
+    });
+
+    const radarCfgModal = document.getElementById('radarCfgModal');
+    document.getElementById('openRadarCfgBtn').addEventListener('click', () => {
+      renderRadarConfigList();
+      radarCfgModal.classList.add('open');
+    });
+    document.getElementById('closeRadarCfgBtn').addEventListener('click', () => {
+      radarCfgModal.classList.remove('open');
+    });
+
+    /* =====================================================================
+       知識庫操作、儀表板、分類、篩選與卡片渲染
+       ===================================================================== */
     window.recordAssetOpen = function(id) {
       const item = items.find(i => i.id === id);
       if (!item) return;
@@ -1688,7 +1810,7 @@
       showToast(item.starred ? `⭐ 已加星（價值 ${item.score} 分）` : '已取消星號');
     };
 
-    function renderDashboardAndRadar() {
+    function renderDashboardAndHot() {
       document.getElementById('dashTotal').textContent = items.length;
       document.getElementById('dashUnread').textContent = items.filter(i => i.status === '未閱讀').length;
       document.getElementById('dashDueReview').textContent = items.filter(i => isReviewDue(i)).length;
@@ -1698,31 +1820,6 @@
       document.querySelectorAll('.dash-card').forEach(card => {
         card.classList.toggle('active-filter', card.dataset.mode === activeDashboardMode);
       });
-
-      const radarCandidates = [...items]
-        .filter(i => i.status !== '已吸收')
-        .map(i => ({ item: i, radarScore: calculateRadarPriority(i) }))
-        .sort((a, b) => b.radarScore - a.radarScore)
-        .slice(0, 3);
-
-      const radarListEl = document.getElementById('radarList');
-      if (radarCandidates.length === 0) {
-        radarListEl.innerHTML = `<div style="font-size:16px;color:#E2E8F0;">目前所有知識皆已吸收完畢！</div>`;
-      } else {
-        radarListEl.innerHTML = radarCandidates.map((entry, idx) => {
-          const it = entry.item;
-          return `
-            <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer" class="radar-item" onclick="recordAssetOpen('${it.id}')">
-              <div class="radar-rank">${idx + 1}</div>
-              <div class="radar-item-info">
-                <div class="radar-item-title">${escapeHtml(it.title)}</div>
-                <div class="radar-item-meta">【${escapeHtml(it.category)}】${escapeHtml(it.status)} · 價值 ${it.score} 分</div>
-              </div>
-              <div class="radar-score-pill">雷達 ${entry.radarScore}</div>
-            </a>
-          `;
-        }).join('');
-      }
 
       const catCountMap = {};
       const tagCountMap = {};
@@ -1867,9 +1964,6 @@
 
       const sortMode = document.getElementById('sortSelect').value;
       switch (sortMode) {
-        case 'radar':
-          filtered.sort((a, b) => calculateRadarPriority(b) - calculateRadarPriority(a));
-          break;
         case 'newest':
           filtered.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
           break;
@@ -1928,8 +2022,8 @@
         listEl.innerHTML = `
           <div class="empty-state">
             <div style="font-size:42px;margin-bottom:8px;">📡</div>
-            <div style="font-size:21px;font-weight:900;margin-bottom:6px;">目前篩選條件下沒有知識資產</div>
-            <div style="font-size:17px;color:var(--text-muted);">點擊上方「📚 總資產」重設篩選，或按右下角「＋ 收錄知識」新增內容。</div>
+            <div style="font-size:21px;font-weight:900;margin-bottom:6px;">目前篩選條件下沒有已收錄資產</div>
+            <div style="font-size:17px;color:var(--text-muted);">可使用上方「外部新知自動雷達」搜尋新內容，或按右下角「＋ 收錄知識」加入。</div>
           </div>
         `;
         return;
@@ -2019,7 +2113,8 @@
     }
 
     function renderAll() {
-      renderDashboardAndRadar();
+      renderDashboardAndHot();
+      renderExternalRadar();
       renderCategoryAndSubBar();
       renderList();
     }
@@ -2053,8 +2148,10 @@
         inferredCat = 'AI'; inferredSub = text.includes('gemini') ? 'Gemini' : '提示詞'; inferredTags.add('AI'); inferredTags.add('提示詞');
       } else if (/股|籌碼|法人|外資|投信|k線|財報|etf/.test(text)) {
         inferredCat = '投資'; inferredSub = text.includes('籌碼') ? '籌碼' : '技術分析'; inferredTags.add('投資研究');
-      } else if (/旅遊|景點|美食|食譜|料理|高雄|日本|大阪/.test(text)) {
-        inferredCat = '生活旅遊'; inferredSub = text.includes('食譜') || text.includes('料理') ? '美食料理' : '景點攻略'; inferredTags.add('生活筆記');
+      } else if (/旅遊|景點|美食|活動|市集|展覽|祭典|高雄|日本|大阪/.test(text)) {
+        inferredCat = '旅遊與活動';
+        inferredSub = /活動|市集|展覽|祭典/.test(text) ? '近期地方活動' : '旅遊景點';
+        inferredTags.add(inferredSub);
       }
 
       if (!categories.some(c => c.name === inferredCat) && categories.length > 0) inferredCat = categories[0].name;
@@ -2068,9 +2165,9 @@
 
       const summaryBox = document.getElementById('itemSummary');
       if (!summaryBox.value.trim() && title) {
-        summaryBox.value = `1. 核心主題：${title}\n2. 關鍵重點：（觀看或閱讀時補充重點）\n3. 行動應用：納入「${inferredCat}」持續追蹤。`;
+        summaryBox.value = `1. 核心主題：${title}\n2. 關鍵重點：（補充時間、地點或關鍵技巧）\n3. 行動應用：納入「${inferredCat}」持續追蹤。`;
       }
-      showToast(`✨ 已自動推薦【${inferredCat}】分類與摘要`);
+      showToast(`✨ 已自動歸檔至【${inferredCat}】並建立摘要`);
     });
 
     function populateCategorySelect(selectedName) {
@@ -2424,7 +2521,7 @@
 
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
       const dateStr = new Date().toISOString().slice(0, 10);
-      const payload = { version: 'PKR-V03', categories, subCategories, items, history: historyLogs };
+      const payload = { version: 'PKR-V03-RADAR-B', categories, subCategories, radarTopics, items, history: historyLogs };
       downloadFile(JSON.stringify(payload, null, 2), `個人知識雷達備份_${dateStr}.json`, 'application/json');
       showToast('📥 已下載完整備份檔');
     });
@@ -2482,6 +2579,9 @@
               if (Array.isArray(arr)) arr.forEach(s => { if (!subCategories[k].includes(s)) subCategories[k].push(s); });
             });
           }
+          if (Array.isArray(parsed.radarTopics) && parsed.radarTopics.length > 0) {
+            radarTopics = parsed.radarTopics;
+          }
 
           const existingHashes = new Set(items.map(i => i.urlHash));
           let addedCount = 0, skippedDup = 0;
@@ -2507,7 +2607,7 @@
       this.value = '';
     });
 
-    [document.getElementById('itemModal'), document.getElementById('catModal'), backupModal].forEach(m => {
+    [document.getElementById('itemModal'), document.getElementById('catModal'), radarCfgModal, backupModal].forEach(m => {
       m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); });
     });
 
