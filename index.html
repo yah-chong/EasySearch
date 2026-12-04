@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>個人知識雷達 · Personal Knowledge Radar</title>
+  <title>個人知識雷達</title>
 
   <!-- 手機桌面 App 全螢幕與狀態列設定 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -75,14 +75,14 @@
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", Roboto, sans-serif;
-      font-size: 18px;
+      font-size: 19px;
       line-height: 1.5;
       background-color: var(--bg-page);
       color: var(--text-main);
-      padding-bottom: 130px;
+      padding-bottom: 140px;
     }
 
-    /* 頂部標題列 */
+    /* 頂部標題列：單行不重疊設計 */
     .app-header {
       background: var(--bg-card);
       border-bottom: 2px solid var(--border-card);
@@ -93,20 +93,18 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.06);
     }
 
-    .header-top {
+    .header-inner {
       max-width: 860px;
       margin: 0 auto;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 10px;
     }
 
-    .brand-wrap {
+    .brand-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-width: 0;
+      gap: 12px;
     }
 
     .brand-logo-svg {
@@ -116,30 +114,26 @@
     }
 
     .app-title {
-      font-size: 22px;
+      font-size: 25px;
       font-weight: 900;
       margin: 0;
-      line-height: 1.15;
+      line-height: 1.2;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
     }
 
-    .app-subtitle {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--primary);
-      display: block;
+    /* 分類、夜間、備份 三顆按鈕排在標題下方，寬大好按 */
+    .top-action-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
 
-    .header-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .icon-btn {
-      min-height: 44px;
-      padding: 0 11px;
-      font-size: 15px;
-      font-weight: 800;
+    .action-tool-btn {
+      min-height: 48px;
+      padding: 0 10px;
+      font-size: 17px;
+      font-weight: 900;
       border-radius: var(--radius-md);
       border: 2px solid var(--border-strong);
       background: var(--bg-subtle);
@@ -148,7 +142,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .action-tool-btn:active {
+      transform: scale(0.98);
     }
 
     /* 主容器 */
@@ -158,55 +157,58 @@
       padding: 14px 16px;
     }
 
-    /* 第九層：量化總覽儀表板 */
+    /* 量化總覽儀表板 */
     .dashboard-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
       margin-bottom: 14px;
     }
 
-    @media (max-width: 520px) {
+    @media (min-width: 640px) {
       .dashboard-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(5, 1fr);
       }
     }
 
     .dash-card {
       background: var(--bg-card);
       border: 2px solid var(--border-card);
-      border-radius: var(--radius-md);
-      padding: 10px 6px;
+      border-radius: var(--radius-lg);
+      padding: 12px 6px;
       text-align: center;
       cursor: pointer;
+      box-shadow: var(--shadow-card);
       transition: transform 0.1s ease, border-color 0.15s ease;
     }
 
     .dash-card.active-filter {
       border-color: var(--primary);
       background: rgba(15, 98, 254, 0.08);
-      box-shadow: 0 0 0 2px rgba(15, 98, 254, 0.2);
+      box-shadow: 0 0 0 2px rgba(15, 98, 254, 0.22);
     }
 
     .dash-num {
-      font-size: 23px;
+      font-size: 26px;
       font-weight: 900;
       display: block;
       line-height: 1.15;
     }
 
     .dash-label {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--text-muted);
+      margin-top: 2px;
+      display: block;
     }
 
-    /* 第十層：知識雷達（本週最值得看） */
+    /* 知識雷達（本週最值得看） */
     .radar-panel {
       background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
       color: #FFFFFF;
       border-radius: var(--radius-lg);
-      padding: 14px 16px;
+      padding: 16px;
       margin-bottom: 14px;
       border: 2px solid #3B82F6;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
@@ -216,24 +218,29 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
     .radar-title {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 900;
       display: flex;
       align-items: center;
       gap: 6px;
       color: #FDE047;
+      white-space: nowrap;
     }
 
     .radar-formula-tip {
-      font-size: 12px;
-      background: rgba(255,255,255,0.14);
-      padding: 3px 8px;
-      border-radius: 6px;
-      color: #E2E8F0;
+      font-size: 13px;
+      font-weight: 800;
+      background: rgba(255,255,255,0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #F8FAFC;
+      white-space: nowrap;
     }
 
     .radar-list {
@@ -243,21 +250,16 @@
     }
 
     .radar-item {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       text-decoration: none;
       color: #FFFFFF;
-      transition: background 0.15s;
-    }
-
-    .radar-item:hover {
-      background: rgba(255, 255, 255, 0.18);
     }
 
     .radar-rank {
@@ -280,7 +282,7 @@
     }
 
     .radar-item-title {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
@@ -288,8 +290,8 @@
     }
 
     .radar-item-meta {
-      font-size: 13px;
-      color: #CBD5E1;
+      font-size: 14px;
+      color: #E2E8F0;
       margin-top: 2px;
     }
 
@@ -301,18 +303,20 @@
       padding: 4px 10px;
       border-radius: 999px;
       flex-shrink: 0;
+      white-space: nowrap;
     }
 
     /* 熱門分類與熱門標籤分析條 */
     .hot-analytics-box {
       background: var(--bg-card);
       border: 2px solid var(--border-card);
-      border-radius: var(--radius-md);
-      padding: 10px 14px;
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
       margin-bottom: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+      box-shadow: var(--shadow-card);
     }
 
     .hot-row {
@@ -321,7 +325,7 @@
       gap: 8px;
       overflow-x: auto;
       scrollbar-width: none;
-      font-size: 15px;
+      font-size: 16px;
     }
     .hot-row::-webkit-scrollbar { display: none; }
 
@@ -329,20 +333,23 @@
       font-weight: 900;
       color: var(--text-muted);
       flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .hot-pill {
       flex-shrink: 0;
-      padding: 4px 10px;
-      border-radius: 8px;
+      padding: 5px 12px;
+      border-radius: 10px;
       background: var(--bg-subtle);
       color: var(--text-main);
       font-weight: 800;
+      font-size: 15px;
       border: 1.5px solid var(--border-card);
       cursor: pointer;
+      white-space: nowrap;
     }
 
-    /* 搜尋與最近瀏覽時間軸 */
+    /* 搜尋框 */
     .search-box-wrap {
       position: relative;
       margin-bottom: 10px;
@@ -350,10 +357,10 @@
 
     .search-input {
       width: 100%;
-      height: 54px;
+      height: 56px;
       font-size: 18px;
       font-weight: 600;
-      padding: 0 48px 0 44px;
+      padding: 0 48px 0 46px;
       border-radius: var(--radius-lg);
       border: 2.5px solid var(--border-strong);
       background: var(--bg-input);
@@ -368,7 +375,7 @@
 
     .search-icon {
       position: absolute;
-      left: 14px;
+      left: 15px;
       top: 50%;
       transform: translateY(-50%);
       font-size: 20px;
@@ -380,8 +387,8 @@
       right: 10px;
       top: 50%;
       transform: translateY(-50%);
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       border: none;
       background: var(--bg-subtle);
@@ -392,10 +399,10 @@
       display: none;
     }
 
-    /* 第五層：最近瀏覽時間軸快速按鈕 */
+    /* 最近瀏覽時間軸快速按鈕 */
     .history-bar {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       overflow-x: auto;
       padding-bottom: 6px;
       margin-bottom: 10px;
@@ -405,15 +412,16 @@
 
     .time-chip {
       flex-shrink: 0;
-      min-height: 40px;
-      padding: 0 12px;
+      min-height: 42px;
+      padding: 0 14px;
       border-radius: 999px;
-      border: 1.5px solid var(--border-strong);
+      border: 2px solid var(--border-strong);
       background: var(--bg-card);
       color: var(--text-main);
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .time-chip.active {
@@ -422,7 +430,7 @@
       border-color: var(--text-main);
     }
 
-    /* 第二層：主分類與子分類列 */
+    /* 主分類與子分類列 */
     .category-bar {
       display: flex;
       gap: 8px;
@@ -435,18 +443,19 @@
 
     .cat-pill {
       flex-shrink: 0;
-      min-height: 44px;
-      padding: 0 15px;
+      min-height: 46px;
+      padding: 0 16px;
       border-radius: var(--radius-md);
       border: 2px solid var(--border-strong);
       background: var(--bg-card);
       color: var(--text-main);
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
     }
 
     .cat-dot {
@@ -466,9 +475,9 @@
       display: none;
       gap: 6px;
       overflow-x: auto;
-      padding: 6px 10px;
+      padding: 8px 10px;
       background: var(--bg-subtle);
-      border-radius: 10px;
+      border-radius: 12px;
       margin-bottom: 10px;
       scrollbar-width: none;
     }
@@ -476,14 +485,15 @@
 
     .subcat-pill {
       flex-shrink: 0;
-      padding: 4px 12px;
+      padding: 5px 13px;
       border-radius: 8px;
       border: 1.5px solid var(--border-strong);
       background: var(--bg-card);
       color: var(--text-main);
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .subcat-pill.active {
@@ -492,48 +502,51 @@
       border-color: #0F172A;
     }
 
-    /* 控制工具列（全選 + 狀態篩選 + 排序） */
+    /* 控制工具列 */
     .toolbar-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 14px;
       background: var(--bg-card);
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
+      padding: 12px;
+      border-radius: var(--radius-lg);
       border: 2px solid var(--border-card);
     }
 
     .select-all-label {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 17px;
+      gap: 8px;
+      font-size: 18px;
       font-weight: 900;
       cursor: pointer;
     }
 
     .big-checkbox {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       accent-color: var(--primary);
       cursor: pointer;
     }
 
     .toolbar-selects {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
+      width: 100%;
     }
 
     .ctrl-select {
-      min-height: 42px;
+      flex: 1;
+      min-width: 140px;
+      min-height: 46px;
       padding: 0 10px;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 800;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 2px solid var(--border-strong);
       background: var(--bg-input);
       color: var(--text-main);
@@ -557,7 +570,6 @@
 
     .item-card.core-knowledge {
       border-color: #F59E0B;
-      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.2);
     }
 
     .item-card.selected-card {
@@ -592,8 +604,8 @@
     }
 
     .thumb-play-badge {
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       background: rgba(220, 38, 38, 0.92);
       color: #FFFFFF;
@@ -604,7 +616,7 @@
     }
 
     .card-body {
-      padding: 15px;
+      padding: 16px;
     }
 
     .card-meta-top {
@@ -624,10 +636,10 @@
     }
 
     .cat-badge {
-      padding: 4px 11px;
+      padding: 4px 12px;
       border-radius: 8px;
       color: #FFFFFF;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 900;
     }
 
@@ -636,7 +648,7 @@
       border-radius: 8px;
       background: var(--bg-subtle);
       color: var(--text-main);
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 800;
       border: 1.5px solid var(--border-strong);
     }
@@ -646,27 +658,28 @@
       border-radius: 8px;
       background: linear-gradient(135deg, #F59E0B, #D97706);
       color: #FFFFFF;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 900;
     }
 
-    /* 第四層：知識價值分數條 */
     .score-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
       background: var(--bg-subtle);
-      padding: 6px 12px;
+      padding: 8px 12px;
       border-radius: 10px;
       margin-bottom: 10px;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 900;
     }
 
     .score-stars {
       color: #D97706;
       letter-spacing: 1px;
-      font-size: 17px;
+      font-size: 18px;
     }
 
     .score-value {
@@ -674,12 +687,12 @@
     }
 
     .star-btn {
-      min-width: 44px;
-      min-height: 42px;
+      min-width: 46px;
+      min-height: 44px;
       border-radius: 10px;
       border: 2px solid var(--border-card);
       background: var(--bg-subtle);
-      font-size: 20px;
+      font-size: 21px;
       cursor: pointer;
     }
 
@@ -689,7 +702,7 @@
     }
 
     .card-title {
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 900;
       line-height: 1.35;
       margin: 0 0 8px 0;
@@ -700,7 +713,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--text-muted);
       margin-bottom: 10px;
@@ -715,9 +728,9 @@
       background: var(--summary-bg);
       border-left: 5px solid var(--summary-border);
       color: var(--summary-text);
-      padding: 8px 12px;
+      padding: 10px 12px;
       border-radius: 8px;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
       margin-bottom: 8px;
       white-space: pre-line;
@@ -727,9 +740,9 @@
       background: var(--note-bg);
       border-left: 5px solid var(--note-border);
       color: var(--note-text);
-      padding: 8px 12px;
+      padding: 10px 12px;
       border-radius: 8px;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
       margin-bottom: 10px;
     }
@@ -742,33 +755,27 @@
     }
 
     .kw-tag {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--primary);
       background: var(--bg-subtle);
-      padding: 3px 9px;
-      border-radius: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
       cursor: pointer;
     }
 
     .card-actions {
       display: grid;
-      grid-template-columns: 1.5fr 1.3fr 1fr 0.8fr;
-      gap: 6px;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
       border-top: 2px solid var(--border-card);
       padding-top: 12px;
     }
 
-    @media (max-width: 540px) {
-      .card-actions {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
     .action-btn {
-      min-height: 48px;
+      min-height: 50px;
       border-radius: var(--radius-md);
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 900;
       cursor: pointer;
       border: 2px solid transparent;
@@ -785,19 +792,13 @@
       color: #FFFFFF;
     }
 
-    .btn-review {
+    .btn-review, .btn-more {
       background: var(--bg-subtle);
       color: var(--text-main);
       border-color: var(--border-strong);
     }
 
-    .btn-more {
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      border-color: var(--border-strong);
-    }
-
-    /* 第三層：七段知識狀態色標 */
+    /* 七段知識狀態色標 */
     .st-未閱讀 { background: #64748B; color: #FFFFFF; }
     .st-已閱讀 { background: #0284C7; color: #FFFFFF; }
     .st-待複習 { background: #EAB308; color: #0F172A; }
@@ -810,7 +811,7 @@
     .batch-bar {
       position: fixed;
       left: 50%;
-      bottom: 18px;
+      bottom: 16px;
       transform: translateX(-50%);
       width: calc(100% - 24px);
       max-width: 840px;
@@ -837,15 +838,19 @@
 
     .batch-btns {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .batch-btns { grid-template-columns: repeat(4, 1fr); }
     }
 
     .batch-action-btn {
-      min-height: 44px;
+      min-height: 46px;
       border-radius: 10px;
       border: none;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 900;
       cursor: pointer;
       background: #1E293B;
@@ -856,15 +861,15 @@
     /* 懸浮新增大按鈕 */
     .fab-add {
       position: fixed;
-      right: 18px;
-      bottom: 22px;
-      height: 64px;
-      padding: 0 22px;
+      right: 16px;
+      bottom: 18px;
+      height: 60px;
+      padding: 0 20px;
       border-radius: 999px;
       background: var(--primary);
       color: #FFFFFF;
       border: 3px solid #FFFFFF;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 900;
       box-shadow: 0 8px 24px rgba(15, 98, 254, 0.45);
       cursor: pointer;
@@ -872,6 +877,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
     }
 
     /* 彈窗 Modal */
@@ -912,28 +918,28 @@
       padding-bottom: 10px;
     }
 
-    .modal-title { font-size: 21px; font-weight: 900; margin: 0; }
+    .modal-title { font-size: 22px; font-weight: 900; margin: 0; }
 
     .close-modal-btn {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
       border: 2px solid var(--border-strong);
       background: var(--bg-subtle);
       color: var(--text-main);
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 900;
       cursor: pointer;
     }
 
     .form-group { margin-bottom: 14px; }
-    .form-label { display: block; font-size: 17px; font-weight: 900; margin-bottom: 6px; }
+    .form-label { display: block; font-size: 18px; font-weight: 900; margin-bottom: 6px; }
 
     .form-control {
       width: 100%;
-      min-height: 50px;
+      min-height: 52px;
       padding: 10px 12px;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 600;
       border-radius: var(--radius-md);
       border: 2px solid var(--border-strong);
@@ -942,15 +948,19 @@
     }
 
     textarea.form-control {
-      min-height: 84px;
+      min-height: 86px;
       resize: vertical;
       font-family: inherit;
     }
 
     .two-col-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
       gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .two-col-grid { grid-template-columns: 1fr 1fr; }
     }
 
     .dup-warning {
@@ -959,7 +969,7 @@
       color: #991B1B;
       padding: 10px 12px;
       border-radius: 10px;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
       margin-top: 6px;
       display: none;
@@ -967,7 +977,7 @@
 
     .ai-assist-btn {
       width: 100%;
-      min-height: 48px;
+      min-height: 50px;
       border-radius: 12px;
       border: 2px solid #8B5CF6;
       background: linear-gradient(135deg, #6D28D9, #2563EB);
@@ -995,16 +1005,16 @@
 
     .backup-btn {
       width: 100%;
-      min-height: 54px;
+      min-height: 56px;
       border-radius: var(--radius-md);
       border: 2px solid var(--border-strong);
       background: var(--bg-subtle);
       color: var(--text-main);
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 900;
       cursor: pointer;
       text-align: left;
-      padding: 0 14px;
+      padding: 0 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1021,27 +1031,30 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 105px;
+      bottom: 96px;
       transform: translateX(-50%);
       background: #0F172A;
       color: #FFFFFF;
-      padding: 12px 22px;
+      padding: 12px 20px;
       border-radius: 999px;
       font-size: 16px;
       font-weight: 800;
       z-index: 95;
       box-shadow: 0 6px 20px rgba(0,0,0,0.35);
       display: none;
+      max-width: 92vw;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   </style>
 </head>
 <body>
 
-  <!-- 頂部導覽列 -->
+  <!-- 頂部標題列：單行不換行，下方排列分類、夜間、備份按鈕 -->
   <header class="app-header">
-    <div class="header-top">
-      <div class="brand-wrap">
+    <div class="header-inner">
+      <div class="brand-row">
         <svg class="brand-logo-svg" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <circle cx="256" cy="256" r="244" fill="#FFFFFF"/>
           <path d="M 38 256 A 218 218 0 0 1 410 102" fill="none" stroke="#FFD600" stroke-width="26" stroke-linecap="round"/>
@@ -1052,22 +1065,19 @@
           <path d="M126 136 H274 L232 252 L274 378 L200 336 L126 378 Z" fill="#0084FF"/>
           <polygon points="244,182 388,256 244,330" fill="#FF6D00" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round"/>
         </svg>
-        <div>
-          <h1 class="app-title">個人知識雷達</h1>
-          <span class="app-subtitle">Knowledge Quantification System</span>
-        </div>
+        <h1 class="app-title">個人知識雷達</h1>
       </div>
 
-      <div class="header-actions">
-        <button type="button" class="icon-btn" id="openCatMgrBtn">🗂️ 分類</button>
-        <button type="button" class="icon-btn" id="themeToggleBtn">🌙 夜間</button>
-        <button type="button" class="icon-btn" id="openBackupBtn">💾 備份</button>
+      <div class="top-action-bar">
+        <button type="button" class="action-tool-btn" id="openCatMgrBtn">🗂️ 分類</button>
+        <button type="button" class="action-tool-btn" id="themeToggleBtn">🌙 夜間</button>
+        <button type="button" class="action-tool-btn" id="openBackupBtn">💾 備份</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- 第九層：量化總覽儀表板 -->
+    <!-- 量化總覽儀表板 -->
     <section class="dashboard-grid" aria-label="知識資產統計儀表板">
       <div class="dash-card active-filter" data-mode="all">
         <span class="dash-num" id="dashTotal">0</span>
@@ -1091,7 +1101,7 @@
       </div>
     </section>
 
-    <!-- 第十層：知識雷達（主動推薦本週最值得看） -->
+    <!-- 知識雷達（本週最值得看） -->
     <section class="radar-panel" id="radarPanel">
       <div class="radar-header">
         <div class="radar-title">📡 知識雷達 · 本週最值得看</div>
@@ -1109,11 +1119,11 @@
     <!-- 搜尋框 -->
     <div class="search-box-wrap">
       <span class="search-icon">🔍</span>
-      <input type="search" id="searchInput" class="search-input" placeholder="搜尋標題、摘要、筆記、#標籤、star、core..." />
+      <input type="search" id="searchInput" class="search-input" placeholder="搜尋標題、摘要、筆記、#標籤、star..." />
       <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="清除搜尋">✕</button>
     </div>
 
-    <!-- 第五層：最近瀏覽時間軸快速篩選 -->
+    <!-- 最近瀏覽時間軸快速篩選 -->
     <div class="history-bar" id="historyFilterBar">
       <button type="button" class="time-chip active" data-time="all">全部時間</button>
       <button type="button" class="time-chip" data-time="today">🕒 今天看過</button>
@@ -1122,7 +1132,7 @@
       <button type="button" class="time-chip" data-time="monthHot">📈 本月熱門</button>
     </div>
 
-    <!-- 第二層：主分類與子分類篩選 -->
+    <!-- 主分類與子分類篩選 -->
     <div class="category-bar" id="categoryBar"></div>
     <div class="subcat-bar" id="subCategoryBar"></div>
 
@@ -1164,7 +1174,7 @@
   <div class="batch-bar" id="batchBar">
     <div class="batch-top">
       <span>☑️ 已勾選 <strong id="selectedCountNum">0</strong> 筆知識資產</span>
-      <button type="button" id="cancelBatchBtn" style="background:none;border:none;color:#93C5FD;font-size:15px;font-weight:800;cursor:pointer;">取消全選</button>
+      <button type="button" id="cancelBatchBtn" style="background:none;border:none;color:#93C5FD;font-size:16px;font-weight:800;cursor:pointer;">取消全選</button>
     </div>
     <div class="batch-btns">
       <button type="button" class="batch-action-btn" id="batchAbsorbedBtn">🟢 標記已吸收</button>
@@ -1199,7 +1209,6 @@
           <input type="text" id="itemTitle" class="form-control" placeholder="例如：XS波段動能策略參數優化" required />
         </div>
 
-        <!-- 第八層：本機規則式 AI 輔助分析按鈕 -->
         <button type="button" class="ai-assist-btn" id="aiAutoAnalyzeBtn">
           ✨ AI 輔助分析：自動判定分類、標籤與重點摘要模板
         </button>
@@ -1270,8 +1279,8 @@
         <label class="form-label">新增主分類</label>
         <div style="display:flex;gap:8px;">
           <input type="text" id="newCatNameInput" class="form-control" placeholder="分類名稱（如：Suno創作）" />
-          <input type="color" id="newCatColorInput" value="#0F62FE" style="width:64px;height:50px;border:none;border-radius:10px;cursor:pointer;" />
-          <button type="button" id="createCatBtn" class="icon-btn" style="background:var(--primary);color:#fff;border:none;">新增</button>
+          <input type="color" id="newCatColorInput" value="#0F62FE" style="width:64px;height:52px;border:none;border-radius:10px;cursor:pointer;" />
+          <button type="button" id="createCatBtn" class="action-tool-btn" style="background:var(--primary);color:#fff;border:none;padding:0 16px;">新增</button>
         </div>
       </div>
 
@@ -1409,16 +1418,12 @@
     let items = [];
     let historyLogs = [];
 
-    // 畫面篩選狀態
-    let activeDashboardMode = 'all'; // all | unread | dueReview | todoAction | core
+    let activeDashboardMode = 'all';
     let activeCategory = '全部';
     let activeSubCategory = '全部';
-    let activeTimeFilter = 'all'; // all | today | yesterday | week | monthHot
+    let activeTimeFilter = 'all';
     let selectedItemIds = new Set();
 
-    /* =====================================================================
-       第七層：網址正規化去重系統 (urlHash)
-       ===================================================================== */
     function computeUrlHash(rawUrl) {
       if (!rawUrl) return '';
       let cleaned = rawUrl.trim();
@@ -1426,18 +1431,13 @@
       try {
         const u = new URL(cleaned);
         u.hash = '';
-        // 統一 YouTube 網址格式並移除時間戳與分享追蹤碼
         const ytId = getYouTubeVideoId(cleaned);
-        if (ytId) {
-          return `https://www.youtube.com/watch?v=${ytId}`;
-        }
+        if (ytId) return `https://www.youtube.com/watch?v=${ytId}`;
         const stripPrefixes = ['utm_', 'fbclid', 'gclid', 'si', 'feature', 't', 'spm', 'ref'];
         const keysToDelete = [];
         u.searchParams.forEach((_, key) => {
           const kLow = key.toLowerCase();
-          if (stripPrefixes.some(p => kLow === p || kLow.startsWith(p))) {
-            keysToDelete.push(key);
-          }
+          if (stripPrefixes.some(p => kLow === p || kLow.startsWith(p))) keysToDelete.push(key);
         });
         keysToDelete.forEach(k => u.searchParams.delete(k));
         u.hostname = u.hostname.replace(/^www\./, '').toLowerCase();
@@ -1453,9 +1453,6 @@
       return (m && m[1]) ? m[1] : null;
     }
 
-    /* =====================================================================
-       第四層：知識價值評分引擎 (knowledgeScore)
-       ===================================================================== */
     function calculateKnowledgeScore(item) {
       const now = Date.now();
       const starPts = item.starred ? 20 : 0;
@@ -1479,18 +1476,13 @@
       };
       const statusPts = statusWeightMap[item.status] || 0;
 
-      const total = Math.min(100, starPts + readPts + notePts + recentPts + statusPts);
-      return total;
+      return Math.min(100, starPts + readPts + notePts + recentPts + statusPts);
     }
 
-    /* =====================================================================
-       第十層：知識雷達優先級分數 (價值分數 × 最近瀏覽熱度 × 未完成度)
-       ===================================================================== */
     function calculateRadarPriority(item) {
       const baseScore = calculateKnowledgeScore(item);
       const now = Date.now();
 
-      // 最近瀏覽熱度係數 (1.0 ~ 1.5)
       let recencyFactor = 1.0;
       if (item.lastOpened) {
         const daysSinceOpen = (now - new Date(item.lastOpened).getTime()) / 86400000;
@@ -1498,12 +1490,10 @@
         else if (daysSinceOpen <= 7) recencyFactor = 1.3;
         else if (daysSinceOpen <= 30) recencyFactor = 1.15;
       } else {
-        // 剛收藏 3 天內尚未看過的新知識給予探索加權
         const daysSinceCreate = (now - new Date(item.createdAt).getTime()) / 86400000;
         if (daysSinceCreate <= 3) recencyFactor = 1.25;
       }
 
-      // 未完成度係數（待實作、實作中、待複習、未閱讀優先浮出；已吸收則降權）
       const incompleteMap = {
         '實作中': 1.45,
         '待實作': 1.35,
@@ -1518,9 +1508,6 @@
       return Math.round(baseScore * recencyFactor * incompleteFactor);
     }
 
-    /* =====================================================================
-       第六層：Anki 間隔複習排程 (+1天 -> +7天 -> +30天 -> +90天)
-       ===================================================================== */
     function computeNextReviewTimestamp(reviewCount) {
       const intervals = [1, 7, 30, 90];
       const idx = Math.min(Math.max(0, reviewCount), intervals.length - 1);
@@ -1533,18 +1520,10 @@
       return new Date(item.nextReview).getTime() <= Date.now();
     }
 
-    /* =====================================================================
-       資料正規化與儲存管理
-       ===================================================================== */
     function normalizeAsset(raw) {
       const nowIso = new Date().toISOString();
-      // 相容舊版狀態轉換
       let status = raw.status;
-      const legacyStatusMap = {
-        'unread': '未閱讀',
-        'reading': '實作中',
-        'completed': '已吸收'
-      };
+      const legacyStatusMap = { 'unread': '未閱讀', 'reading': '實作中', 'completed': '已吸收' };
       if (legacyStatusMap[status]) status = legacyStatusMap[status];
       if (!STATUS_LIST.includes(status)) {
         status = raw.read ? '已吸收' : '未閱讀';
@@ -1589,11 +1568,8 @@
 
         let rawItems = JSON.parse(localStorage.getItem(STORAGE_ITEMS_KEY) || 'null');
         if (!rawItems) {
-          // 嘗試從舊版收藏寶庫自動無痛升級
           const legacy = JSON.parse(localStorage.getItem(LEGACY_ITEMS_KEY) || 'null');
-          if (Array.isArray(legacy) && legacy.length > 0) {
-            rawItems = legacy;
-          }
+          if (Array.isArray(legacy) && legacy.length > 0) rawItems = legacy;
         }
 
         if (Array.isArray(rawItems) && rawItems.length > 0) {
@@ -1608,7 +1584,7 @@
               category: 'XS策略',
               subCategory: '波段策略',
               note: '第 4 分 10 秒講解大戶買賣超與均線斜率結合條件，本週回測驗證！',
-              summary: '1. 利用大戶籌碼集中度過濾假突破。\n2. 搭配自適應均線降低盤整期停損次數。\n3. 適合波段順勢操作。',
+              summary: '1. 利用大戶籌碼集中度過濾假突破。\n2. 搭配自適應均線降低盤整期停損次數。',
               tags: ['XS策略', '籌碼', '回測'],
               status: '待實作',
               starred: true,
@@ -1620,13 +1596,13 @@
             }),
             normalizeAsset({
               id: 'demo-pkr-2',
-              title: 'Suno AI 華語抒情與編曲結構提示詞（Metatags）完整指南',
+              title: 'Suno AI 華語抒情與編曲結構提示詞完整指南',
               url: 'https://suno.com/',
               type: 'web',
               category: 'Suno音樂',
               subCategory: '曲風提示詞',
-              note: '將 [Intro]、[Verse]、[Emotional Chorus] 與樂器標籤組合，人聲自然度大幅提升。',
-              summary: '1. 善用英文結構標籤控制段落起伏。\n2. 指定 BPM 與主奏樂器避免編曲雜亂。',
+              note: '善用段落標籤與樂器設定，人聲與編曲層次更自然。',
+              summary: '1. 明確指定段落結構與情緒起伏。\n2. 搭配 BPM 與主奏樂器避免混亂。',
               tags: ['Suno', 'AI', '提示詞'],
               status: '實作中',
               starred: true,
@@ -1635,23 +1611,6 @@
               createdAt: new Date(Date.now() - 86400000 * 6).toISOString(),
               lastOpened: new Date(Date.now() - 86400000 * 1).toISOString(),
               nextReview: new Date(Date.now() + 86400000 * 5).toISOString()
-            }),
-            normalizeAsset({
-              id: 'demo-pkr-3',
-              title: '高屏山區與美濃、杉林在地私房景點與美食路線整理',
-              url: 'https://khh.travel/',
-              type: 'web',
-              category: '生活旅遊',
-              subCategory: '景點攻略',
-              note: '假日帶家人出遊參考，包含順路小吃與停車資訊。',
-              tags: ['高雄旅遊', '美濃', '家庭出遊'],
-              status: '未閱讀',
-              starred: false,
-              openCount: 0,
-              reviewCount: 0,
-              createdAt: new Date(Date.now() - 86400000 * 1).toISOString(),
-              lastOpened: null,
-              nextReview: new Date(Date.now() - 1800000).toISOString()
             })
           ];
         }
@@ -1674,37 +1633,22 @@
       box.textContent = msg;
       box.style.display = 'block';
       clearTimeout(box._timer);
-      box._timer = setTimeout(() => { box.style.display = 'none'; }, 2500);
+      box._timer = setTimeout(() => { box.style.display = 'none'; }, 2400);
     }
 
-    /* =====================================================================
-       第五層 & 第六層：記錄開啟歷程與推進複習排程
-       ===================================================================== */
     window.recordAssetOpen = function(id) {
       const item = items.find(i => i.id === id);
       if (!item) return;
-
       const nowIso = new Date().toISOString();
       item.openCount = (item.openCount || 0) + 1;
       item.lastOpened = nowIso;
       item.updatedAt = nowIso;
-
-      if (item.status === '未閱讀') {
-        item.status = '已閱讀';
-      }
-
-      // 若已到期複習，開啟閱讀視同完成一次複習並推進排程
+      if (item.status === '未閱讀') item.status = '已閱讀';
       if (isReviewDue(item) || !item.nextReview) {
         item.reviewCount = (item.reviewCount || 0) + 1;
         item.nextReview = new Date(computeNextReviewTimestamp(item.reviewCount)).toISOString();
       }
-
-      historyLogs.unshift({
-        itemId: item.id,
-        action: 'opened',
-        timestamp: nowIso
-      });
-
+      historyLogs.unshift({ itemId: item.id, action: 'opened', timestamp: nowIso });
       saveAllData();
       setTimeout(() => renderAll(), 250);
     };
@@ -1715,20 +1659,12 @@
       item.reviewCount = (item.reviewCount || 0) + 1;
       item.nextReview = new Date(computeNextReviewTimestamp(item.reviewCount)).toISOString();
       item.updatedAt = new Date().toISOString();
-      if (item.status === '待複習' || item.status === '未閱讀') {
-        item.status = '已閱讀';
-      }
-
-      historyLogs.unshift({
-        itemId: item.id,
-        action: 'reviewed',
-        timestamp: item.updatedAt
-      });
-
+      if (item.status === '待複習' || item.status === '未閱讀') item.status = '已閱讀';
+      historyLogs.unshift({ itemId: item.id, action: 'reviewed', timestamp: item.updatedAt });
       saveAllData();
       renderAll();
       const nextDays = [1, 7, 30, 90][Math.min(item.reviewCount, 3)];
-      showToast(`🧠 已完成第 ${item.reviewCount} 次複習！下次排程：+${nextDays} 天後`);
+      showToast(`🧠 已完成第 ${item.reviewCount} 次複習！下次 +${nextDays} 天`);
     };
 
     window.cycleAssetStatus = function(id) {
@@ -1739,7 +1675,7 @@
       item.updatedAt = new Date().toISOString();
       saveAllData();
       renderAll();
-      showToast(`狀態已切換為：【${item.status}】（知識價值：${item.score} 分）`);
+      showToast(`狀態：${item.status}（價值 ${item.score} 分）`);
     };
 
     window.toggleStar = function(id) {
@@ -1749,14 +1685,10 @@
       item.updatedAt = new Date().toISOString();
       saveAllData();
       renderAll();
-      showToast(item.starred ? `⭐ 已加星（知識價值提升至 ${item.score} 分）` : '已取消星號');
+      showToast(item.starred ? `⭐ 已加星（價值 ${item.score} 分）` : '已取消星號');
     };
 
-    /* =====================================================================
-       第九層 & 第十層：渲染儀表板、知識雷達與熱門排行
-       ===================================================================== */
     function renderDashboardAndRadar() {
-      // 1. 儀表板數據
       document.getElementById('dashTotal').textContent = items.length;
       document.getElementById('dashUnread').textContent = items.filter(i => i.status === '未閱讀').length;
       document.getElementById('dashDueReview').textContent = items.filter(i => isReviewDue(i)).length;
@@ -1767,7 +1699,6 @@
         card.classList.toggle('active-filter', card.dataset.mode === activeDashboardMode);
       });
 
-      // 2. 第十層：知識雷達 Top 3
       const radarCandidates = [...items]
         .filter(i => i.status !== '已吸收')
         .map(i => ({ item: i, radarScore: calculateRadarPriority(i) }))
@@ -1776,7 +1707,7 @@
 
       const radarListEl = document.getElementById('radarList');
       if (radarCandidates.length === 0) {
-        radarListEl.innerHTML = `<div style="font-size:15px;color:#CBD5E1;">目前所有知識資產皆已吸收完畢，太棒了！</div>`;
+        radarListEl.innerHTML = `<div style="font-size:16px;color:#E2E8F0;">目前所有知識皆已吸收完畢！</div>`;
       } else {
         radarListEl.innerHTML = radarCandidates.map((entry, idx) => {
           const it = entry.item;
@@ -1793,14 +1724,11 @@
         }).join('');
       }
 
-      // 3. 熱門分類與熱門標籤統計
       const catCountMap = {};
       const tagCountMap = {};
       items.forEach(it => {
         catCountMap[it.category] = (catCountMap[it.category] || 0) + 1;
-        (it.tags || []).forEach(t => {
-          tagCountMap[t] = (tagCountMap[t] || 0) + 1;
-        });
+        (it.tags || []).forEach(t => { tagCountMap[t] = (tagCountMap[t] || 0) + 1; });
       });
 
       const topCats = Object.entries(catCountMap).sort((a, b) => b[1] - a[1]).slice(0, 6);
@@ -1832,9 +1760,6 @@
       renderList();
     };
 
-    /* =====================================================================
-       第二層：渲染雙層分類與子分類列
-       ===================================================================== */
     function renderCategoryAndSubBar() {
       const bar = document.getElementById('categoryBar');
       const allBtn = `<button type="button" class="cat-pill ${activeCategory === '全部' ? 'active' : ''}" data-cat="全部">全部 (${items.length})</button>`;
@@ -1858,7 +1783,6 @@
         });
       });
 
-      // 子分類列
       const subBar = document.getElementById('subCategoryBar');
       if (activeCategory === '全部') {
         subBar.classList.remove('visible');
@@ -1889,9 +1813,6 @@
       });
     }
 
-    /* =====================================================================
-       篩選、排序與卡片清單渲染
-       ===================================================================== */
     function getFilteredAndSortedItems() {
       const now = Date.now();
       const startOfToday = new Date(); startOfToday.setHours(0, 0, 0, 0);
@@ -1905,13 +1826,11 @@
       const statusSelectVal = document.getElementById('statusFilterSelect').value;
 
       const filtered = items.filter(item => {
-        // 1. 儀表板模式
         if (activeDashboardMode === 'unread' && item.status !== '未閱讀') return false;
         if (activeDashboardMode === 'dueReview' && !isReviewDue(item)) return false;
         if (activeDashboardMode === 'todoAction' && item.status !== '待實作' && item.status !== '實作中') return false;
         if (activeDashboardMode === 'core' && item.score < 70) return false;
 
-        // 2. 第五層：最近瀏覽時間軸過濾
         if (activeTimeFilter !== 'all') {
           const openedTime = item.lastOpened ? new Date(item.lastOpened).getTime() : 0;
           if (activeTimeFilter === 'today' && openedTime < todayMs) return false;
@@ -1920,14 +1839,10 @@
           if (activeTimeFilter === 'monthHot' && (openedTime < monthMs || (item.openCount || 0) < 2)) return false;
         }
 
-        // 3. 主分類與子分類
         if (activeCategory !== '全部' && item.category !== activeCategory) return false;
         if (activeSubCategory !== '全部' && item.subCategory !== activeSubCategory) return false;
-
-        // 4. 狀態下拉選單
         if (statusSelectVal !== 'all' && item.status !== statusSelectVal) return false;
 
-        // 5. 關鍵字與特殊指令搜尋
         if (kw) {
           if (kw.startsWith('#')) {
             const tagQ = kw.slice(1);
@@ -1987,8 +1902,7 @@
 
     function formatRelativeDays(isoStr, prefix) {
       if (!isoStr) return `${prefix}：尚未`;
-      const diffMs = Date.now() - new Date(isoStr).getTime();
-      const days = Math.floor(diffMs / 86400000);
+      const days = Math.floor((Date.now() - new Date(isoStr).getTime()) / 86400000);
       if (days <= 0) return `${prefix}：今天`;
       if (days === 1) return `${prefix}：昨天`;
       return `${prefix}：${days}天前`;
@@ -1999,8 +1913,7 @@
       if (!item.nextReview) return '待排程';
       const diffMs = new Date(item.nextReview).getTime() - Date.now();
       if (diffMs <= 0) return '⚠️ 今日到期需複習';
-      const days = Math.ceil(diffMs / 86400000);
-      return `${days}天後複習`;
+      return `${Math.ceil(diffMs / 86400000)}天後複習`;
     }
 
     function renderList() {
@@ -2015,8 +1928,8 @@
         listEl.innerHTML = `
           <div class="empty-state">
             <div style="font-size:42px;margin-bottom:8px;">📡</div>
-            <div style="font-size:20px;font-weight:900;margin-bottom:6px;">目前篩選條件下沒有知識資產</div>
-            <div style="font-size:16px;color:var(--text-muted);">點擊上方「📚 總資產」重設篩選，或按右下角「＋ 收錄知識」新增內容。</div>
+            <div style="font-size:21px;font-weight:900;margin-bottom:6px;">目前篩選條件下沒有知識資產</div>
+            <div style="font-size:17px;color:var(--text-muted);">點擊上方「📚 總資產」重設篩選，或按右下角「＋ 收錄知識」新增內容。</div>
           </div>
         `;
         return;
@@ -2055,10 +1968,9 @@
                 </button>
               </div>
 
-              <!-- 第四層：知識價值分數橫幅 -->
               <div class="score-banner">
                 <span class="score-stars">${renderStarRating(item.score)}</span>
-                <span class="score-value">知識價值：${item.score} 分（閱讀 ${item.openCount || 0} 次 · 複習 ${item.reviewCount || 0} 次）</span>
+                <span class="score-value">價值 ${item.score} 分 · 閱讀 ${item.openCount || 0} 次</span>
               </div>
 
               <h2 class="card-title">${escapeHtml(item.title)}</h2>
@@ -2120,16 +2032,12 @@
         .replace(/"/g, '&quot;');
     }
 
-    /* =====================================================================
-       第八層：本機規則式 AI 輔助分析（自動推斷分類、標籤與摘要模板）
-       ===================================================================== */
     document.getElementById('aiAutoAnalyzeBtn').addEventListener('click', () => {
       const url = document.getElementById('itemUrl').value.trim().toLowerCase();
       const title = document.getElementById('itemTitle').value.trim();
       const text = (url + ' ' + title).toLowerCase();
-
       if (!url && !title) {
-        showToast('⚠️ 請先輸入網址或標題，再執行 AI 輔助分析！');
+        showToast('⚠️ 請先輸入網址或標題');
         return;
       }
 
@@ -2138,36 +2046,18 @@
       const inferredTags = new Set();
 
       if (/xs|xq|腳本|指標|回測|策略/.test(text)) {
-        inferredCat = 'XS策略';
-        inferredSub = '波段策略';
-        inferredTags.add('XS策略');
-        inferredTags.add('量化交易');
+        inferredCat = 'XS策略'; inferredSub = '波段策略'; inferredTags.add('XS策略'); inferredTags.add('量化交易');
       } else if (/suno|歌詞|編曲|音樂生成|曲風/.test(text)) {
-        inferredCat = 'Suno音樂';
-        inferredSub = '曲風提示詞';
-        inferredTags.add('Suno');
-        inferredTags.add('AI音樂');
-      } else if (/ai|gpt|gemini|claude|提示詞|prompt|生圖|大模型/.test(text)) {
-        inferredCat = 'AI';
-        inferredSub = text.includes('gemini') ? 'Gemini' : '提示詞';
-        inferredTags.add('AI');
-        inferredTags.add('提示詞');
-      } else if (/股|籌碼|法人|外資|投信|k線|財報|etf|台積|配息/.test(text)) {
-        inferredCat = '投資';
-        inferredSub = text.includes('籌碼') ? '籌碼' : '技術分析';
-        inferredTags.add('台股研究');
-        if (text.includes('籌碼')) inferredTags.add('籌碼');
-      } else if (/旅遊|景點|美食|食譜|料理|高雄|日本|大阪|修繕/.test(text)) {
-        inferredCat = '生活旅遊';
-        inferredSub = text.includes('食譜') || text.includes('料理') ? '美食料理' : '景點攻略';
-        inferredTags.add('生活筆記');
+        inferredCat = 'Suno音樂'; inferredSub = '曲風提示詞'; inferredTags.add('Suno'); inferredTags.add('AI音樂');
+      } else if (/ai|gpt|gemini|claude|提示詞|prompt|生圖/.test(text)) {
+        inferredCat = 'AI'; inferredSub = text.includes('gemini') ? 'Gemini' : '提示詞'; inferredTags.add('AI'); inferredTags.add('提示詞');
+      } else if (/股|籌碼|法人|外資|投信|k線|財報|etf/.test(text)) {
+        inferredCat = '投資'; inferredSub = text.includes('籌碼') ? '籌碼' : '技術分析'; inferredTags.add('投資研究');
+      } else if (/旅遊|景點|美食|食譜|料理|高雄|日本|大阪/.test(text)) {
+        inferredCat = '生活旅遊'; inferredSub = text.includes('食譜') || text.includes('料理') ? '美食料理' : '景點攻略'; inferredTags.add('生活筆記');
       }
 
-      // 確保分類存在
-      if (!categories.some(c => c.name === inferredCat) && categories.length > 0) {
-        inferredCat = categories[0].name;
-      }
-
+      if (!categories.some(c => c.name === inferredCat) && categories.length > 0) inferredCat = categories[0].name;
       document.getElementById('itemCategorySelect').value = inferredCat;
       updateSubCatDataList(inferredCat);
       if (inferredSub) document.getElementById('itemSubCategoryInput').value = inferredSub;
@@ -2178,28 +2068,21 @@
 
       const summaryBox = document.getElementById('itemSummary');
       if (!summaryBox.value.trim() && title) {
-        summaryBox.value = `1. 核心主題：${title}\n2. 關鍵重點：（觀看或閱讀時補充關鍵參數與做法）\n3. 行動應用：納入「${inferredCat}」知識庫持續追蹤。`;
+        summaryBox.value = `1. 核心主題：${title}\n2. 關鍵重點：（觀看或閱讀時補充重點）\n3. 行動應用：納入「${inferredCat}」持續追蹤。`;
       }
-
-      showToast(`✨ 已自動推薦分類【${inferredCat}】並建立摘要架構！`);
+      showToast(`✨ 已自動推薦【${inferredCat}】分類與摘要`);
     });
 
-    /* =====================================================================
-       新增 / 編輯 / 重複網址檢測 (urlHash)
-       ===================================================================== */
     function populateCategorySelect(selectedName) {
       const sel = document.getElementById('itemCategorySelect');
       sel.innerHTML = categories.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join('');
-      if (selectedName && categories.some(c => c.name === selectedName)) {
-        sel.value = selectedName;
-      }
+      if (selectedName && categories.some(c => c.name === selectedName)) sel.value = selectedName;
       updateSubCatDataList(sel.value);
     }
 
     function updateSubCatDataList(catName) {
       const dl = document.getElementById('subCatDataList');
-      const list = subCategories[catName] || [];
-      dl.innerHTML = list.map(s => `<option value="${escapeHtml(s)}">`).join('');
+      dl.innerHTML = (subCategories[catName] || []).map(s => `<option value="${escapeHtml(s)}">`).join('');
     }
 
     document.getElementById('itemCategorySelect').addEventListener('change', function() {
@@ -2211,18 +2094,16 @@
       const editId = document.getElementById('editItemId').value;
       const warnBox = document.getElementById('dupWarningBox');
 
-      // 自動判斷影片或網頁
       if (!editId) {
         const isVid = /youtube\.com|youtu\.be|tiktok\.com|vimeo\.com|bilibili\.com|\/shorts\/|\/reel\//i.test(val);
         document.getElementById('itemTypeSelect').value = isVid ? 'video' : 'web';
       }
 
-      // 第七層：urlHash 即時重複偵測
       const h = computeUrlHash(val);
       const dup = items.find(i => i.urlHash === h && i.id !== editId);
       if (dup) {
         warnBox.style.display = 'block';
-        warnBox.innerHTML = `⚠️ 知識庫已收錄過相同網址（自動移除追蹤參數後比對一致）：<br>「${escapeHtml(dup.title)}」【${escapeHtml(dup.category)}】`;
+        warnBox.innerHTML = `⚠️ 知識庫已收錄過相同網址：<br>「${escapeHtml(dup.title)}」【${escapeHtml(dup.category)}】`;
       } else {
         warnBox.style.display = 'none';
       }
@@ -2242,7 +2123,6 @@
     window.openEditModal = function(id) {
       const target = items.find(i => i.id === id);
       if (!target) return;
-
       document.getElementById('itemModalTitle').textContent = '編輯知識資產';
       document.getElementById('editItemId').value = target.id;
       document.getElementById('itemUrl').value = target.url;
@@ -2261,7 +2141,7 @@
         delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.id = 'deleteSingleItemBtn';
-        delBtn.style.cssText = 'width:100%;min-height:50px;margin-top:10px;border-radius:14px;border:2px solid var(--danger);background:transparent;color:var(--danger);font-size:17px;font-weight:900;cursor:pointer;';
+        delBtn.style.cssText = 'width:100%;min-height:52px;margin-top:10px;border-radius:14px;border:2px solid var(--danger);background:transparent;color:var(--danger);font-size:18px;font-weight:900;cursor:pointer;';
         delBtn.textContent = '🗑️ 刪除此筆知識資產';
         document.getElementById('itemForm').appendChild(delBtn);
       }
@@ -2301,7 +2181,6 @@
         document.getElementById('itemTags').value.split(/[\s,，#]+/).map(t => t.trim()).filter(Boolean)
       ));
 
-      // 若有填寫新的子分類，自動加入該主分類的子分類清單中
       if (subCat) {
         if (!subCategories[cat]) subCategories[cat] = [];
         if (!subCategories[cat].includes(subCat)) subCategories[cat].push(subCat);
@@ -2323,14 +2202,14 @@
           target.updatedAt = new Date().toISOString();
           target.score = calculateKnowledgeScore(target);
         }
-        showToast(`✅ 已更新知識資產（價值評分：${target.score} 分）`);
+        showToast(`✅ 已更新（價值 ${target.score} 分）`);
       } else {
         const created = normalizeAsset({
           title, url: rawUrl, type, category: cat, subCategory: subCat,
           status, summary, note, tags, starred: false
         });
         items.unshift(created);
-        showToast(`🎉 已收錄知識資產（價值評分：${created.score} 分）`);
+        showToast(`🎉 已收錄（價值 ${created.score} 分）`);
       }
 
       saveAllData();
@@ -2338,26 +2217,23 @@
       renderAll();
     });
 
-    /* =====================================================================
-       第二層：分類與子分類管理視窗
-       ===================================================================== */
     function renderCatManager() {
       const box = document.getElementById('catManagerList');
       box.innerHTML = categories.map((c, idx) => {
         const subs = subCategories[c.name] || [];
         return `
-          <div style="border:2px solid var(--border-card);border-radius:12px;padding:10px 12px;background:var(--bg-subtle);">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <div style="border:2px solid var(--border-card);border-radius:12px;padding:12px;background:var(--bg-subtle);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap;">
               <strong style="font-size:18px;display:flex;align-items:center;gap:8px;">
                 <span style="width:16px;height:16px;border-radius:50%;background:${escapeHtml(c.color)};display:inline-block;"></span>
                 ${escapeHtml(c.name)}
               </strong>
               <div style="display:flex;gap:6px;">
-                <button type="button" class="icon-btn" style="min-height:36px;font-size:14px;" onclick="addSubCatPrompt('${escapeHtml(c.name)}')">＋ 子分類</button>
-                ${categories.length > 1 ? `<button type="button" class="icon-btn" style="min-height:36px;font-size:14px;color:var(--danger);" onclick="deleteCategory(${idx})">刪除</button>` : ''}
+                <button type="button" class="action-tool-btn" style="min-height:38px;font-size:15px;" onclick="addSubCatPrompt('${escapeHtml(c.name)}')">＋ 子分類</button>
+                ${categories.length > 1 ? `<button type="button" class="action-tool-btn" style="min-height:38px;font-size:15px;color:var(--danger);" onclick="deleteCategory(${idx})">刪除</button>` : ''}
               </div>
             </div>
-            <div style="font-size:14px;color:var(--text-muted);">
+            <div style="font-size:15px;color:var(--text-muted);">
               子分類：${subs.length ? subs.join('、') : '（尚未建立子分類）'}
             </div>
           </div>
@@ -2381,7 +2257,7 @@
     window.deleteCategory = function(idx) {
       const target = categories[idx];
       if (!target) return;
-      if (!confirm(`確定要刪除主分類「${target.name}」嗎？（原有項目不會被刪除）`)) return;
+      if (!confirm(`確定要刪除主分類「${target.name}」嗎？`)) return;
       categories.splice(idx, 1);
       if (activeCategory === target.name) activeCategory = '全部';
       saveAllData();
@@ -2414,9 +2290,6 @@
       document.getElementById('catModal').classList.remove('open');
     });
 
-    /* =====================================================================
-       全選與批次操作
-       ===================================================================== */
     function updateSelectAllState(visibleItems) {
       const cb = document.getElementById('selectAllCheckbox');
       if (!visibleItems.length) {
@@ -2468,7 +2341,7 @@
 
     document.getElementById('batchMoveCatBtn').addEventListener('click', () => {
       const names = categories.map(c => c.name).join('、');
-      const target = prompt(`請輸入要移動到的主分類名稱：\n目前分類：${names}`);
+      const target = prompt(`請輸入目標主分類名稱：\n目前分類：${names}`);
       if (!target || !target.trim()) return;
       const trimmed = target.trim();
       if (!categories.some(c => c.name === trimmed)) {
@@ -2492,9 +2365,6 @@
       showToast(`🗑️ 已刪除 ${n} 筆知識資產`);
     });
 
-    /* =====================================================================
-       儀表板點擊、時間軸篩選、搜尋與主題切換
-       ===================================================================== */
     document.querySelectorAll('.dash-card').forEach(card => {
       card.addEventListener('click', () => {
         const mode = card.dataset.mode;
@@ -2539,9 +2409,6 @@
       applyTheme(nextDark);
     });
 
-    /* =====================================================================
-       備份與還原（支援匯入 V01 / V02 / V03 並自動透過 urlHash 去重）
-       ===================================================================== */
     const backupModal = document.getElementById('backupModal');
     document.getElementById('openBackupBtn').addEventListener('click', () => backupModal.classList.add('open'));
     document.getElementById('closeBackupModalBtn').addEventListener('click', () => backupModal.classList.remove('open'));
@@ -2559,7 +2426,7 @@
       const dateStr = new Date().toISOString().slice(0, 10);
       const payload = { version: 'PKR-V03', categories, subCategories, items, history: historyLogs };
       downloadFile(JSON.stringify(payload, null, 2), `個人知識雷達備份_${dateStr}.json`, 'application/json');
-      showToast('📥 已下載完整量化知識庫備份檔');
+      showToast('📥 已下載完整備份檔');
     });
 
     document.getElementById('exportHtmlBtn').addEventListener('click', () => {
@@ -2571,9 +2438,9 @@
           ${i.note ? `<div style="color:#555;">筆記：${escapeHtml(i.note)}</div>` : ''}
         </li>
       `).join('');
-      const html = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title>個人知識雷達匯出 (${dateStr})</title></head><body style="font-family:sans-serif;padding:24px;line-height:1.6;"><h1>個人知識雷達 · 知識資產清單（${dateStr}）</h1><ul>${rows}</ul></body></html>`;
+      const html = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title>個人知識雷達清單 (${dateStr})</title></head><body style="font-family:sans-serif;padding:24px;line-height:1.6;"><h1>個人知識雷達清單（${dateStr}）</h1><ul>${rows}</ul></body></html>`;
       downloadFile(html, `個人知識雷達清單_${dateStr}.html`, 'text/html');
-      showToast('🌐 已匯出可點擊知識清單');
+      showToast('🌐 已匯出可點擊清單');
     });
 
     document.getElementById('copyTextBtn').addEventListener('click', async () => {
@@ -2582,7 +2449,7 @@
       ).join('\n\n');
       try {
         await navigator.clipboard.writeText(text);
-        showToast('📋 已複製全部知識清單');
+        showToast('📋 已複製全部清單');
       } catch (e) {
         alert('複製失敗，請改用下載備份檔功能。');
       }
@@ -2606,33 +2473,23 @@
             parsed.categories.forEach(c => {
               const name = typeof c === 'string' ? c : c.name;
               const color = (typeof c === 'object' && c.color) ? c.color : '#0F62FE';
-              if (name && !categories.some(x => x.name === name)) {
-                categories.push({ name, color });
-              }
+              if (name && !categories.some(x => x.name === name)) categories.push({ name, color });
             });
           }
           if (parsed.subCategories && typeof parsed.subCategories === 'object') {
             Object.entries(parsed.subCategories).forEach(([k, arr]) => {
               if (!subCategories[k]) subCategories[k] = [];
-              if (Array.isArray(arr)) {
-                arr.forEach(s => { if (!subCategories[k].includes(s)) subCategories[k].push(s); });
-              }
+              if (Array.isArray(arr)) arr.forEach(s => { if (!subCategories[k].includes(s)) subCategories[k].push(s); });
             });
           }
 
           const existingHashes = new Set(items.map(i => i.urlHash));
-          let addedCount = 0;
-          let skippedDup = 0;
+          let addedCount = 0, skippedDup = 0;
           rawList.forEach(entry => {
             if (!entry.url || !entry.title) return;
             const norm = normalizeAsset(entry);
-            if (existingHashes.has(norm.urlHash)) {
-              skippedDup++;
-              return;
-            }
-            if (!categories.some(c => c.name === norm.category)) {
-              categories.push({ name: norm.category, color: '#0F62FE' });
-            }
+            if (existingHashes.has(norm.urlHash)) { skippedDup++; return; }
+            if (!categories.some(c => c.name === norm.category)) categories.push({ name: norm.category, color: '#0F62FE' });
             items.unshift(norm);
             existingHashes.add(norm.urlHash);
             addedCount++;
@@ -2641,7 +2498,7 @@
           saveAllData();
           renderAll();
           backupModal.classList.remove('open');
-          showToast(`📤 匯入 ${addedCount} 筆新知識（自動去重略過 ${skippedDup} 筆）`);
+          showToast(`📤 匯入 ${addedCount} 筆（略過重複 ${skippedDup} 筆）`);
         } catch (err) {
           alert('匯入失敗：請確認選擇的是正確的 JSON 備份檔。');
         }
@@ -2654,7 +2511,6 @@
       m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); });
     });
 
-    // 啟動系統
     loadAllData();
     renderAll();
   </script>
