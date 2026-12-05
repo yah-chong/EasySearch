@@ -4,7 +4,7 @@ on:
   schedule:
     # 每週一台灣時間早上 08:00（UTC 週一 00:00）自動執行
     - cron: '0 0 * * 1'
-  # 允許網頁上的「⚡ 立即搜尋近 7 天新知」按鈕隨時觸發
+  # 允許網頁上的「⚡ 立即搜尋近 7 天」按鈕隨時觸發
   workflow_dispatch:
 
 permissions:
@@ -25,12 +25,10 @@ jobs:
       - name: 安裝依賴
         run: pip install google-genai requests
 
-      - name: 執行過去 7 天新知搜尋與推播
+      - name: 執行過去 7 天新知搜尋與 ntfy 推播
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python update_radar.py
 
       - name: 若有新內容則自動更新 radar_feed.json
